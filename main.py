@@ -23,6 +23,7 @@ TEAL = (0, 128, 128)
 BG_COLOR = (245, 245, 245)
 SCROLLBAR_COLOR = (100, 100, 100)
 SCROLLBAR_BG = (200, 200, 200)
+SCROLLBAR_ACTIVE = (70, 70, 70)
 
 # Kolory przycisków
 BTN_RESET_BG = (220, 80, 80)
@@ -51,10 +52,9 @@ DAYS = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek"]
 
 # --- FUNKCJE POMOCNICZE ---
 def generuj_czytelny_kolor():
-    """Generuje losowy kolor w przestrzeni HSV, który jest wystarczająco ciemny dla białego tekstu."""
-    h = random.random() # Barwa (0-1)
-    s = random.uniform(0.5, 0.8) # Nasycenie
-    v = random.uniform(0.4, 0.7) # Jasność (im ciemniej, tym lepiej widać biały tekst)
+    h = random.random()
+    s = random.uniform(0.5, 0.8)
+    v = random.uniform(0.4, 0.7)
     r, g, b = colorsys.hsv_to_rgb(h, s, v)
     return (int(r * 255), int(g * 255), int(b * 255))
 
@@ -130,7 +130,6 @@ class DraggableItem:
     def draw_sidebar(self, surface, font, is_selected, scroll_y):
         if self.is_placed and not self.dragging:
             return
-        # Przesuwamy tylko widok, nie sam prostokąt
         draw_rect = self.rect.copy()
         draw_rect.y -= scroll_y
         self.draw_item(surface, font, draw_rect, is_selected=is_selected)
@@ -164,52 +163,49 @@ class PlannerGame:
         self.dragged_item: Optional[DraggableItem] = None
         self.selected_item: Optional[DraggableItem] = None
 
-        # Dane
         self.sale: List[Sala] = []
         self.nauczyciele: List[Nauczyciel] = []
-        self.przedmioty_dict = {} # Słownik do przypisywania stałych kolorów przedmiotom
+        self.przedmioty_dict = {}
 
-        # Stany okienek
         self.show_sale_overlay = False
         self.show_nauczyciele_overlay = False
 
-        # Definicje przycisków
         self.btn_sale_rect = pygame.Rect(250, 20, 100, 40)
         self.btn_nauczyciele_rect = pygame.Rect(370, 20, 140, 40)
         self.reset_btn_rect = pygame.Rect(SCREEN_WIDTH - 180, 20, 160, 40)
 
-        # Przewijanie
         self.scroll_x = 0
         self.max_scroll_x = (TOTAL_SLOTS * SLOT_WIDTH) + GRID_END_PADDING - (SCREEN_WIDTH - GRID_START_X)
         if self.max_scroll_x < 0: self.max_scroll_x = 0
         
         self.sidebar_scroll_y = 0
         self.max_sidebar_scroll_y = 0
+
+        # Flagi przeciągania pasków przewijania
+        self.dragging_grid_scrollbar = False
+        self.dragging_sidebar_scrollbar = False
+        self.scroll_drag_offset = 0
         
         self.wczytaj_dane_csv()
 
     def wczytaj_dane_csv(self):
-        # 1. Sale
         if os.path.exists('sale.csv'):
             with open('sale.csv', mode='r', encoding='utf-8') as f:
                 for row in csv.DictReader(f, delimiter=';'):
                     self.sale.append(Sala(numer=row['numer'], pojemnosc=int(row['pojemnosc'])))
         
-        # 2. Nauczyciele
         if os.path.exists('nauczyciele.csv'):
             with open('nauczyciele.csv', mode='r', encoding='utf-8') as f:
                 for row in csv.DictReader(f, delimiter=';'):
                     specs = [s.strip() for s in row['specjalizacje'].split(',')]
                     self.nauczyciele.append(Nauczyciel(imie_nazwisko=row['imie_nazwisko'], specjalizacje=specs))
 
-        # 3. Zajęcia
         if os.path.exists('zajecia.csv'):
             with open('zajecia.csv', mode='r', encoding='utf-8') as f:
                 reader = csv.DictReader(f, delimiter=';')
                 start_x = (SIDEBAR_WIDTH - (DEFAULT_DURATION_SLOTS * SLOT_WIDTH)) // 2
                 
                 for idx, row in enumerate(reader):
-                    # Pobieranie/ Tworzenie przedmiotu i przypisywanie koloru
                     nazwa_przedmiotu = row['przedmiot']
                     if nazwa_przedmiotu not in self.przedmioty_dict:
                         self.przedmioty_dict[nazwa_przedmiotu] = {
@@ -219,24 +215,20 @@ class PlannerGame:
                     przedmiot_obj = self.przedmioty_dict[nazwa_przedmiotu]['obj']
                     kolor_obj = self.przedmioty_dict[nazwa_przedmiotu]['kolor']
 
-                    # Znajdowanie nauczyciela
                     nazwa_nauczyciela = row['nauczyciel']
                     nauczyciel_obj = next((n for n in self.nauczyciele if n.imie_nazwisko == nazwa_nauczyciela), None)
                     if not nauczyciel_obj:
                         nauczyciel_obj = Nauczyciel(nazwa_nauczyciela, [nazwa_przedmiotu])
                         self.nauczyciele.append(nauczyciel_obj)
 
-                    # Znajdowanie sali
                     numer_sali = row['sala']
                     sala_obj = next((s for s in self.sale if s.numer == numer_sali), None)
                     if not sala_obj:
                         sala_obj = Sala(numer_sali, 30)
                         self.sale.append(sala_obj)
 
-                    # Grupa
                     grupa_obj = GrupaStudencka(row['grupa'], 20)
 
-                    # Tworzenie zajęć
                     zajecie = Zajecie(
                         przedmiot=przedmiot_obj,
                         grupa=grupa_obj,
@@ -245,14 +237,12 @@ class PlannerGame:
                         kolor=kolor_obj
                     )
                     
-                    # Obliczanie pozycji Y w panelu (start 100, odstęp 100)
                     y_pos = 100 + idx * 100
                     self.draggable_items.append(DraggableItem(zajecie, start_x, y_pos))
 
-        # Obliczanie maksymalnego przewinięcia panelu bocznego
         if self.draggable_items:
             max_y = max(item.home_rect.bottom for item in self.draggable_items)
-            self.max_sidebar_scroll_y = max(0, max_y - SCREEN_HEIGHT + 50) # +50 marginesu na dole
+            self.max_sidebar_scroll_y = max(0, max_y - SCREEN_HEIGHT + 50)
 
     def reset_plan(self):
         for item in self.draggable_items:
@@ -282,6 +272,24 @@ class PlannerGame:
                         return False
         return True
 
+    # --- POMOCNICZE METODY DO PASKÓW PRZEWIJANIA ---
+    def get_grid_scrollbar_rect(self):
+        if self.max_scroll_x <= 0: return None
+        bar_width = SCREEN_WIDTH - GRID_START_X - 20
+        bar_y = SCREEN_HEIGHT - 20
+        handle_width = max(40, bar_width * (bar_width / (bar_width + self.max_scroll_x)))
+        handle_x = GRID_START_X + (self.scroll_x / self.max_scroll_x) * (bar_width - handle_width)
+        return pygame.Rect(handle_x, bar_y, handle_width, 12)
+
+    def get_sidebar_scrollbar_rect(self):
+        if self.max_sidebar_scroll_y <= 0: return None
+        bar_x = SIDEBAR_WIDTH - 15
+        bar_height = SCREEN_HEIGHT - 100
+        bar_y = 80
+        handle_height = max(30, bar_height * (bar_height / (bar_height + self.max_sidebar_scroll_y)))
+        handle_y = bar_y + (self.sidebar_scroll_y / self.max_sidebar_scroll_y) * (bar_height - handle_height)
+        return pygame.Rect(bar_x, handle_y, 10, handle_height)
+
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -290,7 +298,6 @@ class PlannerGame:
 
             elif event.type == pygame.MOUSEWHEEL:
                 mouse_x, _ = pygame.mouse.get_pos()
-                # Sprawdzanie, gdzie jest myszka, aby przewijać odpowiedni obszar
                 if mouse_x < SIDEBAR_WIDTH:
                     self.sidebar_scroll_y -= event.y * 40
                     self.sidebar_scroll_y = max(0, min(self.sidebar_scroll_y, self.max_sidebar_scroll_y))
@@ -317,11 +324,23 @@ class PlannerGame:
                         self.show_nauczyciele_overlay = True
                         continue
 
-                    # Panel boczny
+                    # --- OBSŁUGA KLIKNIĘCIA W PASEK PRZEWIJANIA SIATKI ---
+                    grid_handle = self.get_grid_scrollbar_rect()
+                    if grid_handle and grid_handle.collidepoint(mouse_pos):
+                        self.dragging_grid_scrollbar = True
+                        self.scroll_drag_offset = mouse_pos[0] - grid_handle.x
+                        continue
+
+                    # --- OBSŁUGA KLIKNIĘCIA W PASEK PRZEWIJANIA PANELU ---
+                    side_handle = self.get_sidebar_scrollbar_rect()
+                    if side_handle and side_handle.collidepoint(mouse_pos):
+                        self.dragging_sidebar_scrollbar = True
+                        self.scroll_drag_offset = mouse_pos[1] - side_handle.y
+                        continue
+
                     if mouse_pos[0] < SIDEBAR_WIDTH:
                         clicked_any = False
                         for item in reversed(self.draggable_items):
-                            # Sprawdzamy kolizję z uwzględnieniem przewinięcia
                             test_rect = item.rect.copy()
                             test_rect.y -= self.sidebar_scroll_y
                             
@@ -394,6 +413,10 @@ class PlannerGame:
 
             elif event.type == pygame.MOUSEBUTTONUP:
                 if event.button == 1:
+                    # Resetowanie flag przeciągania pasków
+                    self.dragging_grid_scrollbar = False
+                    self.dragging_sidebar_scrollbar = False
+
                     if self.dragged_item:
                         if self.dragged_item.dragging:
                             mouse_pos = pygame.mouse.get_pos()
@@ -427,8 +450,31 @@ class PlannerGame:
                         self.dragged_item = None
 
             elif event.type == pygame.MOUSEMOTION:
-                if self.dragged_item:
-                    mouse_pos = pygame.mouse.get_pos()
+                mouse_pos = pygame.mouse.get_pos()
+                
+                # --- OBSŁUGA PRZECIĄGANIA PASKÓW ---
+                if self.dragging_grid_scrollbar:
+                    bar_width = SCREEN_WIDTH - GRID_START_X - 20
+                    handle = self.get_grid_scrollbar_rect()
+                    if handle:
+                        new_x = mouse_pos[0] - self.scroll_drag_offset - GRID_START_X
+                        max_handle_x = bar_width - handle.width
+                        if max_handle_x > 0:
+                            ratio = max(0, min(1, new_x / max_handle_x))
+                            self.scroll_x = ratio * self.max_scroll_x
+                            
+                elif self.dragging_sidebar_scrollbar:
+                    bar_height = SCREEN_HEIGHT - 100
+                    handle = self.get_sidebar_scrollbar_rect()
+                    if handle:
+                        new_y = mouse_pos[1] - self.scroll_drag_offset - 80
+                        max_handle_y = bar_height - handle.height
+                        if max_handle_y > 0:
+                            ratio = max(0, min(1, new_y / max_handle_y))
+                            self.sidebar_scroll_y = ratio * self.max_sidebar_scroll_y
+                
+                # --- OBSŁUGA PRZECIĄGANIA KAFELKÓW ---
+                elif self.dragged_item:
                     if not self.dragged_item.dragging:
                         dx = abs(mouse_pos[0] - self.mouse_down_pos[0])
                         dy = abs(mouse_pos[1] - self.mouse_down_pos[1])
@@ -455,15 +501,15 @@ class PlannerGame:
     def draw_sidebar_scrollbar(self):
         if self.max_sidebar_scroll_y > 0:
             bar_x = SIDEBAR_WIDTH - 15
-            bar_height = SCREEN_HEIGHT - 100 # Zostawiamy trochę miejsca na górze i dole
+            bar_height = SCREEN_HEIGHT - 100
             bar_y = 80
             
             pygame.draw.rect(self.screen, SCROLLBAR_BG, (bar_x, bar_y, 10, bar_height), border_radius=5)
             
-            handle_height = max(30, bar_height * (bar_height / (bar_height + self.max_sidebar_scroll_y)))
-            handle_y = bar_y + (self.sidebar_scroll_y / self.max_sidebar_scroll_y) * (bar_height - handle_height)
-            
-            pygame.draw.rect(self.screen, SCROLLBAR_COLOR, (bar_x, handle_y, 10, handle_height), border_radius=5)
+            handle = self.get_sidebar_scrollbar_rect()
+            if handle:
+                color = SCROLLBAR_ACTIVE if self.dragging_sidebar_scrollbar else SCROLLBAR_COLOR
+                pygame.draw.rect(self.screen, color, handle, border_radius=5)
 
     def draw_grid_scrollbar(self):
         if self.max_scroll_x > 0:
@@ -472,10 +518,10 @@ class PlannerGame:
             
             pygame.draw.rect(self.screen, SCROLLBAR_BG, (GRID_START_X, bar_y, bar_width, 12), border_radius=6)
             
-            handle_width = max(40, bar_width * (bar_width / (bar_width + self.max_scroll_x)))
-            handle_x = GRID_START_X + (self.scroll_x / self.max_scroll_x) * (bar_width - handle_width)
-            
-            pygame.draw.rect(self.screen, SCROLLBAR_COLOR, (handle_x, bar_y, handle_width, 12), border_radius=6)
+            handle = self.get_grid_scrollbar_rect()
+            if handle:
+                color = SCROLLBAR_ACTIVE if self.dragging_grid_scrollbar else SCROLLBAR_COLOR
+                pygame.draw.rect(self.screen, color, handle, border_radius=6)
 
     def draw_grid(self):
         for row_idx in range(len(DAYS)):
@@ -548,7 +594,7 @@ class PlannerGame:
     def draw_ui(self):
         self.screen.fill(BG_COLOR)
 
-        # --- LEWY PANEL (Z KLIPOWANIEM I PRZEWIJANIEM) ---
+        # --- LEWY PANEL ---
         pygame.draw.rect(self.screen, (230, 235, 240), (0, 0, SIDEBAR_WIDTH, SCREEN_HEIGHT))
         pygame.draw.line(self.screen, DARK_GRAY, (SIDEBAR_WIDTH, 0), (SIDEBAR_WIDTH, SCREEN_HEIGHT), 2)
         
@@ -557,7 +603,6 @@ class PlannerGame:
         panel_title = self.font_medium.render("Dostępne zajęcia:", True, BLACK)
         self.screen.blit(panel_title, (20, 70))
 
-        # Klipowanie panelu bocznego (poniżej nagłówka), aby elementy nie nachodziły na tytuł
         sidebar_clip_rect = pygame.Rect(0, 80, SIDEBAR_WIDTH, SCREEN_HEIGHT - 80)
         self.screen.set_clip(sidebar_clip_rect)
 
@@ -620,7 +665,6 @@ class PlannerGame:
 
         self.screen.set_clip(None)
 
-        # Rysowanie przeciąganego elementu na samym wierzchu
         if self.dragged_item and self.dragged_item.dragging:
             self.dragged_item.draw_item(self.screen, self.font_small, self.dragged_item.rect, is_dragging=True)
 
