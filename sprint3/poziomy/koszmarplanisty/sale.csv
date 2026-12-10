@@ -1,0 +1,9 @@
+﻿numer;pojemnosc;typ;wyposazenie;budynek
+A-101 (Aula im. Bałtyku);110;Aula wykładowa;rzutnik|nagłośnienie|tablica interaktywna;Główny
+A-102;60;Sala wykładowa;rzutnik|nagłośnienie;Główny
+B-204;26;Pracownia VR i GIS;komputery|gogle VR|oprogramowanie GIS|rzutnik;Centrum Symulacji
+B-205;30;Pracownia VR i GIS;komputery|gogle VR|oprogramowanie GIS|rzutnik;Centrum Symulacji
+C-01 (Hangar);30;Pracownia terenowa;kajaki i wiosła|uprzęże i liny|apteczka polowa;Przystań Kortowska
+C-02;28;Pracownia survivalu;kompasy i mapy|apteczka polowa|uprzęże i liny;Przystań Kortowska
+D-11;26;Sala ćwiczeniowa;tablica|rzutnik|kompasy i mapy;Główny
+D-12;30;Sala ćwiczeniowa;tablica|rzutnik;Główny

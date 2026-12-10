@@ -1,4 +1,4 @@
-import re
+﻿import re
 import pygame
 import ctypes
 import sys
@@ -41,23 +41,23 @@ BTN_SUBMIT_BG = (33, 150, 83)
 BTN_SUBMIT_HOVER = (24, 115, 62)
 BTN_TEXT = WHITE
 
-# Bazowe ustawienia układu (dla skali 1.0 = 1280x720)
-BASE_SIDEBAR_WIDTH = 400
-BASE_DAYS_COLUMN_WIDTH = 120
-BASE_GRID_START_Y = 100
+# Bazowe ustawienia układu (dla skali 1.0 = 1280x720) - orientacja pionowa (dni w kolumnach, godziny w wierszach)
+BASE_SIDEBAR_WIDTH = 285
+BASE_DAYS_COLUMN_WIDTH = 66
+BASE_GRID_START_Y = 104
 
 # Ustawienia siatki 15-minutowej
 START_HOUR = 8
 END_HOUR = 20
 SLOTS_PER_HOUR = 4
 TOTAL_SLOTS = (END_HOUR - START_HOUR) * SLOTS_PER_HOUR
-BASE_SLOT_WIDTH = 30
-BASE_SLOT_HEIGHT = 96
+BASE_SLOT_WIDTH = 160
+BASE_SLOT_HEIGHT = 14
 MIN_DURATION_MINUTES = 45
 MAX_DURATION_MINUTES = 4 * 45  # 180 min
 DEFAULT_DURATION_MINUTES = 90
 DEFAULT_DURATION_SLOTS = 6     # 90 min = 6 * 15 min
-BASE_GRID_END_PADDING = 100
+BASE_GRID_END_PADDING = 16
 
 DAYS = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek"]
 
@@ -84,14 +84,9 @@ ZASADY_OCENIANIA_TEKST = [
     "   - Przerwa między zajęciami < 15 min: -3 pkt",
     "   - Przydzielenie zajęć do sali w której nie ma wymaganego sprzętu: -5 pkt",
     "   - Przypisanie zajęć w trakcie, gdy nauczyciel ma w swoim planie inne aktywności: -10 pkt",
-    "   - Pojemność sali mniejsza niż liczebność grupy (sala.pojemnosc < grupa.liczebnosc): -15 pkt",
-    "   - Brak przypisanego nauczyciela lub brak przypisanej sali na siatce: -15 pkt",
-    "   - Nieprzerwany ciąg zajęć > 3 godz. bez przerwy: -3 pkt za każdy blok > 3 godz.",
-    "   - Okienko nauczyciela > 1 godz. między zajęciami: -2 pkt za każde okienko > 1 godz.",
     "",
     "3. Przypadki powodujące DODANIE punktów:",
     "   - Dzień bez zajęć: +5 pkt",
-    "   - Pełna zgodność z wymaganiami sprzętowo-lokalowymi w planie grupy: +5 pkt",
     "",
     "4. Wskazówki do gry:",
     "   - Przeciągnij kafelek lewym przyciskiem myszy (LPM) z panelu na siatkę lub między polami na planie.",
@@ -100,6 +95,7 @@ ZASADY_OCENIANIA_TEKST = [
     "     oraz 'Wybierz salę ▼' (listy można przewijać kółkiem myszy).",
     "   - Prawym przyciskiem myszy na kafelku umieszczonym na siatce możesz go zdjąć z planu.",
 ]
+
 
 
 KOLUMNY_MOTYWU = [
@@ -655,25 +651,38 @@ class DraggableItem:
             self.zajecie.nauczyciel = None
             self.zajecie.sala = None
 
-    def get_grid_rect(self, scroll_x: int, grid_start_x: int, grid_start_y: int, slot_w: int, slot_h: int) -> pygame.Rect:
-        x = grid_start_x + self.placed_col * slot_w - scroll_x
-        y = grid_start_y + self.placed_row * slot_h
-        w = self.zajecie.duration_slots * slot_w
-        h = slot_h
+    def get_grid_rect(self, scroll_y: int, grid_start_x: int, grid_start_y: int, day_col_w: int, slot_h: int) -> pygame.Rect:
+        x = grid_start_x + self.placed_row * day_col_w
+        y = grid_start_y + self.placed_col * slot_h - scroll_y
+        w = day_col_w
+        h = self.zajecie.duration_slots * slot_h
         return pygame.Rect(x, y, w, h)
 
     def get_selectors_rects(self, grid_rect: pygame.Rect, scale: float = 1.0) -> Tuple[pygame.Rect, pygame.Rect]:
-        dur = max(1, self.zajecie.duration_slots)
-        dur_ratio = max(0.55, min(1.25, dur / DEFAULT_DURATION_SLOTS))
+        pad_x = max(4, int(round(5 * scale)))
+        pad_bottom = max(3, int(round(4 * scale)))
+        gap = max(3, int(round(4 * scale)))
 
-        btn_h = max(19, min(max(20, (grid_rect.height - 16) // 3), int(round(22 * scale * min(1.15, max(0.85, dur_ratio))))))
-        gap = max(3, int(round(5 * scale)))
-        desired_w = int(round(205 * scale * dur_ratio))
-        max_allowed_w = max(50, grid_rect.width - 10)
-        btn_w = max(44, min(max_allowed_w, desired_w))
-        btn_x = grid_rect.centerx - btn_w // 2
+        # W pionowej siatce kolumna dnia jest szeroka (~200-320 px), a wysokość 45-min kafelka to ~45-60 px.
+        # Gdy kafelek jest szeroki lub niewysoki, układamy przyciski obok siebie w 1 wierszu na dole.
+        side_by_side = (
+            grid_rect.width >= int(round(145 * scale))
+            and (grid_rect.height < int(round(92 * scale)) or grid_rect.width >= int(round(205 * scale)))
+        )
 
-        pad_bottom = max(4, int(round(6 * scale)))
+        if side_by_side:
+            btn_h = max(16, min(int(round(22 * scale)), max(16, (grid_rect.height - 6) // 2)))
+            avail_w = max(40, grid_rect.width - 2 * pad_x - gap)
+            teacher_w = int(round(avail_w * 0.62))
+            room_w = max(24, avail_w - teacher_w)
+            btn_y = grid_rect.bottom - btn_h - pad_bottom
+            teacher_rect = pygame.Rect(grid_rect.left + pad_x, btn_y, teacher_w, btn_h)
+            room_rect = pygame.Rect(teacher_rect.right + gap, btn_y, room_w, btn_h)
+            return teacher_rect, room_rect
+
+        btn_h = max(16, min(max(17, (grid_rect.height - 14) // 3), int(round(21 * scale))))
+        btn_w = max(40, grid_rect.width - 2 * pad_x)
+        btn_x = grid_rect.left + pad_x
         room_btn_y = grid_rect.bottom - btn_h - pad_bottom
         teacher_btn_y = room_btn_y - btn_h - gap
 
@@ -694,7 +703,9 @@ class DraggableItem:
         theme: Optional[Dict[str, Any]] = None,
     ):
         t = theme or DOMYSLNY_MOTYW
-        draw_rect = rect.inflate(-4, -4)
+        draw_rect = rect.inflate(-4, -3)
+        if draw_rect.width < 8 or draw_rect.height < 8:
+            draw_rect = rect.copy()
         color = self.zajecie.kolor
 
         pygame.draw.rect(surface, color, draw_rect, border_radius=5)
@@ -711,13 +722,26 @@ class DraggableItem:
         badge_gap = max(4, int(round(5 * scale)))
 
         if show_selectors:
+            teacher_btn, room_btn = self.get_selectors_rects(draw_rect, scale=scale)
+            top_area_bottom = teacher_btn.top - max(2, int(round(3 * scale)))
+            avail_top_h = max(12, top_area_bottom - draw_rect.top)
+
             total_avail_w = max(24, draw_rect.width - 2 * side_pad)
             title_font = pobierz_czcionke_dla_dlugosci(dur, scale=scale, role="title", max_width=total_avail_w)
             group_font = pobierz_czcionke_dla_dlugosci(dur, scale=scale, role="group", max_width=total_avail_w)
 
-            top_pad = max(3, int(round(4 * scale)))
+            # Dopasuj wysokość czcionki tytułu do dostępnej góry kafelka (ważne dla krótkich zajęć 45-min)
+            max_title_h = max(12, avail_top_h - 2)
+            if title_font.get_height() > max_title_h:
+                pt_fit = max(10, int(round(max_title_h * 0.85)))
+                title_font = pygame.font.SysFont("Arial", pt_fit, bold=True)
+
+            top_pad = max(2, int(round(3 * scale)))
             title_h = title_font.get_height()
-            title_center_y = draw_rect.top + top_pad + title_h // 2
+            title_center_y = min(
+                draw_rect.top + top_pad + title_h // 2,
+                draw_rect.top + avail_top_h // 2,
+            )
 
             if badge_code:
                 badge_pt = max(9, int(round(title_font.get_height() * 0.68)))
@@ -739,30 +763,35 @@ class DraggableItem:
             text_str = przytnij_tekst_do_szerokosci(clean_name, title_font, avail_title_w)
             rysuj_tekst_z_obramowaniem(surface, title_font, text_str, text_color, (title_area_cx, title_center_y), outline_px=0)
 
-            if self.zajecie.grupy:
+            # Linia grupy tylko wtedy, gdy mieści się bezpiecznie nad przyciskami
+            grp_top = draw_rect.top + top_pad + title_h + max(1, int(round(1 * scale)))
+            if self.zajecie.grupy and (grp_top + group_font.get_height() <= top_area_bottom):
                 if len(self.zajecie.grupy) > 1:
                     grp_raw = "Grupy: " + ", ".join(g.nazwa for g in self.zajecie.grupy)
                 else:
                     grp_raw = f"Grupa: {self.zajecie.grupy[0].nazwa}"
                 grp_str = przytnij_tekst_do_szerokosci(grp_raw, group_font, total_avail_w)
-                grp_y = draw_rect.top + top_pad + title_h + max(1, int(round(1 * scale))) + group_font.get_height() // 2
+                grp_y = grp_top + group_font.get_height() // 2
                 rysuj_tekst_z_obramowaniem(surface, group_font, grp_str, t["tile_group_text"], (draw_rect.centerx, grp_y), outline_px=0)
 
-            teacher_btn, room_btn = self.get_selectors_rects(draw_rect, scale=scale)
             btn_font = pobierz_czcionke_dla_dlugosci(dur, scale=scale, role="button", max_width=max(20, teacher_btn.width - 8))
-            btn_avail_w = max(16, teacher_btn.width - 8)
+            if btn_font.get_height() > max(10, teacher_btn.height - 3):
+                btn_font = pygame.font.SysFont("Arial", max(9, teacher_btn.height - 4), bold=True)
+
+            t_avail_w = max(14, teacher_btn.width - 6)
+            r_avail_w = max(14, room_btn.width - 6)
 
             if self.zajecie.nauczyciel is not None:
                 raw_t = f"{self.zajecie.nauczyciel.imie_nazwisko} ▼"
             else:
-                raw_t = "Wybierz prowadzącego ▼"
-            t_label = przytnij_tekst_do_szerokosci(raw_t, btn_font, btn_avail_w)
+                raw_t = "Prowadzący ▼" if teacher_btn.width < int(round(145 * scale)) else "Wybierz prowadzącego ▼"
+            t_label = przytnij_tekst_do_szerokosci(raw_t, btn_font, t_avail_w)
 
             if self.zajecie.sala is not None:
                 raw_r = f"{self.zajecie.sala.numer} ▼"
             else:
-                raw_r = "Wybierz salę ▼"
-            r_label = przytnij_tekst_do_szerokosci(raw_r, btn_font, btn_avail_w)
+                raw_r = "Sala ▼" if room_btn.width < int(round(105 * scale)) else "Wybierz salę ▼"
+            r_label = przytnij_tekst_do_szerokosci(raw_r, btn_font, r_avail_w)
 
             pygame.draw.rect(surface, t["dropdown_btn_bg"], teacher_btn, border_radius=4)
             pygame.draw.rect(surface, t["text_on_accent"], teacher_btn, 1, border_radius=4)
@@ -774,6 +803,7 @@ class DraggableItem:
         else:
             total_avail_w = max(20, draw_rect.width - 2 * side_pad)
             sidebar_font = pobierz_czcionke_dla_dlugosci(dur, scale=scale, role="title", max_width=total_avail_w)
+            time_font = pobierz_czcionke_dla_dlugosci(dur, scale=scale, role="group", max_width=total_avail_w)
             if badge_code:
                 badge_pt = max(9, int(round(sidebar_font.get_height() * 0.70)))
                 badge_font = pygame.font.SysFont("Arial", badge_pt, bold=True)
@@ -791,8 +821,21 @@ class DraggableItem:
                 avail_w = total_avail_w
                 text_cx = draw_rect.centerx
 
-            text_str = przytnij_tekst_do_szerokosci(clean_name, sidebar_font, avail_w)
-            rysuj_tekst_z_obramowaniem(surface, sidebar_font, text_str, text_color, (text_cx, draw_rect.centery), outline_px=0)
+            mins = self.zajecie.duration_slots * (60 // SLOTS_PER_HOUR)
+            show_sub = draw_rect.height >= int(round(46 * scale))
+            if show_sub:
+                title_y = draw_rect.centery - max(6, time_font.get_height() // 2)
+                sub_y = draw_rect.centery + max(7, sidebar_font.get_height() // 2)
+                text_str = przytnij_tekst_do_szerokosci(clean_name, sidebar_font, avail_w)
+                rysuj_tekst_z_obramowaniem(surface, sidebar_font, text_str, text_color, (text_cx, title_y), outline_px=0)
+                sub_raw = f"{mins} min"
+                if len(self.zajecie.grupy) > 1:
+                    sub_raw += f"  •  {', '.join(g.nazwa for g in self.zajecie.grupy)}"
+                sub_str = przytnij_tekst_do_szerokosci(sub_raw, time_font, avail_w)
+                rysuj_tekst_z_obramowaniem(surface, time_font, sub_str, t["tile_group_text"], (text_cx, sub_y), outline_px=0)
+            else:
+                text_str = przytnij_tekst_do_szerokosci(clean_name, sidebar_font, avail_w)
+                rysuj_tekst_z_obramowaniem(surface, sidebar_font, text_str, text_color, (text_cx, draw_rect.centery), outline_px=0)
 
     def draw_sidebar(self, surface, font, is_selected, scroll_y, scale: float = 1.0, theme: Optional[Dict[str, Any]] = None):
         if self.is_placed and not self.dragging:
@@ -805,21 +848,21 @@ class DraggableItem:
         self,
         surface,
         font,
-        scroll_x,
+        scroll_y,
         grid_start_x: int,
         grid_start_y: int,
-        slot_w: int,
+        day_col_w: int,
         slot_h: int,
         small_font=None,
-        screen_width=SCREEN_WIDTH,
+        screen_height=SCREEN_HEIGHT,
         scale: float = 1.0,
         theme: Optional[Dict[str, Any]] = None,
     ):
         if not self.is_placed or self.dragging:
             return
 
-        rect = self.get_grid_rect(scroll_x, grid_start_x, grid_start_y, slot_w, slot_h)
-        if rect.right > grid_start_x and rect.left < screen_width:
+        rect = self.get_grid_rect(scroll_y, grid_start_x, grid_start_y, day_col_w, slot_h)
+        if rect.bottom > grid_start_y and rect.top < screen_height:
             self.draw_item(
                 surface,
                 font,
@@ -888,7 +931,7 @@ class PlannerGame:
         self.view_dropdown_max_visible: int = 6
 
         self.zapamietane_widoki: Dict[str, Dict[str, Any]] = {
-            "Plan grupy": {"scroll_x": 0, "sidebar_scroll_y": 0}
+            "Plan grupy": {"scroll_y": 0, "sidebar_scroll_y": 0}
         }
 
         # Stany nakładek ("sale", "nauczyciele", "przedmioty", "sylabusy", "instrukcja", "potwierdz_ocene", "wynik_oceny")
@@ -915,8 +958,12 @@ class PlannerGame:
         self.reset_btn_rect = pygame.Rect(0, 0, 124, 40)
         self.btn_przeslij_do_oceny_rect = pygame.Rect(0, 0, 180, 38)
 
-        self.scroll_x = 0
-        self.max_scroll_x = 0
+        self.scroll_y = 0
+        self.max_scroll_y = 0
+        self.day_col_width = BASE_SLOT_WIDTH
+        self.grid_total_width = BASE_SLOT_WIDTH * len(DAYS)
+        self.grid_visible_height = TOTAL_SLOTS * BASE_SLOT_HEIGHT
+        self.grid_header_height = 36
 
         self.sidebar_scroll_y = 0
         self.max_sidebar_scroll_y = 0
@@ -980,19 +1027,6 @@ class PlannerGame:
     def _aktualizuj_skale_i_fonty(self):
         self.ui_scale = oblicz_skale_ui(self.width, self.height)
 
-        max_needed_sidebar = max(
-            BASE_SIDEBAR_WIDTH,
-            int(round(12 * BASE_SLOT_WIDTH * self.ui_scale)) + 40,
-        )
-        self.sidebar_width = max(int(round(BASE_SIDEBAR_WIDTH * self.ui_scale)), max_needed_sidebar)
-        self.days_column_width = int(round(BASE_DAYS_COLUMN_WIDTH * self.ui_scale))
-        self.grid_start_x = self.sidebar_width + self.days_column_width
-        self.grid_start_y = int(round(BASE_GRID_START_Y * self.ui_scale))
-
-        self.slot_width = int(round(BASE_SLOT_WIDTH * self.ui_scale))
-        self.slot_height = int(round(BASE_SLOT_HEIGHT * self.ui_scale))
-        self.grid_end_padding = int(round(BASE_GRID_END_PADDING * self.ui_scale))
-
         small_sz = max(14, int(round(14.5 * self.ui_scale)))
         med_sz = max(18, int(round(17.5 * self.ui_scale)))
         large_sz = max(26, int(round(26.0 * self.ui_scale)))
@@ -1002,13 +1036,48 @@ class PlannerGame:
         self.font_medium = pygame.font.SysFont("Arial", med_sz, bold=True)
         self.font_large = pygame.font.SysFont("Arial", large_sz, bold=True)
 
+        # Lewy panel musi zmieścić tytuł "M.I.R. Planner" + selektor widoku grupy/nauczyciela
+        title_w = self.font_large.size("M.I.R. Planner")[0]
+        min_sidebar_for_header = 20 + title_w + max(145, int(round(165 * self.ui_scale)))
+        self.sidebar_width = max(int(round(BASE_SIDEBAR_WIDTH * self.ui_scale)), min_sidebar_for_header)
+
+        # Oś godzin po lewej stronie siatki (zamiast kolumny dni)
+        self.days_column_width = max(58, int(round(BASE_DAYS_COLUMN_WIDTH * self.ui_scale)))
+        self.grid_start_x = self.sidebar_width + self.days_column_width
+
+        self.grid_header_height = max(32, int(round(36 * self.ui_scale)))
+        self.grid_start_y = max(96, int(round(BASE_GRID_START_Y * self.ui_scale)))
+        self.grid_end_padding = int(round(BASE_GRID_END_PADDING * self.ui_scale))
+
+        right_margin = max(14, int(round(18 * self.ui_scale)))
+        submit_h = max(32, int(round(36 * self.ui_scale)))
+        bottom_margin = max(10, int(round(12 * self.ui_scale)))
+        bottom_reserved = submit_h + bottom_margin * 2
+
+        avail_grid_w = max(350, self.width - self.grid_start_x - right_margin)
+        self.day_col_width = max(70, avail_grid_w // len(DAYS))
+        self.grid_total_width = self.day_col_width * len(DAYS)
+        self.slot_width = self.day_col_width
+
+        avail_grid_h = max(280, self.height - self.grid_start_y - bottom_reserved)
+        min_slot_h = max(12, int(round(13.0 * self.ui_scale)))
+        self.slot_height = max(min_slot_h, avail_grid_h // TOTAL_SLOTS)
+
+        total_slots_px = TOTAL_SLOTS * self.slot_height
+        if total_slots_px <= avail_grid_h:
+            self.grid_visible_height = total_slots_px
+        else:
+            self.grid_visible_height = avail_grid_h
+
     def _przelicz_pozycje_kafelkow_w_panelu(self):
-        step_y = self.slot_height + max(16, int(round(16 * self.ui_scale)))
-        start_y = max(100, int(round(100 * self.ui_scale)))
-        margin_x = max(10, int(round(10 * self.ui_scale)))
+        gap_y = max(10, int(round(11 * self.ui_scale)))
+        start_y = max(102, int(round(104 * self.ui_scale)))
+        margin_x = max(12, int(round(14 * self.ui_scale)))
+        scrollbar_reserve = max(18, int(round(20 * self.ui_scale)))
+        card_w = max(120, self.sidebar_width - margin_x - scrollbar_reserve)
 
         active_group_name = self._pobierz_aktywna_grupe_widoku()
-        visible_idx = 0
+        curr_y = start_y
         unplaced_bottoms = []
         sorted_items = sorted(
             self.draggable_items,
@@ -1018,9 +1087,10 @@ class PlannerGame:
             ),
         )
         for item in sorted_items:
-            item_w = item.zajecie.duration_slots * self.slot_width
-            item_h = self.slot_height
-            item_x = max(margin_x, (self.sidebar_width - item_w) // 2)
+            unit_h = max(10, int(round(11.5 * self.ui_scale)))
+            item_h = max(int(round(46 * self.ui_scale)), item.zajecie.duration_slots * unit_h)
+            item_w = card_w
+            item_x = margin_x
 
             if item.is_placed:
                 continue
@@ -1028,8 +1098,8 @@ class PlannerGame:
             if not self._czy_kafelek_widoczny_w_panelu(item, active_group_name):
                 continue
 
-            y_pos = start_y + visible_idx * step_y
-            visible_idx += 1
+            y_pos = curr_y
+            curr_y += item_h + gap_y
 
             item.home_rect = pygame.Rect(item_x, y_pos, item_w, item_h)
             unplaced_bottoms.append(item.home_rect.bottom)
@@ -1053,7 +1123,7 @@ class PlannerGame:
             self.aktywna_grupa = next(iter(self.grupy_dict.keys()))
         self._przelicz_pozycje_kafelkow_w_panelu()
 
-        btn_y = max(14, int(round(20 * self.ui_scale)))
+        btn_y = max(14, int(round(18 * self.ui_scale)))
         btn_h = max(34, int(round(38 * self.ui_scale)))
 
         title_w = self.font_large.size("M.I.R. Planner")[0]
@@ -1063,7 +1133,7 @@ class PlannerGame:
         self.view_selector_rect = pygame.Rect(view_x, btn_y, view_w, btn_h)
 
         top_btn_start_x = self.sidebar_width + max(12, int(round(16 * self.ui_scale)))
-        right_margin = max(12, int(round(16 * self.ui_scale)))
+        right_margin = max(14, int(round(18 * self.ui_scale)))
         avail_bar_w = max(420, self.width - top_btn_start_x - right_margin)
         gap = max(5, int(round(6 * self.ui_scale)))
 
@@ -1088,15 +1158,13 @@ class PlannerGame:
         # Przycisk "Prześlij do oceny" pod obszarem planu, po prawej stronie
         submit_w = max(165, int(round(185 * self.ui_scale)))
         submit_h = max(32, int(round(36 * self.ui_scale)))
-        grid_bottom_y = self.grid_start_y + len(DAYS) * self.slot_height
+        grid_bottom_y = self.grid_start_y + self.grid_visible_height
         submit_y = min(self.height - submit_h - 8, grid_bottom_y + max(8, int(round(10 * self.ui_scale))))
-        submit_x = max(self.grid_start_x + 12, self.width - submit_w - right_margin)
+        submit_x = max(self.grid_start_x + 12, self.grid_start_x + self.grid_total_width - submit_w)
         self.btn_przeslij_do_oceny_rect = pygame.Rect(submit_x, submit_y, submit_w, submit_h)
 
-        self.max_scroll_x = max(
-            0, (TOTAL_SLOTS * self.slot_width) + self.grid_end_padding - (self.width - self.grid_start_x)
-        )
-        self.scroll_x = max(0, min(self.scroll_x, self.max_scroll_x))
+        self.max_scroll_y = max(0, (TOTAL_SLOTS * self.slot_height) - self.grid_visible_height)
+        self.scroll_y = max(0, min(self.scroll_y, self.max_scroll_y))
 
         active_group_name = self._pobierz_aktywna_grupe_widoku()
         visible_unplaced = [
@@ -1450,6 +1518,8 @@ class PlannerGame:
             return self.view_mode[len("Plan nauczyciela: "):]
         if self.view_mode.startswith("Plan: "):
             return self.view_mode[len("Plan: "):]
+        if self._pobierz_aktywna_grupe_widoku() is None and self.view_mode in self.plany_nauczycieli:
+            return self.view_mode
         return None
 
     def _czy_kafelek_widoczny_w_panelu(self, item: DraggableItem, active_group_name: Optional[str]) -> bool:
@@ -1478,7 +1548,7 @@ class PlannerGame:
             if g_label not in self.view_options:
                 self.view_options.append(g_label)
             if g_label not in self.zapamietane_widoki:
-                self.zapamietane_widoki[g_label] = {"scroll_x": 0, "sidebar_scroll_y": 0}
+                self.zapamietane_widoki[g_label] = {"scroll_y": 0, "sidebar_scroll_y": 0}
 
         if not self.view_options:
             self.view_options.append("Plan grupy")
@@ -1509,18 +1579,18 @@ class PlannerGame:
                     )
                     for a in raw_acts
                 ]
-            view_label = f"Plan nauczyciela: {imie_n}"
+            view_label = imie_n
             if view_label not in self.view_options:
                 self.view_options.append(view_label)
             if view_label not in self.zapamietane_widoki:
-                self.zapamietane_widoki[view_label] = {"scroll_x": 0, "sidebar_scroll_y": 0}
+                self.zapamietane_widoki[view_label] = {"scroll_y": 0, "sidebar_scroll_y": 0}
 
         if self.view_mode not in self.view_options:
             self.view_mode = self.view_options[0]
 
     def _zapamietaj_obecny_widok(self):
         self.zapamietane_widoki[self.view_mode] = {
-            "scroll_x": self.scroll_x,
+            "scroll_y": self.scroll_y,
             "sidebar_scroll_y": self.sidebar_scroll_y,
         }
 
@@ -1534,8 +1604,8 @@ class PlannerGame:
         self.selected_item = None
         self.dragged_item = None
         self._przelicz_pozycje_kafelkow_w_panelu()
-        stan = self.zapamietane_widoki.get(nowy_widok, {"scroll_x": 0, "sidebar_scroll_y": 0})
-        self.scroll_x = max(0, min(stan.get("scroll_x", 0), self.max_scroll_x))
+        stan = self.zapamietane_widoki.get(nowy_widok, {"scroll_y": 0, "sidebar_scroll_y": 0})
+        self.scroll_y = max(0, min(stan.get("scroll_y", 0), self.max_scroll_y))
         self.sidebar_scroll_y = max(0, min(stan.get("sidebar_scroll_y", 0), self.max_sidebar_scroll_y))
 
     def nauczyciel_ma_aktywnosc_w_czasie(self, nauczyciel: Optional[Nauczyciel], row_idx: int, start_slot: int, duration_slots: int) -> bool:
@@ -1561,7 +1631,6 @@ class PlannerGame:
         punkty_bazowe = 100
         punkty = punkty_bazowe
         pozycje: List[PozycjaOceny] = []
-        uchybienia_sprzetowo_lokalowe = 0
 
         # Zajęcia umieszczone w planie dotyczącym danej grupy, posortowane deterministycznie
         placed_group_items = [
@@ -1587,26 +1656,6 @@ class PlannerGame:
                 ",".join(it.zajecie.nazwy_grup()),
             )
         )
-
-        # Brak przypisanego nauczyciela lub brak przypisanej sali na siatce: -15 pkt
-        for it in placed_group_items:
-            if it.zajecie.nauczyciel is None:
-                punkty -= 15
-                pozycje.append(
-                    PozycjaOceny(
-                        -15,
-                        f"Brak przypisanego nauczyciela dla {it.zajecie.przedmiot.nazwa} ({DAYS[it.placed_row]} {slot_na_godzine_str(it.placed_col)})",
-                    )
-                )
-            if it.zajecie.sala is None:
-                punkty -= 15
-                uchybienia_sprzetowo_lokalowe += 1
-                pozycje.append(
-                    PozycjaOceny(
-                        -15,
-                        f"Brak przypisanej sali dla {it.zajecie.przedmiot.nazwa} ({DAYS[it.placed_row]} {slot_na_godzine_str(it.placed_col)})",
-                    )
-                )
 
         # 1. Zajęcia w poniedziałki w godz. 8:00 - 8:30 (slot 0..2): -2 pkt za każde takie zajęcie
         slot_8_00 = godzina_na_slot("08:00")
@@ -1690,34 +1739,6 @@ class PlannerGame:
                     )
                 )
 
-            # Nieprzerwane ciągi zajęć (brak przerwy = przylegające sloty): kara -3 pkt za każdy blok > 3 godz. (12 slotów)
-            ciag_start = day_items[0].placed_col
-            ciag_end = ciag_start + day_items[0].zajecie.duration_slots
-            ciagi_dniowe: List[Tuple[int, int]] = []
-            for it in day_items[1:]:
-                s_curr = it.placed_col
-                e_curr = s_curr + it.zajecie.duration_slots
-                if s_curr == ciag_end:
-                    ciag_end = max(ciag_end, e_curr)
-                else:
-                    ciagi_dniowe.append((ciag_start, ciag_end))
-                    ciag_start = s_curr
-                    ciag_end = e_curr
-            ciagi_dniowe.append((ciag_start, ciag_end))
-
-            for c_start, c_end in ciagi_dniowe:
-                ciag_sloty = c_end - c_start
-                if ciag_sloty > 12:
-                    nadwyzka_h = (ciag_sloty - 12 + 3) // 4
-                    kara_ciag = -3 * nadwyzka_h
-                    punkty += kara_ciag
-                    pozycje.append(
-                        PozycjaOceny(
-                            kara_ciag,
-                            f"Nieprzerwany ciąg zajęć > 3 godz. w dn. {dzien} ({slot_na_godzine_str(c_start)}-{slot_na_godzine_str(c_end)}, {ciag_sloty * 15 / 60:.1f} godz.)",
-                        )
-                    )
-
             # Przerwy między kolejnymi zajęciami w danym dniu
             max_gap_slots = 0
             for i in range(len(day_items) - 1):
@@ -1793,13 +1814,12 @@ class PlannerGame:
                 punkty -= 100
                 pozycje.append(PozycjaOceny(-100, f"Brak wymaganego przedmiotu: {req_p}"))
 
-        # 5. Przypisanie zajęć do sali: brak wymaganego sprzętu (-5 pkt) oraz pojemność sali vs liczebność grupy (-15 pkt)
+        # 5. Przypisanie zajęć do sali w której nie ma wymaganego sprzętu: -5 pkt
         for it in placed_group_items:
             wymagany_sprzet = list(it.zajecie.wymagania or it.zajecie.przedmiot.wymagane_wyposazenie or [])
             if wymagany_sprzet:
                 if it.zajecie.sala is None:
                     punkty -= 5
-                    uchybienia_sprzetowo_lokalowe += 1
                     pozycje.append(
                         PozycjaOceny(
                             -5,
@@ -1810,33 +1830,12 @@ class PlannerGame:
                     brakujacy = [w for w in wymagany_sprzet if not it.zajecie.sala.posiada_wyposazenie(w)]
                     if brakujacy:
                         punkty -= 5
-                        uchybienia_sprzetowo_lokalowe += 1
                         pozycje.append(
                             PozycjaOceny(
                                 -5,
                                 f"Sala {it.zajecie.sala.numer} bez sprzętu ({', '.join(brakujacy)}) dla {it.zajecie.przedmiot.nazwa}",
                             )
                         )
-
-            if it.zajecie.sala is not None:
-                if it.zajecie.grupy:
-                    liczebnosc_zajec = sum(g.liczebnosc for g in it.zajecie.grupy)
-                else:
-                    liczebnosc_zajec = self.grupy_dict[nazwa_grupy].liczebnosc if nazwa_grupy in self.grupy_dict else 0
-                if it.zajecie.sala.pojemnosc < liczebnosc_zajec:
-                    punkty -= 15
-                    uchybienia_sprzetowo_lokalowe += 1
-                    pozycje.append(
-                        PozycjaOceny(
-                            -15,
-                            f"Za mała sala {it.zajecie.sala.numer} ({it.zajecie.sala.pojemnosc} m.) dla {liczebnosc_zajec} os. ({it.zajecie.przedmiot.nazwa})",
-                        )
-                    )
-
-        # Bonus za pełną zgodność z wymaganiami sprzętowo-lokalowymi w planie grupy: +5 pkt
-        if uchybienia_sprzetowo_lokalowe == 0:
-            punkty += 5
-            pozycje.append(PozycjaOceny(+5, "Pełna zgodność z wymaganiami sprzętowo-lokalowymi"))
 
         # 6. Przypisanie zajęć w trakcie, gdy nauczyciel ma w swoim planie inne aktywności: -10 pkt
         for it in placed_group_items:
@@ -1855,13 +1854,14 @@ class PlannerGame:
                         )
                     )
 
-        # 7. Nauczyciel ma w jednym momencie >= 2 zajęcia (-100 pkt), przerwa < 15 min (-3 pkt) lub okienko > 1 godz. (-2 pkt)
+        # 7. Nauczyciel ma w jednym momencie >= 2 zajęcia oraz przerwa < 15 min między zajęciami nauczyciela: -100 pkt / -3 pkt
         by_teacher: Dict[str, List[DraggableItem]] = {}
         for it in all_placed_items:
             if it.zajecie.nauczyciel is not None:
                 by_teacher.setdefault(it.zajecie.nauczyciel.imie_nazwisko, []).append(it)
 
         for t_name, t_items in by_teacher.items():
+            # Sprawdzamy tylko zajęcia dotykające ocenianej grupy, aby ocena była powiązana z planem grupy
             t_day_groups: Dict[int, List[DraggableItem]] = {r: [] for r in range(len(DAYS))}
             for ti in t_items:
                 if 0 <= ti.placed_row < len(DAYS):
@@ -1899,14 +1899,6 @@ class PlannerGame:
                                     PozycjaOceny(
                                         -3,
                                         f"Nauczyciel {t_name} ma przerwę < 15 min między zajęciami ({DAYS[r]})",
-                                    )
-                                )
-                            elif gap > 4:
-                                punkty -= 2
-                                pozycje.append(
-                                    PozycjaOceny(
-                                        -2,
-                                        f"Okienko nauczyciela {t_name} > 1 godz. ({gap * 15} min, {DAYS[r]})",
                                     )
                                 )
 
@@ -2114,13 +2106,14 @@ class PlannerGame:
         return pygame.Rect(sb_x, handle_y, 8, handle_h)
 
     def get_grid_scrollbar_rect(self):
-        if self.max_scroll_x <= 0:
+        if self.max_scroll_y <= 0:
             return None
-        bar_width = self.width - self.grid_start_x - 20
-        bar_y = self.height - 20
-        handle_width = max(40, bar_width * (bar_width / (bar_width + self.max_scroll_x)))
-        handle_x = self.grid_start_x + (self.scroll_x / self.max_scroll_x) * (bar_width - handle_width)
-        return pygame.Rect(handle_x, bar_y, handle_width, 12)
+        bar_x = self.grid_start_x + self.grid_total_width + 4
+        bar_y = self.grid_start_y
+        bar_height = self.grid_visible_height
+        handle_height = max(30, int(bar_height * (bar_height / (bar_height + self.max_scroll_y))))
+        handle_y = bar_y + int((self.scroll_y / self.max_scroll_y) * (bar_height - handle_height))
+        return pygame.Rect(bar_x, handle_y, 10, handle_height)
 
     def get_sidebar_scrollbar_rect(self):
         if self.max_sidebar_scroll_y <= 0:
@@ -2136,6 +2129,7 @@ class PlannerGame:
         self._zamknij_dropdown()
         self.active_overlay = nazwa
         self.overlay_scroll_y = 0
+
 
     # --- MENU GŁÓWNE I WYBÓR POZIOMU ---
     @staticmethod
@@ -2208,6 +2202,7 @@ class PlannerGame:
 
         wyniki: List[Dict[str, str]] = []
         for entry in sorted(os.listdir(poziomy_dir), key=str.casefold):
+            # Tylko foldery o nazwie złożonej wyłącznie z małych liter a-z (bez spacji, cyfr i polskich znaków)
             if not re.fullmatch(r"[a-z]+", entry):
                 continue
             full_path = os.path.join(poziomy_dir, entry)
@@ -2293,6 +2288,7 @@ class PlannerGame:
             )
             return
 
+        # Sprawdzenie niepustości nazwapoziomu.txt
         try:
             with open(os.path.join(level_dir, "nazwapoziomu.txt"), mode="r", encoding="utf-8-sig") as f:
                 first_line = f.readline().strip()
@@ -2304,13 +2300,14 @@ class PlannerGame:
             )
             return
 
+        # Reset stanu rozgrywki przed załadowaniem wybranego poziomu
         self._zamknij_dropdown()
         self.view_dropdown_open = False
         self.active_overlay = None
         self.overlay_scroll_y = 0
         self.selected_item = None
         self.dragged_item = None
-        self.scroll_x = 0
+        self.scroll_y = 0
         self.sidebar_scroll_y = 0
 
         self.draggable_items.clear()
@@ -2326,7 +2323,7 @@ class PlannerGame:
         self.ostatnie_wyniki_wszystkich_grup = []
         self.aktywna_grupa = None
         self.view_options = []
-        self.zapamietane_widoki = {"Plan grupy": {"scroll_x": 0, "sidebar_scroll_y": 0}}
+        self.zapamietane_widoki = {"Plan grupy": {"scroll_y": 0, "sidebar_scroll_y": 0}}
 
         self.current_level_dir = level_dir
         self.current_level_name = first_line[:100]
@@ -2428,6 +2425,7 @@ class PlannerGame:
         no_lbl = przytnij_tekst_do_szerokosci("Nie, dalej robię plan", btn_font, max(20, no_rect.width - 12))
         no_surf = btn_font.render(no_lbl, True, t["text_on_accent"])
         self.screen.blit(no_surf, no_surf.get_rect(center=no_rect.center))
+
 
     def _wczytaj_motywy_z_folderu(self):
         """
@@ -2784,6 +2782,7 @@ class PlannerGame:
         s_rect = s_surf.get_rect(centerx=cx, top=h_rect.bottom + max(4, int(round(6 * self.ui_scale))))
         self.screen.blit(s_surf, s_rect)
 
+        # Komunikat błędu (np. gdy brakowało wymaganych plików)
         msg_bottom = s_rect.bottom
         if self.level_status_message:
             err_font = pygame.font.SysFont("Arial", max(13, int(round(15 * self.ui_scale))), bold=True)
@@ -2793,6 +2792,7 @@ class PlannerGame:
             self.screen.blit(err_surf, err_rect)
             msg_bottom = err_rect.bottom
 
+        # Przycisk powrotu do menu głównego na dole
         back_w = max(210, int(round(240 * self.ui_scale)))
         back_h = max(40, int(round(46 * self.ui_scale)))
         back_rect = pygame.Rect(
@@ -2811,11 +2811,13 @@ class PlannerGame:
         b_surf = back_font.render("← Wróć do menu", True, t["text_on_accent"])
         self.screen.blit(b_surf, b_surf.get_rect(center=back_rect.center))
 
+        # Obszar poziomego wiersza kart poziomów
         sb_h = max(12, int(round(14 * self.ui_scale)))
         sb_gap = max(10, int(round(14 * self.ui_scale)))
         cards_top = msg_bottom + max(14, int(round(18 * self.ui_scale)))
         cards_bottom = back_rect.top - sb_h - sb_gap - max(8, int(round(12 * self.ui_scale)))
         card_h = max(240, cards_bottom - cards_top)
+        # Prostokąt wyższy niż szerszy (proporcja szerokości do wysokości ok. 0.54)
         card_w = max(195, min(int(round(card_h * 0.56)), int(round(290 * self.ui_scale))))
         card_gap = max(18, int(round(24 * self.ui_scale)))
 
@@ -2867,6 +2869,7 @@ class PlannerGame:
             if card_rect.right < viewport_rect.left or card_rect.left > viewport_rect.right:
                 continue
 
+            # Najpierw wypełnienie tła karty; ramka rysowana jest na wierzchu po treści karty
             pygame.draw.rect(self.screen, t["level_card_bg"], card_rect, border_radius=12)
 
             inner_pad_x = max(14, int(round(16 * self.ui_scale)))
@@ -2874,6 +2877,7 @@ class PlannerGame:
             card_inner_clip = card_rect.inflate(-6, -6).clip(viewport_rect)
             self.screen.set_clip(card_inner_clip)
 
+            # Nagłówek (nazwa poziomu — zawijana max do 2 linii, aby zawsze mieściła się w karcie)
             title_lines = zawin_tekst(lvl["title"], card_title_font, avail_inner_w)
             if len(title_lines) > 2:
                 title_lines = [
@@ -2896,6 +2900,7 @@ class PlannerGame:
                 1,
             )
 
+            # Przycisk "Wybierz poziom" na dole karty
             sel_btn_h = max(36, int(round(42 * self.ui_scale)))
             sel_btn_w = max(60, card_w - 2 * inner_pad_x)
             sel_btn_rect = pygame.Rect(
@@ -2905,6 +2910,7 @@ class PlannerGame:
                 sel_btn_h,
             )
 
+            # Opis poziomu dopasowany rozmiarem czcionki tak, aby cały zmieścił się w karcie
             desc_top = sep_y + max(8, int(round(10 * self.ui_scale)))
             desc_bottom = sel_btn_rect.top - max(10, int(round(12 * self.ui_scale)))
             avail_desc_h = max(24, desc_bottom - desc_top)
@@ -2929,6 +2935,7 @@ class PlannerGame:
                 d_curr_y += d_line_h
             self.screen.set_clip(card_inner_clip)
 
+            # Rysowanie przycisku "Wybierz poziom"
             is_btn_hover = sel_btn_rect.collidepoint(mouse_pos) and viewport_rect.collidepoint(mouse_pos)
             pygame.draw.rect(self.screen, btn_hover if is_btn_hover else btn_base, sel_btn_rect, border_radius=8)
             pygame.draw.rect(self.screen, btn_border, sel_btn_rect, 1, border_radius=8)
@@ -2936,15 +2943,18 @@ class PlannerGame:
             sb_surf = select_btn_font.render(sb_lbl, True, t["text_on_accent"])
             self.screen.blit(sb_surf, sb_surf.get_rect(center=sel_btn_rect.center))
 
+            # Ramka karty rysowana po treści, aby wyraźnie zamykała kartę i przykrywała brzeg pod treścią
             self.screen.set_clip(viewport_rect)
             pygame.draw.rect(self.screen, t["level_card_border"], card_rect, 3, border_radius=12)
 
+            # Przycięcie klikalnego obszaru przycisku do widocznego viewportu
             clipped_btn = sel_btn_rect.clip(viewport_rect)
             if clipped_btn.width > 0 and clipped_btn.height > 0:
                 self.level_card_buttons.append((clipped_btn, lvl))
 
         self.screen.set_clip(None)
 
+        # Poziomy scrollbar pod wierszem kart (przesuwany LPM oraz kółkiem myszy)
         if self.max_level_scroll_x > 0:
             sb_x = viewport_rect.left
             sb_y = viewport_rect.bottom + max(8, int(round(10 * self.ui_scale)))
@@ -2955,6 +2965,7 @@ class PlannerGame:
                 col = t["scrollbar_active"] if self.dragging_level_scrollbar else t["scrollbar_thumb"]
                 pygame.draw.rect(self.screen, col, handle, border_radius=sb_h // 2)
 
+        # Ramka panelu rysowana na wierzchu całej zawartości
         pygame.draw.rect(self.screen, t["panel_border"], panel_rect, 2, border_radius=14)
 
     def handle_menu_and_level_events(self, event: pygame.event.Event) -> bool:
@@ -3110,8 +3121,8 @@ class PlannerGame:
                         self.sidebar_scroll_y = max(0, min(self.sidebar_scroll_y, self.max_sidebar_scroll_y))
                     else:
                         self._zamknij_dropdown()
-                        self.scroll_x -= event.y * 60
-                        self.scroll_x = max(0, min(self.scroll_x, self.max_scroll_x))
+                        self.scroll_y -= event.y * 45
+                        self.scroll_y = max(0, min(self.scroll_y, self.max_scroll_y))
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
@@ -3231,7 +3242,7 @@ class PlannerGame:
                     grid_handle = self.get_grid_scrollbar_rect()
                     if grid_handle and grid_handle.collidepoint(mouse_pos):
                         self.dragging_grid_scrollbar = True
-                        self.scroll_drag_offset = mouse_pos[0] - grid_handle.x
+                        self.scroll_drag_offset = mouse_pos[1] - grid_handle.y
                         continue
 
                     side_handle = self.get_sidebar_scrollbar_rect()
@@ -3257,19 +3268,22 @@ class PlannerGame:
                                 item.offset_y = test_rect.y - mouse_pos[1]
                                 break
 
-                    elif mouse_pos[0] >= self.grid_start_x and mouse_pos[1] >= self.grid_start_y:
+                    elif (
+                        self.grid_start_x <= mouse_pos[0] < self.grid_start_x + self.grid_total_width
+                        and self.grid_start_y <= mouse_pos[1] < self.grid_start_y + self.grid_visible_height
+                    ):
                         for item in reversed(self.draggable_items):
                             if not self._czy_kafelek_widoczny_na_siatce(item):
                                 continue
                             rect = item.get_grid_rect(
-                                self.scroll_x,
+                                self.scroll_y,
                                 self.grid_start_x,
                                 self.grid_start_y,
-                                self.slot_width,
+                                self.day_col_width,
                                 self.slot_height,
                             )
                             if rect.collidepoint(mouse_pos):
-                                draw_rect = rect.inflate(-4, -4)
+                                draw_rect = rect.inflate(-4, -3)
                                 teacher_btn, room_btn = item.get_selectors_rects(draw_rect, scale=self.ui_scale)
                                 if teacher_btn.collidepoint(mouse_pos):
                                     self._otworz_dropdown(item, "teacher")
@@ -3314,11 +3328,14 @@ class PlannerGame:
                         if not clicked_any:
                             self.selected_item = None
 
-                    elif mouse_pos[0] >= self.grid_start_x and mouse_pos[1] >= self.grid_start_y:
+                    elif (
+                        self.grid_start_x <= mouse_pos[0] < self.grid_start_x + self.grid_total_width
+                        and self.grid_start_y <= mouse_pos[1] < self.grid_start_y + self.grid_visible_height
+                    ):
                         active_group_name = self._pobierz_aktywna_grupe_widoku()
                         if active_group_name is not None and self.selected_item and not self.selected_item.is_placed:
-                            target_col = int((mouse_pos[0] - self.grid_start_x + self.scroll_x) // self.slot_width)
-                            target_row = int((mouse_pos[1] - self.grid_start_y) // self.slot_height)
+                            target_row = int((mouse_pos[0] - self.grid_start_x) // self.day_col_width)
+                            target_col = int((mouse_pos[1] - self.grid_start_y + self.scroll_y) // self.slot_height)
 
                             if self.can_place(target_col, target_row, self.selected_item.zajecie.duration_slots, moving_item=self.selected_item):
                                 self._umiesc_kafelek_z_obsluga_kolizji(self.selected_item, target_col, target_row)
@@ -3330,10 +3347,10 @@ class PlannerGame:
                                 if not self._czy_kafelek_widoczny_na_siatce(item):
                                     continue
                                 rect = item.get_grid_rect(
-                                    self.scroll_x,
+                                    self.scroll_y,
                                     self.grid_start_x,
                                     self.grid_start_y,
-                                    self.slot_width,
+                                    self.day_col_width,
                                     self.slot_height,
                                 )
                                 if rect.collidepoint(mouse_pos):
@@ -3361,10 +3378,13 @@ class PlannerGame:
                                 self._przelicz_pozycje_kafelkow_w_panelu()
                                 self.dragged_item.rect = self.dragged_item.home_rect.copy()
                                 self.selected_item = None
-                            elif mouse_pos[0] >= self.grid_start_x and mouse_pos[1] >= self.grid_start_y:
+                            elif (
+                                self.grid_start_x <= mouse_pos[0] < self.grid_start_x + self.grid_total_width
+                                and self.grid_start_y <= mouse_pos[1] < self.grid_start_y + self.grid_visible_height
+                            ):
                                 active_teacher_view = self._pobierz_aktywnego_nauczyciela_widoku()
-                                target_col = round((self.dragged_item.rect.x - self.grid_start_x + self.scroll_x) / self.slot_width)
-                                target_row = round((self.dragged_item.rect.y - self.grid_start_y) / self.slot_height)
+                                target_row = int((mouse_pos[0] - self.grid_start_x) // self.day_col_width)
+                                target_col = round((self.dragged_item.rect.y - self.grid_start_y + self.scroll_y) / self.slot_height)
 
                                 if self.can_place(
                                     target_col,
@@ -3413,14 +3433,14 @@ class PlannerGame:
                             self.overlay_scroll_y = ratio * self.max_overlay_scroll_y
 
                 elif self.dragging_grid_scrollbar:
-                    bar_width = self.width - self.grid_start_x - 20
+                    bar_height = self.grid_visible_height
                     handle = self.get_grid_scrollbar_rect()
                     if handle:
-                        new_x = mouse_pos[0] - self.scroll_drag_offset - self.grid_start_x
-                        max_handle_x = bar_width - handle.width
-                        if max_handle_x > 0:
-                            ratio = max(0, min(1, new_x / max_handle_x))
-                            self.scroll_x = ratio * self.max_scroll_x
+                        new_y = mouse_pos[1] - self.scroll_drag_offset - self.grid_start_y
+                        max_handle_y = bar_height - handle.height
+                        if max_handle_y > 0:
+                            ratio = max(0, min(1, new_y / max_handle_y))
+                            self.scroll_y = ratio * self.max_scroll_y
 
                 elif self.dragging_sidebar_scrollbar:
                     bar_height = self.height - 100
@@ -3438,6 +3458,17 @@ class PlannerGame:
                         dy = abs(mouse_pos[1] - self.mouse_down_pos[1])
                         if dx > 5 or dy > 5:
                             self.dragged_item.dragging = True
+                            # Dopasuj rozmiar przeciąganego kafelka do wymiarów komórki na siatce
+                            new_w = self.day_col_width
+                            new_h = self.dragged_item.zajecie.duration_slots * self.slot_height
+                            old_w = max(1, self.dragged_item.rect.width)
+                            old_h = max(1, self.dragged_item.rect.height)
+                            rel_x = max(0.1, min(0.9, -self.dragged_item.offset_x / old_w))
+                            rel_y = max(0.1, min(0.9, -self.dragged_item.offset_y / old_h))
+                            self.dragged_item.rect.width = new_w
+                            self.dragged_item.rect.height = new_h
+                            self.dragged_item.offset_x = -int(round(rel_x * new_w))
+                            self.dragged_item.offset_y = -int(round(rel_y * new_h))
                             if self.dragged_item in self.draggable_items:
                                 self.draggable_items.remove(self.dragged_item)
                                 self.draggable_items.append(self.dragged_item)
@@ -3492,58 +3523,61 @@ class PlannerGame:
 
     def draw_grid_scrollbar(self):
         t = self.current_theme
-        if self.max_scroll_x > 0:
-            bar_width = self.width - self.grid_start_x - 20
-            bar_y = self.height - 20
+        if self.max_scroll_y > 0:
+            bar_x = self.grid_start_x + self.grid_total_width + 4
+            bar_y = self.grid_start_y
+            bar_height = self.grid_visible_height
 
-            pygame.draw.rect(self.screen, t["scrollbar_bg"], (self.grid_start_x, bar_y, bar_width, 12), border_radius=6)
+            pygame.draw.rect(self.screen, t["scrollbar_bg"], (bar_x, bar_y, 10, bar_height), border_radius=5)
 
             handle = self.get_grid_scrollbar_rect()
             if handle:
                 color = t["scrollbar_active"] if self.dragging_grid_scrollbar else t["scrollbar_thumb"]
-                pygame.draw.rect(self.screen, color, handle, border_radius=6)
+                pygame.draw.rect(self.screen, color, handle, border_radius=5)
 
     def draw_grid(self):
         t = self.current_theme
-        for row_idx in range(len(DAYS)):
-            pygame.draw.rect(
-                self.screen,
-                t["grid_bg"],
-                (
-                    self.grid_start_x,
-                    self.grid_start_y + row_idx * self.slot_height,
-                    TOTAL_SLOTS * self.slot_width,
-                    self.slot_height,
-                ),
-            )
+        grid_rect = pygame.Rect(
+            self.grid_start_x,
+            self.grid_start_y,
+            self.grid_total_width,
+            self.grid_visible_height,
+        )
+        pygame.draw.rect(self.screen, t["grid_bg"], grid_rect)
 
+        grid_bottom = self.grid_start_y + self.grid_visible_height
+
+        # Poziome linie slotów i godzin (08:00 .. 20:00)
         for i in range(TOTAL_SLOTS + 1):
-            x = self.grid_start_x + i * self.slot_width - self.scroll_x
-            if self.grid_start_x <= x <= self.width:
+            y = self.grid_start_y + i * self.slot_height - self.scroll_y
+            if self.grid_start_y - 1 <= y <= grid_bottom + 1:
                 if i % SLOTS_PER_HOUR == 0:
                     pygame.draw.line(
                         self.screen,
                         t["grid_line_hour"],
-                        (x, self.grid_start_y),
-                        (x, self.grid_start_y + len(DAYS) * self.slot_height),
+                        (self.grid_start_x, y),
+                        (self.grid_start_x + self.grid_total_width, y),
                         2,
                     )
-                    hour = START_HOUR + (i // SLOTS_PER_HOUR)
-                    text = self.font_small.render(f"{hour:02d}:00", True, t["text_primary"])
-                    text_rect = text.get_rect(midleft=(x + 5, self.grid_start_y - max(15, int(round(15 * self.ui_scale)))))
-                    self.screen.blit(text, text_rect)
                 else:
                     pygame.draw.line(
                         self.screen,
                         t["grid_line_sub"],
-                        (x, self.grid_start_y),
-                        (x, self.grid_start_y + len(DAYS) * self.slot_height),
+                        (self.grid_start_x, y),
+                        (self.grid_start_x + self.grid_total_width, y),
                         1,
                     )
 
-        for i in range(len(DAYS) + 1):
-            y = self.grid_start_y + i * self.slot_height
-            pygame.draw.line(self.screen, t["grid_line_hour"], (self.grid_start_x, y), (self.width, y), 2)
+        # Pionowe linie rozdzielające kolumny dni tygodnia
+        for col_idx in range(len(DAYS) + 1):
+            x = self.grid_start_x + col_idx * self.day_col_width
+            pygame.draw.line(
+                self.screen,
+                t["grid_line_hour"],
+                (x, self.grid_start_y),
+                (x, grid_bottom),
+                2,
+            )
 
     def _draw_top_button(self, rect: pygame.Rect, label: str, bg_color: tuple, hover_color: tuple, mouse_pos: tuple):
         t = self.current_theme
@@ -3596,12 +3630,12 @@ class PlannerGame:
             return
 
         grid_rect = self.open_dropdown_item.get_grid_rect(
-            self.scroll_x,
+            self.scroll_y,
             self.grid_start_x,
             self.grid_start_y,
-            self.slot_width,
+            self.day_col_width,
             self.slot_height,
-        ).inflate(-4, -4)
+        ).inflate(-4, -3)
         teacher_btn, room_btn = self.open_dropdown_item.get_selectors_rects(grid_rect, scale=self.ui_scale)
         anchor_btn = teacher_btn if self.open_dropdown_kind == "teacher" else room_btn
 
@@ -3816,16 +3850,17 @@ class PlannerGame:
         if teacher_name is None:
             return
         aktywnosci = self.plany_nauczycieli.get(teacher_name, [])
+        grid_bottom = self.grid_start_y + self.grid_visible_height
         for akt in aktywnosci:
             if akt.dzien not in DAYS:
                 continue
             row_idx = DAYS.index(akt.dzien)
-            x = self.grid_start_x + akt.start_slot * self.slot_width - self.scroll_x
-            y = self.grid_start_y + row_idx * self.slot_height
-            w = akt.duration_slots * self.slot_width
-            h = self.slot_height
-            rect = pygame.Rect(x, y, w, h).inflate(-4, -4)
-            if rect.right <= self.grid_start_x or rect.left >= self.width:
+            x = self.grid_start_x + row_idx * self.day_col_width
+            y = self.grid_start_y + akt.start_slot * self.slot_height - self.scroll_y
+            w = self.day_col_width
+            h = akt.duration_slots * self.slot_height
+            rect = pygame.Rect(x, y, w, h).inflate(-4, -3)
+            if rect.bottom <= self.grid_start_y or rect.top >= grid_bottom:
                 continue
             pygame.draw.rect(self.screen, akt.kolor, rect, border_radius=5)
             pygame.draw.rect(self.screen, BLACK, rect, 2, border_radius=5)
@@ -3912,6 +3947,7 @@ class PlannerGame:
         overlay_surface.fill((0, 0, 0, 155))
         self.screen.blit(overlay_surface, (0, 0))
 
+        # Dopasowanie szerokości i wysokości modala do ekranu, aby nic nie wychodziło poza okno
         max_allowed_w = max(280, self.width - 40)
         box_width = min(max_allowed_w, max(360, int(round(560 * self.ui_scale))))
 
@@ -3927,6 +3963,7 @@ class PlannerGame:
             "Plan przesyłany jest jednocześnie dla wszystkich grup."
         )
 
+        # Dobór czcionki tak, by tekst pytania mieścił się w max 4 liniach i w wysokości okna
         font_pt = max(14, int(round(18 * self.ui_scale)))
         q_font = pygame.font.SysFont("Arial", font_pt, bold=True)
         lines = zawin_tekst(question_text, q_font, avail_text_w)
@@ -3953,6 +3990,7 @@ class PlannerGame:
         pygame.draw.rect(self.screen, t["panel_bg"], box_rect, border_radius=12)
         pygame.draw.rect(self.screen, t["border_primary"], box_rect, 2, border_radius=12)
 
+        # Rysowanie wyśrodkowanego tekstu pytania wewnątrz bezpiecznego obszaru modala
         text_clip = pygame.Rect(
             box_x + pad_x,
             box_y + pad_top,
@@ -3968,6 +4006,7 @@ class PlannerGame:
             curr_y += line_h
         self.screen.set_clip(None)
 
+        # Dwa równe przyciski "Jasne" i "Jeszcze nie" mieszczące się wewnątrz modala
         total_btns_w = box_width - 2 * pad_x
         single_btn_w = max(90, (total_btns_w - btn_gap) // 2)
         btns_row_w = single_btn_w * 2 + btn_gap
@@ -3983,6 +4022,7 @@ class PlannerGame:
         btn_font_pt = max(13, int(round(16 * self.ui_scale)))
         btn_font = pygame.font.SysFont("Arial", btn_font_pt, bold=True)
 
+        # Przycisk "Jasne"
         yes_bg = t["btn_submit_hover"] if yes_rect.collidepoint(mouse_pos) else t["btn_submit_bg"]
         pygame.draw.rect(self.screen, yes_bg, yes_rect, border_radius=7)
         pygame.draw.rect(self.screen, t["border_primary"], yes_rect, 1, border_radius=7)
@@ -3990,6 +4030,7 @@ class PlannerGame:
         yes_surf = btn_font.render(yes_lbl, True, t["text_on_accent"])
         self.screen.blit(yes_surf, yes_surf.get_rect(center=yes_rect.center))
 
+        # Przycisk "Jeszcze nie"
         no_bg = t["btn_reset_hover"] if no_rect.collidepoint(mouse_pos) else t["btn_reset_bg"]
         pygame.draw.rect(self.screen, no_bg, no_rect, border_radius=7)
         pygame.draw.rect(self.screen, t["border_primary"], no_rect, 1, border_radius=7)
@@ -4132,28 +4173,63 @@ class PlannerGame:
         self.screen.set_clip(None)
         self.draw_sidebar_scrollbar()
 
-        pygame.draw.rect(self.screen, t["days_col_bg"], (self.sidebar_width, 0, self.days_column_width, self.height))
-        pygame.draw.line(self.screen, t["grid_line_hour"], (self.grid_start_x, 0), (self.grid_start_x, self.height), 2)
+        # Tło kolumny godzin po lewej stronie siatki
+        time_col_x = self.sidebar_width
+        grid_bottom_y = self.grid_start_y + self.grid_visible_height
+        pygame.draw.rect(
+            self.screen,
+            t["days_col_bg"],
+            (time_col_x, self.grid_start_y, self.days_column_width, self.grid_visible_height),
+        )
+        pygame.draw.line(
+            self.screen,
+            t["grid_line_hour"],
+            (self.grid_start_x, self.grid_start_y - self.grid_header_height),
+            (self.grid_start_x, grid_bottom_y),
+            2,
+        )
 
-        for row_idx, day in enumerate(DAYS):
+        # Nagłówki dni tygodnia (Poniedziałek .. Piątek) nad kolumnami siatki
+        header_y = self.grid_start_y - self.grid_header_height
+        for col_idx, day in enumerate(DAYS):
             day_rect = pygame.Rect(
-                self.sidebar_width,
-                self.grid_start_y + row_idx * self.slot_height,
-                self.days_column_width,
-                self.slot_height,
+                self.grid_start_x + col_idx * self.day_col_width,
+                header_y,
+                self.day_col_width,
+                self.grid_header_height,
             )
             pygame.draw.rect(self.screen, t["day_cell_bg"], day_rect)
             pygame.draw.rect(self.screen, t["grid_line_hour"], day_rect, 1)
 
-            x = self.sidebar_width + self.days_column_width // 2
-            y = self.grid_start_y + row_idx * self.slot_height + self.slot_height // 2
-            text = self.font_medium.render(day, True, t["text_primary"])
-            text_rect = text.get_rect(center=(x, y))
-            self.screen.blit(text, text_rect)
+            day_label = przytnij_tekst_do_szerokosci(day, self.font_medium, max(24, self.day_col_width - 10))
+            text = self.font_medium.render(day_label, True, t["text_primary"])
+            self.screen.blit(text, text.get_rect(center=day_rect.center))
+
+        # Etykiety godzin (08:00 .. 20:00) w osi czasu po lewej stronie siatki
+        hours_clip = pygame.Rect(
+            time_col_x,
+            self.grid_start_y - 10,
+            self.days_column_width,
+            self.grid_visible_height + 20,
+        )
+        self.screen.set_clip(hours_clip)
+        for i in range(0, TOTAL_SLOTS + 1, SLOTS_PER_HOUR):
+            y = self.grid_start_y + i * self.slot_height - self.scroll_y
+            if self.grid_start_y - 12 <= y <= grid_bottom_y + 12:
+                hour = START_HOUR + (i // SLOTS_PER_HOUR)
+                h_text = self.font_small.render(f"{hour:02d}:00", True, t["text_primary"])
+                h_rect = h_text.get_rect(midright=(self.grid_start_x - max(6, int(round(8 * self.ui_scale))), y))
+                self.screen.blit(h_text, h_rect)
+        self.screen.set_clip(None)
 
         self.draw_top_bar()
 
-        grid_clip_rect = pygame.Rect(self.grid_start_x, 0, self.width - self.grid_start_x, self.height)
+        grid_clip_rect = pygame.Rect(
+            self.grid_start_x,
+            self.grid_start_y,
+            self.grid_total_width,
+            self.grid_visible_height,
+        )
         self.screen.set_clip(grid_clip_rect)
 
         self.draw_grid()
@@ -4165,13 +4241,13 @@ class PlannerGame:
                     item.draw_on_grid(
                         self.screen,
                         self.font_small,
-                        self.scroll_x,
+                        self.scroll_y,
                         self.grid_start_x,
                         self.grid_start_y,
-                        self.slot_width,
+                        self.day_col_width,
                         self.slot_height,
                         small_font=self.font_small,
-                        screen_width=self.width,
+                        screen_height=grid_bottom_y,
                         scale=self.ui_scale,
                         theme=t,
                     )
@@ -4182,38 +4258,64 @@ class PlannerGame:
                     item.draw_on_grid(
                         self.screen,
                         self.font_small,
-                        self.scroll_x,
+                        self.scroll_y,
                         self.grid_start_x,
                         self.grid_start_y,
-                        self.slot_width,
+                        self.day_col_width,
                         self.slot_height,
                         small_font=self.font_small,
-                        screen_width=self.width,
+                        screen_height=grid_bottom_y,
                         scale=self.ui_scale,
                         theme=t,
                     )
 
+        # Podgląd upuszczenia (zarówno dla trybu PPM z zaznaczeniem, jak i podczas przeciągania LPM)
+        preview_item = None
+        target_row = -1
+        target_col = -1
         if active_group_view is not None and self.selected_item and not self.selected_item.dragging and not self.selected_item.is_placed:
             mouse_pos = pygame.mouse.get_pos()
-            if mouse_pos[0] >= self.grid_start_x and mouse_pos[1] >= self.grid_start_y:
-                target_col = int((mouse_pos[0] - self.grid_start_x + self.scroll_x) // self.slot_width)
-                target_row = int((mouse_pos[1] - self.grid_start_y) // self.slot_height)
+            if (
+                self.grid_start_x <= mouse_pos[0] < self.grid_start_x + self.grid_total_width
+                and self.grid_start_y <= mouse_pos[1] < grid_bottom_y
+            ):
+                preview_item = self.selected_item
+                target_row = int((mouse_pos[0] - self.grid_start_x) // self.day_col_width)
+                target_col = int((mouse_pos[1] - self.grid_start_y + self.scroll_y) // self.slot_height)
+        elif self.dragged_item and self.dragged_item.dragging:
+            mouse_pos = pygame.mouse.get_pos()
+            if (
+                self.grid_start_x <= mouse_pos[0] < self.grid_start_x + self.grid_total_width
+                and self.grid_start_y <= mouse_pos[1] < grid_bottom_y
+            ):
+                preview_item = self.dragged_item
+                target_row = int((mouse_pos[0] - self.grid_start_x) // self.day_col_width)
+                target_col = round((self.dragged_item.rect.y - self.grid_start_y + self.scroll_y) / self.slot_height)
 
-                is_valid = self.can_place(target_col, target_row, self.selected_item.zajecie.duration_slots, moving_item=self.selected_item)
+        if preview_item is not None:
+            active_teacher_view = self._pobierz_aktywnego_nauczyciela_widoku()
+            is_valid = self.can_place(
+                target_col,
+                target_row,
+                preview_item.zajecie.duration_slots,
+                ignore_item=preview_item if preview_item.is_placed else None,
+                teacher_plan_name=active_teacher_view,
+                moving_item=preview_item,
+            )
 
-                x = self.grid_start_x + target_col * self.slot_width - self.scroll_x
-                y = self.grid_start_y + target_row * self.slot_height
-                w = self.selected_item.zajecie.duration_slots * self.slot_width
-                h = self.slot_height
-                preview_rect = pygame.Rect(x, y, w, h)
+            x = self.grid_start_x + target_row * self.day_col_width
+            y = self.grid_start_y + target_col * self.slot_height - self.scroll_y
+            w = self.day_col_width
+            h = preview_item.zajecie.duration_slots * self.slot_height
+            preview_rect = pygame.Rect(x, y, w, h)
 
-                if preview_rect.right > self.grid_start_x and preview_rect.left < self.width:
-                    if is_valid:
-                        pygame.draw.rect(self.screen, t["preview_valid_bg"], preview_rect, border_radius=5)
-                        pygame.draw.rect(self.screen, t["preview_valid_border"], preview_rect, 2, border_radius=5)
-                    else:
-                        pygame.draw.rect(self.screen, t["preview_invalid_bg"], preview_rect, border_radius=5)
-                        pygame.draw.rect(self.screen, t["preview_invalid_border"], preview_rect, 2, border_radius=5)
+            if preview_rect.bottom > self.grid_start_y and preview_rect.top < grid_bottom_y:
+                if is_valid:
+                    pygame.draw.rect(self.screen, t["preview_valid_bg"], preview_rect, border_radius=5)
+                    pygame.draw.rect(self.screen, t["preview_valid_border"], preview_rect, 2, border_radius=5)
+                else:
+                    pygame.draw.rect(self.screen, t["preview_invalid_bg"], preview_rect, border_radius=5)
+                    pygame.draw.rect(self.screen, t["preview_invalid_border"], preview_rect, 2, border_radius=5)
 
         self.screen.set_clip(None)
         self.draw_submit_button()
