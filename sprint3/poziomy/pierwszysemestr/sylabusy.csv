@@ -1,0 +1,13 @@
+﻿przedmiot;opis;wymagane_wyposazenie
+Analiza matematyczna 1 - wykład;Liczby rzeczywiste, ciągi liczbowe, granice i ciągłość funkcji oraz rachunek różniczkowy funkcji jednej zmiennej.;nagłośnienie|projektor|tablica
+Analiza matematyczna 1 - ćwiczenia;Obliczanie granic ciągów i funkcji, badanie przebiegu zmienności funkcji oraz zastosowania pochodnych.;tablica
+Algebra liniowa z geometrią analityczną - wykład;Liczby zespolone, wielomiany, macierze, wyznaczniki, układy równań liniowych oraz geometria analityczna w przestrzeni.;nagłośnienie|projektor|tablica
+Algebra liniowa z geometrią analityczną - ćwiczenia;Działania na macierzach i liczbach zespolonych, rozwiązywanie układów równań metodą Gaussa i Cramera.;tablica
+Matematyka dyskretna - wykład;Elementy logiki matematycznej, teoria mnogości, relacje, funkcje, kombinatoryka oraz wprowadzenie do teorii grafów.;nagłośnienie|projektor|tablica
+Matematyka dyskretna - ćwiczenia;Dowodzenie twierdzeń metodą indukcji matematycznej, zliczanie kombinatoryczne i własności relacji.;tablica
+Wstęp do informatyki - wykład;Pozycyjne systemy liczbowe, reprezentacja danych w komputerze, architektura von Neumanna i podstawy algebry Boole'a.;nagłośnienie|projektor
+Wstęp do informatyki - ćwiczenia;Konwersje systemów liczbowych, kodowanie informacji, układy logiczne oraz podstawy pracy w środowisku Linux.;komputery|tablica
+Wstęp do programowania - wykład;Podstawy algorytmiki, paradygmat programowania strukturalnego, typy danych, instrukcje sterujące, funkcje i wskaźniki.;nagłośnienie|projektor
+Wstęp do programowania - ćwiczenia;Projektowanie, pisanie, kompilacja i debugowanie programów w języku C/Python w środowisku laboratoryjnym.;komputery|projektor
+Narzędzia informatyczne - wykład;Wprowadzenie do systemów operacyjnych, sieci komputerowych, kontroli wersji Git oraz składu tekstów naukowych w LaTeX.;nagłośnienie|projektor
+Narzędzia informatyczne - ćwiczenia;Praktyczna obsługa terminala, repozytoriów Git, arkuszy kalkulacyjnych oraz tworzenie dokumentów technicznych.;komputery|projektor
