@@ -1,0 +1,10 @@
+﻿numer;pojemnosc;typ;wyposazenie;budynek
+A1;180;Aula wykładowa;projektor|nagłośnienie|tablica|mikrofony;WMiI
+A2;140;Aula wykładowa;projektor|nagłośnienie|tablica|wizualizer;WMiI
+A3;100;Wykładowa;projektor|nagłośnienie|tablica;WMiI
+101;30;Komputerowa;komputery|projektor|tablica;WMiI
+102;28;Komputerowa;komputery|projektor|środowiska IDE;WMiI
+106;32;Komputerowa;komputery|projektor|tablica;WMiI
+201;36;Ćwiczeniowa;tablica|projektor;WMiI
+202;34;Ćwiczeniowa;tablica|projektor;WMiI
+203;30;Ćwiczeniowa;tablica;WMiI

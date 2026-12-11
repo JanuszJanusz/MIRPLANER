@@ -1,11 +1,13 @@
-﻿import re
+import re
 import pygame
+import visual_ui as ui
+import result_ui
+from soundtrack import Soundtrack
 import ctypes
 import sys
 import csv
 import os
-import random
-import colorsys
+import hashlib
 from dataclasses import dataclass, field
 from typing import List, Optional, Dict, Tuple, Any
 
@@ -166,70 +168,70 @@ KOLUMNY_MOTYWU = [
 ]
 
 DOMYSLNY_MOTYW: Dict[str, Any] = {
-    "nazwa_motywu": "Domyślny",
-    "bg_main": (245, 245, 245),
-    "bg_menu": (255, 255, 255),
-    "bg_level_select": (247, 248, 250),
-    "panel_bg": (255, 255, 255),
-    "panel_border": (208, 213, 221),
-    "sidebar_bg": (230, 235, 240),
-    "days_col_bg": (240, 240, 240),
-    "day_cell_bg": (225, 230, 235),
-    "grid_bg": (255, 255, 255),
-    "grid_line_hour": (120, 120, 120),
-    "grid_line_sub": (225, 225, 225),
-    "text_primary": (0, 0, 0),
-    "text_secondary": (34, 34, 34),
-    "text_muted": (107, 114, 128),
+    "nazwa_motywu": "Neon Atlas",
+    "bg_main": (11, 18, 32),
+    "bg_menu": (8, 16, 30),
+    "bg_level_select": (10, 19, 34),
+    "panel_bg": (20, 34, 57),
+    "panel_border": (51, 77, 105),
+    "sidebar_bg": (16, 27, 45),
+    "days_col_bg": (17, 29, 48),
+    "day_cell_bg": (27, 44, 70),
+    "grid_bg": (13, 24, 40),
+    "grid_line_hour": (56, 81, 109),
+    "grid_line_sub": (34, 51, 75),
+    "text_primary": (240, 246, 255),
+    "text_secondary": (195, 211, 232),
+    "text_muted": (157, 180, 206),
     "text_on_accent": (255, 255, 255),
-    "border_primary": (0, 0, 0),
-    "menu_subtitle": (34, 34, 34),
-    "menu_btn_bg": (227, 28, 37),
-    "menu_btn_hover": (195, 20, 28),
-    "menu_btn_border": (158, 17, 24),
-    "menu_footer_text": (227, 28, 37),
-    "level_card_bg": (249, 250, 251),
-    "level_card_border": (55, 65, 81),
-    "level_card_sep": (229, 231, 235),
-    "level_card_title": (17, 24, 39),
-    "level_card_desc": (55, 65, 81),
-    "level_back_btn_bg": (75, 85, 99),
-    "level_back_btn_hover": (55, 65, 81),
-    "level_back_btn_border": (31, 41, 55),
-    "btn_info_bg": (70, 130, 180),
-    "btn_info_hover": (50, 100, 150),
-    "btn_guide_bg": (46, 139, 87),
-    "btn_guide_hover": (34, 107, 66),
-    "btn_reset_bg": (220, 80, 80),
-    "btn_reset_hover": (200, 50, 50),
-    "btn_submit_bg": (33, 150, 83),
-    "btn_submit_hover": (24, 115, 62),
-    "view_selector_bg": (248, 188, 122),
-    "view_selector_hover": (242, 168, 92),
-    "view_selector_border": (185, 115, 45),
-    "dropdown_bg": (252, 252, 252),
-    "dropdown_hover": (210, 230, 255),
-    "dropdown_selected": (173, 216, 230),
-    "dropdown_btn_bg": (30, 30, 30),
-    "scrollbar_bg": (200, 200, 200),
-    "scrollbar_thumb": (100, 100, 100),
-    "scrollbar_active": (70, 70, 70),
-    "preview_valid_bg": (150, 255, 150),
-    "preview_valid_border": (0, 200, 0),
-    "preview_invalid_bg": (255, 150, 150),
-    "preview_invalid_border": (255, 0, 0),
-    "selection_outline": (255, 215, 0),
-    "tile_group_text": (240, 248, 255),
-    "badge_wyklad": (25, 118, 210),
-    "badge_cwiczenia": (46, 125, 50),
-    "badge_lab": (142, 36, 170),
-    "badge_projekt": (230, 81, 0),
-    "badge_seminarium": (0, 131, 143),
-    "badge_inne": (70, 85, 105),
-    "act_konsultacje": (46, 125, 150),
-    "act_badania": (110, 85, 155),
-    "act_organizacja": (140, 105, 65),
-    "act_inne": (95, 115, 165),
+    "border_primary": (83, 107, 135),
+    "menu_subtitle": (82, 215, 255),
+    "menu_btn_bg": (18, 103, 163),
+    "menu_btn_hover": (29, 149, 212),
+    "menu_btn_border": (86, 201, 255),
+    "menu_footer_text": (157, 180, 206),
+    "level_card_bg": (20, 34, 57),
+    "level_card_border": (51, 77, 105),
+    "level_card_sep": (52, 77, 105),
+    "level_card_title": (240, 246, 255),
+    "level_card_desc": (180, 199, 221),
+    "level_back_btn_bg": (36, 58, 85),
+    "level_back_btn_hover": (54, 87, 115),
+    "level_back_btn_border": (83, 107, 135),
+    "btn_info_bg": (36, 61, 89),
+    "btn_info_hover": (52, 92, 128),
+    "btn_guide_bg": (41, 87, 108),
+    "btn_guide_hover": (55, 134, 156),
+    "btn_reset_bg": (115, 55, 76),
+    "btn_reset_hover": (167, 76, 97),
+    "btn_submit_bg": (20, 106, 89),
+    "btn_submit_hover": (33, 140, 119),
+    "view_selector_bg": (29, 53, 83),
+    "view_selector_hover": (43, 80, 117),
+    "view_selector_border": (82, 126, 165),
+    "dropdown_bg": (20, 34, 57),
+    "dropdown_hover": (41, 71, 101),
+    "dropdown_selected": (50, 86, 121),
+    "dropdown_btn_bg": (16, 24, 39),
+    "scrollbar_bg": (31, 48, 72),
+    "scrollbar_thumb": (88, 123, 158),
+    "scrollbar_active": (82, 215, 255),
+    "preview_valid_bg": (23, 75, 70),
+    "preview_valid_border": (82, 224, 180),
+    "preview_invalid_bg": (87, 46, 64),
+    "preview_invalid_border": (255, 120, 144),
+    "selection_outline": (248, 201, 105),
+    "tile_group_text": (240, 246, 255),
+    "badge_wyklad": (40, 121, 184),
+    "badge_cwiczenia": (33, 122, 100),
+    "badge_lab": (119, 85, 185),
+    "badge_projekt": (170, 92, 56),
+    "badge_seminarium": (41, 122, 137),
+    "badge_inne": (82, 98, 122),
+    "act_konsultacje": (45, 115, 146),
+    "act_badania": (114, 86, 160),
+    "act_organizacja": (149, 103, 71),
+    "act_inne": (82, 105, 140),
 }
 
 
@@ -275,12 +277,9 @@ def oblicz_skale_ui(width: int, height: int) -> float:
     return max(1.05, min(1.55, raw_scale))
 
 
-def generuj_czytelny_kolor():
-    h = random.random()
-    s = random.uniform(0.5, 0.8)
-    v = random.uniform(0.4, 0.7)
-    r, g, b = colorsys.hsv_to_rgb(h, s, v)
-    return (int(r * 255), int(g * 255), int(b * 255))
+def generuj_czytelny_kolor(nazwa=""):
+    palette = [(55,139,220),(125,92,218),(24,166,156),(217,111,85),(196,151,53),(70,166,108),(184,91,157),(95,132,180)]
+    return palette[int.from_bytes(hashlib.sha256(nazwa.encode("utf-8")).digest()[:2],"big") % len(palette)]
 
 
 def przelicz_czas_na_sloty(czas_min: int) -> int:
@@ -351,12 +350,12 @@ def pobierz_czcionke_dla_dlugosci(
         bold = True
 
     pt = max(min_pt, min(max_pt, int(round(base_pt))))
-    font = pygame.font.SysFont("Arial", pt, bold=bold)
+    font = ui.game_font(pt, bold=bold)
 
     if max_width is not None and max_width > 10:
         while pt > min_pt and font.size("Wq")[0] * 4 > max_width:
             pt -= 1
-            font = pygame.font.SysFont("Arial", pt, bold=bold)
+            font = ui.game_font(pt, bold=bold)
 
     return font
 
@@ -660,21 +659,21 @@ class DraggableItem:
 
     def get_selectors_rects(self, grid_rect: pygame.Rect, scale: float = 1.0) -> Tuple[pygame.Rect, pygame.Rect]:
         pad_x = max(4, int(round(5 * scale)))
-        pad_bottom = max(3, int(round(4 * scale)))
+        pad_bottom = min(max(2, int(round(3 * scale))), max(2, grid_rect.height // 10))
         gap = max(3, int(round(4 * scale)))
 
         # W pionowej siatce kolumna dnia jest szeroka (~200-320 px), a wysokość 45-min kafelka to ~45-60 px.
         # Gdy kafelek jest szeroki lub niewysoki, układamy przyciski obok siebie w 1 wierszu na dole.
         side_by_side = (
-            grid_rect.width >= int(round(145 * scale))
-            and (grid_rect.height < int(round(92 * scale)) or grid_rect.width >= int(round(205 * scale)))
+            grid_rect.height < int(round(92 * scale))
+            or grid_rect.width >= int(round(205 * scale))
         )
 
         if side_by_side:
-            btn_h = max(16, min(int(round(22 * scale)), max(16, (grid_rect.height - 6) // 2)))
-            avail_w = max(40, grid_rect.width - 2 * pad_x - gap)
-            teacher_w = int(round(avail_w * 0.62))
-            room_w = max(24, avail_w - teacher_w)
+            btn_h = max(10, min(int(round(22 * scale)), (grid_rect.height - 5) // 2))
+            avail_w = max(2, grid_rect.width - 2 * pad_x - gap)
+            teacher_w = max(1, int(round(avail_w * 0.62)))
+            room_w = max(1, avail_w - teacher_w)
             btn_y = grid_rect.bottom - btn_h - pad_bottom
             teacher_rect = pygame.Rect(grid_rect.left + pad_x, btn_y, teacher_w, btn_h)
             room_rect = pygame.Rect(teacher_rect.right + gap, btn_y, room_w, btn_h)
@@ -708,13 +707,7 @@ class DraggableItem:
             draw_rect = rect.copy()
         color = self.zajecie.kolor
 
-        pygame.draw.rect(surface, color, draw_rect, border_radius=5)
-        pygame.draw.rect(surface, t["border_primary"], draw_rect, 1, border_radius=5)
-
-        if is_selected:
-            pygame.draw.rect(surface, t["selection_outline"], draw_rect, 3, border_radius=5)
-
-        text_color = t["text_on_accent"] if not is_dragging else t["text_primary"]
+        text_color = ui.tile(surface, draw_rect, color, t, is_selected, is_dragging)
         dur = self.zajecie.duration_slots
 
         clean_name, badge_code, badge_color = wydziel_forme_zajec(self.zajecie.przedmiot.nazwa, theme=t)
@@ -731,10 +724,10 @@ class DraggableItem:
             group_font = pobierz_czcionke_dla_dlugosci(dur, scale=scale, role="group", max_width=total_avail_w)
 
             # Dopasuj wysokość czcionki tytułu do dostępnej góry kafelka (ważne dla krótkich zajęć 45-min)
-            max_title_h = max(12, avail_top_h - 2)
+            max_title_h = max(8, top_area_bottom - draw_rect.top - 1)
             if title_font.get_height() > max_title_h:
-                pt_fit = max(10, int(round(max_title_h * 0.85)))
-                title_font = pygame.font.SysFont("Arial", pt_fit, bold=True)
+                pt_fit = max(8, int(round(max_title_h * 0.75)))
+                title_font = ui.game_font(pt_fit, bold=True)
 
             top_pad = max(2, int(round(3 * scale)))
             title_h = title_font.get_height()
@@ -743,9 +736,9 @@ class DraggableItem:
                 draw_rect.top + avail_top_h // 2,
             )
 
-            if badge_code:
-                badge_pt = max(9, int(round(title_font.get_height() * 0.68)))
-                badge_font = pygame.font.SysFont("Arial", badge_pt, bold=True)
+            if badge_code and draw_rect.height >= 48:
+                badge_pt = max(8, int(round(title_font.get_height() * 0.60)))
+                badge_font = ui.game_font(badge_pt, bold=True)
                 badge_rect = rysuj_odznake_formy(
                     surface,
                     badge_code,
@@ -772,11 +765,11 @@ class DraggableItem:
                     grp_raw = f"Grupa: {self.zajecie.grupy[0].nazwa}"
                 grp_str = przytnij_tekst_do_szerokosci(grp_raw, group_font, total_avail_w)
                 grp_y = grp_top + group_font.get_height() // 2
-                rysuj_tekst_z_obramowaniem(surface, group_font, grp_str, t["tile_group_text"], (draw_rect.centerx, grp_y), outline_px=0)
+                rysuj_tekst_z_obramowaniem(surface, group_font, grp_str, text_color, (draw_rect.centerx, grp_y), outline_px=0)
 
             btn_font = pobierz_czcionke_dla_dlugosci(dur, scale=scale, role="button", max_width=max(20, teacher_btn.width - 8))
             if btn_font.get_height() > max(10, teacher_btn.height - 3):
-                btn_font = pygame.font.SysFont("Arial", max(9, teacher_btn.height - 4), bold=True)
+                btn_font = ui.game_font(max(8, teacher_btn.height - 4), bold=True)
 
             t_avail_w = max(14, teacher_btn.width - 6)
             r_avail_w = max(14, room_btn.width - 6)
@@ -806,7 +799,7 @@ class DraggableItem:
             time_font = pobierz_czcionke_dla_dlugosci(dur, scale=scale, role="group", max_width=total_avail_w)
             if badge_code:
                 badge_pt = max(9, int(round(sidebar_font.get_height() * 0.70)))
-                badge_font = pygame.font.SysFont("Arial", badge_pt, bold=True)
+                badge_font = ui.game_font(badge_pt, bold=True)
                 badge_rect = rysuj_odznake_formy(
                     surface,
                     badge_code,
@@ -832,7 +825,7 @@ class DraggableItem:
                 if len(self.zajecie.grupy) > 1:
                     sub_raw += f"  •  {', '.join(g.nazwa for g in self.zajecie.grupy)}"
                 sub_str = przytnij_tekst_do_szerokosci(sub_raw, time_font, avail_w)
-                rysuj_tekst_z_obramowaniem(surface, time_font, sub_str, t["tile_group_text"], (text_cx, sub_y), outline_px=0)
+                rysuj_tekst_z_obramowaniem(surface, time_font, sub_str, text_color, (text_cx, sub_y), outline_px=0)
             else:
                 text_str = przytnij_tekst_do_szerokosci(clean_name, sidebar_font, avail_w)
                 rysuj_tekst_z_obramowaniem(surface, sidebar_font, text_str, text_color, (text_cx, draw_rect.centery), outline_px=0)
@@ -885,6 +878,7 @@ class PlannerGame:
             self.width, self.height = SCREEN_WIDTH, SCREEN_HEIGHT
         pygame.display.set_caption("M.I.R. Planner - Sprint 3")
         self.clock = pygame.time.Clock()
+        self.soundtrack = Soundtrack()
 
         self.ui_scale = 1.0
         self.sidebar_width = BASE_SIDEBAR_WIDTH
@@ -895,9 +889,9 @@ class PlannerGame:
         self.slot_height = BASE_SLOT_HEIGHT
         self.grid_end_padding = BASE_GRID_END_PADDING
 
-        self.font_small = pygame.font.SysFont("Arial", 13)
-        self.font_medium = pygame.font.SysFont("Arial", 16, bold=True)
-        self.font_large = pygame.font.SysFont("Arial", 24, bold=True)
+        self.font_small = ui.game_font(13)
+        self.font_medium = ui.game_font(16, bold=True)
+        self.font_large = ui.game_font(24, bold=True)
 
         self.draggable_items: List[DraggableItem] = []
         self.dragged_item: Optional[DraggableItem] = None
@@ -918,7 +912,7 @@ class PlannerGame:
         self.confirm_yes_btn_rect: Optional[pygame.Rect] = None
         self.confirm_no_btn_rect: Optional[pygame.Rect] = None
 
-        self.ucieknij_btn_text = "Powróć do menu"
+        self.menu_powrot_btn_text = "Powróć do menu"
 
         self.plany_nauczycieli: Dict[str, List[AktywnoscNauczyciela]] = {}
         self.view_mode: str = "Plan: 1A (Inf. I rok)"
@@ -954,7 +948,7 @@ class PlannerGame:
         self.btn_przedmioty_rect = pygame.Rect(0, 0, 96, 40)
         self.btn_sylabusy_rect = pygame.Rect(0, 0, 90, 40)
         self.btn_instrukcja_rect = pygame.Rect(0, 0, 92, 40)
-        self.btn_ucieknij_rect = pygame.Rect(0, 0, 160, 40)
+        self.btn_powrot_rect = pygame.Rect(0, 0, 160, 40)
         self.reset_btn_rect = pygame.Rect(0, 0, 124, 40)
         self.btn_przeslij_do_oceny_rect = pygame.Rect(0, 0, 180, 38)
 
@@ -974,23 +968,6 @@ class PlannerGame:
         self.scroll_drag_offset = 0
         self.mouse_down_pos = (0, 0)
 
-        self.konami_sequence = [
-            pygame.K_UP,
-            pygame.K_UP,
-            pygame.K_DOWN,
-            pygame.K_DOWN,
-            pygame.K_LEFT,
-            pygame.K_RIGHT,
-            pygame.K_LEFT,
-            pygame.K_RIGHT,
-            pygame.K_b,
-            pygame.K_a,
-            pygame.K_RETURN,
-        ]
-        self.konami_index = 0
-        self.easter_egg_until_ms: int = 0
-        self.easter_egg_image: Optional[pygame.Surface] = self._wczytaj_obraz_easter_egg()
-
         self.screen_state: str = "menu"  # "menu", "level_select", "game"
         self.current_level_dir: Optional[str] = None
         self.current_level_name: str = ""
@@ -1006,10 +983,6 @@ class PlannerGame:
         self.menu_confirm_yes_btn_rect: Optional[pygame.Rect] = None
         self.menu_confirm_no_btn_rect: Optional[pygame.Rect] = None
 
-        self.logo_gif_frames: List[Tuple[pygame.Surface, int]] = self._wczytaj_animowany_gif_tytulu()
-        self.logo_gif_index: int = 0
-        self.logo_gif_last_tick: int = pygame.time.get_ticks()
-
         # System motywów kolorystycznych (domyślnie wbudowany motyw bez potrzeby pliku CSV)
         self.available_themes: List[Dict[str, Any]] = []
         self.current_theme: Dict[str, Any] = dict(DOMYSLNY_MOTYW)
@@ -1020,6 +993,10 @@ class PlannerGame:
         self.theme_dropdown_scroll_offset: int = 0
         self.theme_dropdown_max_visible: int = 7
         self._wczytaj_motywy_z_folderu()
+        self.records = ui.read_records()
+        self.new_record = False
+        self._visual_positions = {}
+        self._flashes = {}
 
         self._aktualizuj_skale_i_fonty()
         self._aktualizuj_wymiary_ekranu()
@@ -1032,9 +1009,9 @@ class PlannerGame:
         large_sz = max(26, int(round(26.0 * self.ui_scale)))
 
         small_bold = self.ui_scale >= 1.15
-        self.font_small = pygame.font.SysFont("Arial", small_sz, bold=small_bold)
-        self.font_medium = pygame.font.SysFont("Arial", med_sz, bold=True)
-        self.font_large = pygame.font.SysFont("Arial", large_sz, bold=True)
+        self.font_small = ui.game_font(small_sz, bold=small_bold)
+        self.font_medium = ui.game_font(med_sz, bold=True)
+        self.font_large = ui.game_font(large_sz, bold=True)
 
         # Lewy panel musi zmieścić tytuł "M.I.R. Planner" + selektor widoku grupy/nauczyciela
         title_w = self.font_large.size("M.I.R. Planner")[0]
@@ -1046,13 +1023,13 @@ class PlannerGame:
         self.grid_start_x = self.sidebar_width + self.days_column_width
 
         self.grid_header_height = max(32, int(round(36 * self.ui_scale)))
-        self.grid_start_y = max(96, int(round(BASE_GRID_START_Y * self.ui_scale)))
+        self.grid_start_y = max(92, int(round(98 * self.ui_scale)))
         self.grid_end_padding = int(round(BASE_GRID_END_PADDING * self.ui_scale))
 
-        right_margin = max(14, int(round(18 * self.ui_scale)))
+        right_margin = max(20, int(round(22 * self.ui_scale)))
         submit_h = max(32, int(round(36 * self.ui_scale)))
         bottom_margin = max(10, int(round(12 * self.ui_scale)))
-        bottom_reserved = submit_h + bottom_margin * 2
+        bottom_reserved = submit_h + bottom_margin * 2 + 24
 
         avail_grid_w = max(350, self.width - self.grid_start_x - right_margin)
         self.day_col_width = max(70, avail_grid_w // len(DAYS))
@@ -1060,8 +1037,7 @@ class PlannerGame:
         self.slot_width = self.day_col_width
 
         avail_grid_h = max(280, self.height - self.grid_start_y - bottom_reserved)
-        min_slot_h = max(12, int(round(13.0 * self.ui_scale)))
-        self.slot_height = max(min_slot_h, avail_grid_h // TOTAL_SLOTS)
+        self.slot_height = max(1, avail_grid_h // TOTAL_SLOTS)
 
         total_slots_px = TOTAL_SLOTS * self.slot_height
         if total_slots_px <= avail_grid_h:
@@ -1070,8 +1046,8 @@ class PlannerGame:
             self.grid_visible_height = avail_grid_h
 
     def _przelicz_pozycje_kafelkow_w_panelu(self):
-        gap_y = max(10, int(round(11 * self.ui_scale)))
-        start_y = max(102, int(round(104 * self.ui_scale)))
+        gap_y = max(6, int(round(7 * self.ui_scale)))
+        start_y = max(58, int(round(60 * self.ui_scale))) + max(34, int(round(38 * self.ui_scale))) + 12
         margin_x = max(12, int(round(14 * self.ui_scale)))
         scrollbar_reserve = max(18, int(round(20 * self.ui_scale)))
         card_w = max(120, self.sidebar_width - margin_x - scrollbar_reserve)
@@ -1088,7 +1064,7 @@ class PlannerGame:
         )
         for item in sorted_items:
             unit_h = max(10, int(round(11.5 * self.ui_scale)))
-            item_h = max(int(round(46 * self.ui_scale)), item.zajecie.duration_slots * unit_h)
+            item_h = max(42, int(round(48 * self.ui_scale)))
             item_w = card_w
             item_x = margin_x
 
@@ -1132,18 +1108,18 @@ class PlannerGame:
         view_w = max(120, view_right_limit - view_x)
         self.view_selector_rect = pygame.Rect(view_x, btn_y, view_w, btn_h)
 
-        top_btn_start_x = self.sidebar_width + max(12, int(round(16 * self.ui_scale)))
-        right_margin = max(14, int(round(18 * self.ui_scale)))
-        avail_bar_w = max(420, self.width - top_btn_start_x - right_margin)
+        top_btn_start_x = self.sidebar_width + 12
+        right_margin = max(20, int(round(22 * self.ui_scale)))
+        avail_bar_w = self.grid_start_x + self.grid_total_width - top_btn_start_x
         gap = max(5, int(round(6 * self.ui_scale)))
 
         base_widths = [64, 108, 100, 92, 96, 122, 162]
         total_gaps = gap * 6 + gap
         scale_fit = min(self.ui_scale, (avail_bar_w - total_gaps) / sum(base_widths))
-        scale_fit = max(0.68, scale_fit)
+        scale_fit = max(0.35, scale_fit)
 
-        w_sale, w_naucz, w_przedm, w_syl, w_inst, w_reset, w_ucieknij = [
-            max(46, int(round(bw * scale_fit))) for bw in base_widths
+        w_sale, w_naucz, w_przedm, w_syl, w_inst, w_reset, w_powrot = [
+            max(24, int(bw * scale_fit)) for bw in base_widths
         ]
 
         self.btn_sale_rect = pygame.Rect(top_btn_start_x, btn_y, w_sale, btn_h)
@@ -1152,14 +1128,14 @@ class PlannerGame:
         self.btn_sylabusy_rect = pygame.Rect(self.btn_przedmioty_rect.right + gap, btn_y, w_syl, btn_h)
         self.btn_instrukcja_rect = pygame.Rect(self.btn_sylabusy_rect.right + gap, btn_y, w_inst, btn_h)
 
-        self.btn_ucieknij_rect = pygame.Rect(self.width - w_ucieknij - right_margin, btn_y, w_ucieknij, btn_h)
-        self.reset_btn_rect = pygame.Rect(self.btn_ucieknij_rect.left - w_reset - gap, btn_y, w_reset, btn_h)
+        self.btn_powrot_rect = pygame.Rect(self.grid_start_x + self.grid_total_width - w_powrot, btn_y, w_powrot, btn_h)
+        self.reset_btn_rect = pygame.Rect(self.btn_powrot_rect.left - w_reset - gap, btn_y, w_reset, btn_h)
 
         # Przycisk "Prześlij do oceny" pod obszarem planu, po prawej stronie
         submit_w = max(165, int(round(185 * self.ui_scale)))
         submit_h = max(32, int(round(36 * self.ui_scale)))
         grid_bottom_y = self.grid_start_y + self.grid_visible_height
-        submit_y = min(self.height - submit_h - 8, grid_bottom_y + max(8, int(round(10 * self.ui_scale))))
+        submit_y = min(self.height - submit_h - 8, grid_bottom_y + max(22, int(round(21 * self.ui_scale))))
         submit_x = max(self.grid_start_x + 12, self.grid_start_x + self.grid_total_width - submit_w)
         self.btn_przeslij_do_oceny_rect = pygame.Rect(submit_x, submit_y, submit_w, submit_h)
 
@@ -1288,7 +1264,7 @@ class PlannerGame:
                                 opis=sylabus_info.get("opis", ""),
                                 wymagane_wyposazenie=list(sylabus_info.get("wymagane_wyposazenie", [])),
                             ),
-                            "kolor": generuj_czytelny_kolor(),
+                            "kolor": generuj_czytelny_kolor(nazwa_przedmiotu),
                         }
                     przedmiot_obj = self.przedmioty_dict[nazwa_przedmiotu]["obj"]
                     kolor_obj = self.przedmioty_dict[nazwa_przedmiotu]["kolor"]
@@ -1424,10 +1400,6 @@ class PlannerGame:
         self.dropdown_rects = []
         self.dropdown_scroll_offset = 0
         self.dropdown_menu_rect = None
-
-    @staticmethod
-    def _losuj_tekst_ucieczki() -> str:
-        return "Idź na piwo" if random.random() < 0.4 else "Ucieknij z wykładu"
 
     @staticmethod
     def _normalizuj_dzien(dzien_raw: str) -> str:
@@ -1943,6 +1915,9 @@ class PlannerGame:
         else:
             self.ostatni_wynik_oceny = wyniki_zbiorcze[0]
 
+        self.new_record = False
+        if hasattr(self, "records"):
+            ui.record(self, sum(w.punkty_koncowe for w in wyniki_zbiorcze)/len(wyniki_zbiorcze))
         self._otworz_overlay("wynik_oceny")
 
     def reset_plan(self):
@@ -1950,7 +1925,7 @@ class PlannerGame:
         for item in self.draggable_items:
             item.zdejmij_z_planu()
         self._przelicz_pozycje_kafelkow_w_panelu()
-        self.ucieknij_btn_text = "Powróć do menu"
+        self.menu_powrot_btn_text = "Powróć do menu"
 
         self.selected_item = None
         self.dragged_item = None
@@ -2017,6 +1992,22 @@ class PlannerGame:
         item.ustaw_na_planie(target_col, target_row)
         self._przelicz_pozycje_kafelkow_w_panelu()
 
+    def _pozycja_na_siatce(self, mouse_pos, dragged_top=None):
+        """Zwraca (slot czasu, dzień), niezależnie od pionowego przewinięcia.
+
+        Przy przeciąganiu uwzględnia górę kafelka; PPM wskazuje slot kursorem.
+        """
+        x, y = mouse_pos
+        day = (x - self.grid_start_x) // self.day_col_width
+        if dragged_top is None:
+            slot = (y - self.grid_start_y + self.scroll_y) // self.slot_height
+        else:
+            slot = round((dragged_top - self.grid_start_y + self.scroll_y) / self.slot_height)
+            # Kursor w pierwszej komórce może trzymać kafelek poniżej jego góry.
+            if self.scroll_y == 0 and slot < 0 and y >= self.grid_start_y:
+                slot = 0
+        return int(slot), int(day)
+
     def can_place(
         self,
         target_col: int,
@@ -2079,28 +2070,17 @@ class PlannerGame:
                         return False
         return True
 
-    @staticmethod
-    def _wczytaj_obraz_easter_egg() -> Optional[pygame.Surface]:
-        base_dir = os.path.dirname(os.path.abspath(__file__))
-        path = os.path.join(base_dir, "obraz.png")
-        if os.path.exists(path):
-            try:
-                return pygame.image.load(path).convert_alpha()
-            except Exception:
-                pass
-        return None
-
     def get_overlay_scrollbar_rect(self) -> Optional[pygame.Rect]:
         if self.max_overlay_scroll_y <= 0:
             return None
-        box_width = 780
-        box_height = 540
-        box_x = (self.width - box_width) // 2
-        box_y = (self.height - box_height) // 2
-        visible_height = box_height - 110
-        sb_x = box_x + box_width - 18
-        sb_y = box_y + 68
-        sb_h = visible_height
+        if self.active_overlay == "wynik_oceny":
+            track = result_ui.layout(self)[4]
+            sb_x, sb_y, sb_h = track.x, track.y, track.height
+        else:
+            box_width, box_height = 780, 540
+            sb_x = (self.width - box_width) // 2 + box_width - 18
+            sb_y = (self.height - box_height) // 2 + 68
+            sb_h = box_height - 110
         handle_h = max(25, int(sb_h * (sb_h / (sb_h + self.max_overlay_scroll_y))))
         handle_y = sb_y + int((self.overlay_scroll_y / self.max_overlay_scroll_y) * (sb_h - handle_h))
         return pygame.Rect(sb_x, handle_y, 8, handle_h)
@@ -2119,8 +2099,8 @@ class PlannerGame:
         if self.max_sidebar_scroll_y <= 0:
             return None
         bar_x = self.sidebar_width - 15
-        bar_height = self.height - 100
-        bar_y = 80
+        bar_height = self.height - (max(58, int(round(60 * self.ui_scale))) + max(34, int(round(38 * self.ui_scale))) + 12) - 14
+        bar_y = max(58, int(round(60 * self.ui_scale))) + max(34, int(round(38 * self.ui_scale))) + 12
         handle_height = max(30, bar_height * (bar_height / (bar_height + self.max_sidebar_scroll_y)))
         handle_y = bar_y + (self.sidebar_scroll_y / self.max_sidebar_scroll_y) * (bar_height - handle_height)
         return pygame.Rect(bar_x, handle_y, 10, handle_height)
@@ -2128,68 +2108,11 @@ class PlannerGame:
     def _otworz_overlay(self, nazwa: str):
         self._zamknij_dropdown()
         self.active_overlay = nazwa
+        self._overlay_open_tick = pygame.time.get_ticks()
         self.overlay_scroll_y = 0
 
 
     # --- MENU GŁÓWNE I WYBÓR POZIOMU ---
-    @staticmethod
-    def _wczytaj_animowany_gif_tytulu() -> List[Tuple[pygame.Surface, int]]:
-        """Wczytuje wszystkie klatki animowanego pliku cooltext520747871428669.gif."""
-        base_dir = os.path.dirname(os.path.abspath(__file__))
-        cwd_dir = os.getcwd()
-        candidates = [
-            os.path.join(base_dir, "cooltext520747871428669.gif"),
-            os.path.join(cwd_dir, "cooltext520747871428669.gif"),
-            "cooltext520747871428669.gif",
-        ]
-        for root_dir in (base_dir, cwd_dir):
-            if os.path.isdir(root_dir):
-                for fname in os.listdir(root_dir):
-                    if fname.lower().endswith(".gif") and "cooltext" in fname.lower():
-                        candidates.append(os.path.join(root_dir, fname))
-
-        gif_path = next((p for p in candidates if os.path.isfile(p)), None)
-        if not gif_path:
-            return []
-
-        frames: List[Tuple[pygame.Surface, int]] = []
-        try:
-            from PIL import Image, ImageSequence
-            with Image.open(gif_path) as im:
-                canvas = Image.new("RGBA", im.size, (255, 255, 255, 0))
-                for frame in ImageSequence.Iterator(im):
-                    dur = int(frame.info.get("duration", im.info.get("duration", 70)) or 70)
-                    frame_rgba = frame.convert("RGBA")
-                    composed = Image.alpha_composite(canvas.copy(), frame_rgba)
-                    surf = pygame.image.fromstring(composed.tobytes(), composed.size, "RGBA").convert_alpha()
-                    frames.append((surf, max(25, dur)))
-                    disposal = frame.info.get("disposal", 0)
-                    if disposal == 2:
-                        canvas = Image.new("RGBA", im.size, (255, 255, 255, 0))
-                    elif disposal != 3:
-                        canvas = composed
-            if frames:
-                return frames
-        except Exception:
-            pass
-
-        try:
-            surf = pygame.image.load(gif_path).convert_alpha()
-            return [(surf, 100)]
-        except Exception:
-            return []
-
-    def _pobierz_aktualna_klatke_logo(self) -> Optional[pygame.Surface]:
-        if not self.logo_gif_frames:
-            return None
-        if len(self.logo_gif_frames) > 1:
-            now = pygame.time.get_ticks()
-            _, dur = self.logo_gif_frames[self.logo_gif_index]
-            if now - self.logo_gif_last_tick >= dur:
-                self.logo_gif_index = (self.logo_gif_index + 1) % len(self.logo_gif_frames)
-                self.logo_gif_last_tick = now
-        return self.logo_gif_frames[self.logo_gif_index][0]
-
     def _skanuj_poziomy(self) -> List[Dict[str, str]]:
         """Skanuje folder ./poziomy/ obok main.py i wczytuje poprawne poziomy."""
         base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -2241,8 +2164,10 @@ class PlannerGame:
                     "path": full_path,
                     "title": level_title,
                     "opis": opis_text,
+                    **ui.level_meta(full_path, entry),
                 }
             )
+        wyniki.sort(key=lambda lvl: (ui.DIFFICULTY.get(lvl["folder_name"], (6,"MOD"))[0], lvl["title"].casefold()))
         return wyniki
 
     def przejdz_do_wyboru_poziomu(self, komunikat: str = ""):
@@ -2324,10 +2249,12 @@ class PlannerGame:
         self.aktywna_grupa = None
         self.view_options = []
         self.zapamietane_widoki = {"Plan grupy": {"scroll_y": 0, "sidebar_scroll_y": 0}}
+        self.view_mode = "Plan grupy"
+        self.view_dropdown_scroll_offset = 0
 
         self.current_level_dir = level_dir
         self.current_level_name = first_line[:100]
-        self.ucieknij_btn_text = "Powróć do menu"
+        self.menu_powrot_btn_text = "Powróć do menu"
 
         try:
             self.wczytaj_dane_csv()
@@ -2339,6 +2266,10 @@ class PlannerGame:
             return
 
         self.screen_state = "game"
+        self._visual_positions = {}
+        self._flashes = {}
+        self._progress = (0, pygame.time.get_ticks())
+        self.new_record = False
         self._aktualizuj_wymiary_ekranu()
 
     def otworz_potwierdzenie_powrotu_do_menu(self):
@@ -2365,11 +2296,11 @@ class PlannerGame:
         question_text = "Czy chcesz wrócić do menu? Zmiany nie zostaną zapisane"
 
         font_pt = max(14, int(round(18 * self.ui_scale)))
-        q_font = pygame.font.SysFont("Arial", font_pt, bold=True)
+        q_font = ui.game_font(font_pt, bold=True)
         lines = zawin_tekst(question_text, q_font, avail_text_w)
         while len(lines) > 4 and font_pt > 12:
             font_pt -= 1
-            q_font = pygame.font.SysFont("Arial", font_pt, bold=True)
+            q_font = ui.game_font(font_pt, bold=True)
             lines = zawin_tekst(question_text, q_font, avail_text_w)
 
         line_h = q_font.get_height() + max(4, int(round(5 * self.ui_scale)))
@@ -2410,19 +2341,19 @@ class PlannerGame:
 
         mouse_pos = pygame.mouse.get_pos()
         btn_font_pt = max(13, int(round(15.5 * self.ui_scale)))
-        btn_font = pygame.font.SysFont("Arial", btn_font_pt, bold=True)
+        btn_font = ui.game_font(btn_font_pt, bold=True)
 
         yes_bg = t["btn_reset_hover"] if yes_rect.collidepoint(mouse_pos) else t["btn_reset_bg"]
         pygame.draw.rect(self.screen, yes_bg, yes_rect, border_radius=7)
         pygame.draw.rect(self.screen, t["border_primary"], yes_rect, 1, border_radius=7)
-        yes_lbl = przytnij_tekst_do_szerokosci("Tak, poproszę", btn_font, max(20, yes_rect.width - 12))
+        yes_lbl = przytnij_tekst_do_szerokosci("Wróć do menu", btn_font, max(20, yes_rect.width - 12))
         yes_surf = btn_font.render(yes_lbl, True, t["text_on_accent"])
         self.screen.blit(yes_surf, yes_surf.get_rect(center=yes_rect.center))
 
         no_bg = t["btn_submit_hover"] if no_rect.collidepoint(mouse_pos) else t["btn_submit_bg"]
         pygame.draw.rect(self.screen, no_bg, no_rect, border_radius=7)
         pygame.draw.rect(self.screen, t["border_primary"], no_rect, 1, border_radius=7)
-        no_lbl = przytnij_tekst_do_szerokosci("Nie, dalej robię plan", btn_font, max(20, no_rect.width - 12))
+        no_lbl = przytnij_tekst_do_szerokosci("Kontynuuj grę", btn_font, max(20, no_rect.width - 12))
         no_surf = btn_font.render(no_lbl, True, t["text_on_accent"])
         self.screen.blit(no_surf, no_surf.get_rect(center=no_rect.center))
 
@@ -2524,7 +2455,7 @@ class PlannerGame:
         margin_y = max(16, int(round(20 * self.ui_scale)))
         btn_h = max(36, int(round(42 * self.ui_scale)))
 
-        btn_font = pygame.font.SysFont("Arial", max(14, int(round(16 * self.ui_scale))), bold=True)
+        btn_font = ui.game_font(max(14, int(round(16 * self.ui_scale))), bold=True)
         curr_name = str(t.get("nazwa_motywu", "Domyślny"))
         label_full = f"{curr_name} ▼"
 
@@ -2581,7 +2512,7 @@ class PlannerGame:
             self.theme_dropdown_scroll_offset : self.theme_dropdown_scroll_offset + visible_count
         ]
 
-        opt_font = pygame.font.SysFont("Arial", max(13, int(round(15 * self.ui_scale))), bold=True)
+        opt_font = ui.game_font(max(13, int(round(15 * self.ui_scale))), bold=True)
         for idx, theme_opt in enumerate(visible_slice):
             opt_rect = pygame.Rect(menu_x, menu_y + idx * row_h, content_w, row_h)
             self.theme_dropdown_rects.append((opt_rect, theme_opt))
@@ -2620,100 +2551,7 @@ class PlannerGame:
             pygame.draw.rect(self.screen, t["scrollbar_thumb"], (sb_x, handle_y, 6, handle_h), border_radius=3)
 
     def draw_main_menu(self):
-        """Rysuje Menu Główne z animowanym GIF-em, wyborem motywu, dwoma przyciskami i stopką."""
-        t = self.current_theme
-        self.screen.fill(t["bg_menu"])
-
-        cx = self.width // 2
-        if not self.logo_gif_frames:
-            self.logo_gif_frames = self._wczytaj_animowany_gif_tytulu()
-            self.logo_gif_index = 0
-            self.logo_gif_last_tick = pygame.time.get_ticks()
-        logo_surf = self._pobierz_aktualna_klatke_logo()
-        title_bottom_y = int(round(self.height * 0.22))
-
-        if logo_surf is not None:
-            lw, lh = logo_surf.get_size()
-            max_logo_w = int(round(self.width * 0.72))
-            max_logo_h = int(round(self.height * 0.24))
-            desired_w = int(round(lw * min(1.35, self.ui_scale)))
-            scale_ratio = min(
-                max_logo_w / max(1, lw),
-                max_logo_h / max(1, lh),
-                desired_w / max(1, lw),
-            )
-            target_w = max(80, int(round(lw * scale_ratio)))
-            target_h = max(32, int(round(lh * scale_ratio)))
-            scaled_logo = pygame.transform.smoothscale(logo_surf, (target_w, target_h))
-            logo_y = max(24, int(round(self.height * 0.07)))
-            logo_rect = scaled_logo.get_rect(centerx=cx, top=logo_y)
-            self.screen.blit(scaled_logo, logo_rect)
-            title_bottom_y = logo_rect.bottom + max(8, int(round(12 * self.ui_scale)))
-        else:
-            fallback_font = pygame.font.SysFont("Arial", max(36, int(round(48 * self.ui_scale))), bold=True)
-            t_surf = fallback_font.render("M. I. R. Planner", True, t["text_primary"])
-            t_rect = t_surf.get_rect(centerx=cx, top=max(40, int(round(self.height * 0.10))))
-            self.screen.blit(t_surf, t_rect)
-            title_bottom_y = t_rect.bottom + max(10, int(round(14 * self.ui_scale)))
-
-        sub_font = pygame.font.SysFont("Arial", max(20, int(round(26 * self.ui_scale))), bold=True)
-        goty_font = pygame.font.SysFont("Arial", max(20, int(round(26 * self.ui_scale))), bold=True)
-
-        sub_surf = sub_font.render("The game", True, t["menu_subtitle"])
-        sub_rect = sub_surf.get_rect(centerx=cx, top=title_bottom_y)
-        self.screen.blit(sub_surf, sub_rect)
-
-        goty_surf = goty_font.render("GOTY EDITION", True, t["menu_subtitle"])
-        goty_rect = goty_surf.get_rect(centerx=cx, top=sub_rect.bottom + max(4, int(round(6 * self.ui_scale))))
-        self.screen.blit(goty_surf, goty_rect)
-
-        # Dwa główne przyciski o identycznych wymiarach
-        btn_w = max(260, min(int(round(self.width * 0.36)), int(round(390 * self.ui_scale))))
-        btn_h = max(54, int(round(68 * self.ui_scale)))
-        btn_gap = max(24, int(round(36 * self.ui_scale)))
-
-        first_btn_y = max(goty_rect.bottom + max(30, int(round(44 * self.ui_scale))), int(round(self.height * 0.45)))
-        second_btn_y = first_btn_y + btn_h + btn_gap
-
-        start_rect = pygame.Rect(cx - btn_w // 2, first_btn_y, btn_w, btn_h)
-        exit_rect = pygame.Rect(cx - btn_w // 2, second_btn_y, btn_w, btn_h)
-        self.menu_start_btn_rect = start_rect
-        self.menu_exit_btn_rect = exit_rect
-
-        mouse_pos = pygame.mouse.get_pos()
-        btn_base = t["menu_btn_bg"]
-        btn_hover = t["menu_btn_hover"]
-        btn_border = t["menu_btn_border"]
-
-        btn_font = pygame.font.SysFont("Arial", max(18, int(round(23 * self.ui_scale))), bold=True)
-
-        is_start_hover = (not self.theme_dropdown_open) and start_rect.collidepoint(mouse_pos)
-        pygame.draw.rect(self.screen, btn_hover if is_start_hover else btn_base, start_rect)
-        pygame.draw.rect(self.screen, btn_border, start_rect, 2)
-        s_txt = btn_font.render("Zacznij układać plan", True, t["text_on_accent"])
-        self.screen.blit(s_txt, s_txt.get_rect(center=start_rect.center))
-
-        is_exit_hover = (not self.theme_dropdown_open) and exit_rect.collidepoint(mouse_pos)
-        pygame.draw.rect(self.screen, btn_hover if is_exit_hover else btn_base, exit_rect)
-        pygame.draw.rect(self.screen, btn_border, exit_rect, 2)
-        e_txt = btn_font.render("Idź na piwo", True, t["text_on_accent"])
-        self.screen.blit(e_txt, e_txt.get_rect(center=exit_rect.center))
-
-        # Stopka na dole ekranu
-        footer_font = pygame.font.SysFont("Arial", max(13, int(round(16 * self.ui_scale))), bold=True)
-        footer_lines = [
-            "Inżynieria Oprogramowania WMiI, UWM w Olsztynie. Twórcy: Wojciech",
-            "Buzanowski, Mikołaj Brzozowski, Kamila Ignatowska, Grzegorz Cichecki",
-            "M.I.R Planner © 2026",
-        ]
-        line_h = footer_font.get_height() + max(3, int(round(4 * self.ui_scale)))
-        footer_start_y = self.height - max(18, int(round(24 * self.ui_scale))) - len(footer_lines) * line_h
-        for idx, line in enumerate(footer_lines):
-            f_surf = footer_font.render(line, True, t["menu_footer_text"])
-            self.screen.blit(f_surf, f_surf.get_rect(centerx=cx, top=footer_start_y + idx * line_h))
-
-        # Przycisk wyboru motywu kolorystycznego po lewej stronie na górze (rysowany na wierzchu)
-        self.draw_theme_selector_in_menu()
+        ui.menu(self)
 
     def _get_level_scrollbar_rect(self, bar_x: int, bar_y: int, bar_w: int, bar_h: int) -> Optional[pygame.Rect]:
         if self.max_level_scroll_x <= 0:
@@ -2732,7 +2570,7 @@ class PlannerGame:
     ) -> Tuple[pygame.font.Font, List[str]]:
         """Dobiera rozmiar czcionki opisu tak, aby cały tekst zmieścił się w szerokości i wysokości karty."""
         for pt in range(start_pt, min_pt - 1, -1):
-            font = pygame.font.SysFont("Arial", pt, bold=False)
+            font = ui.game_font(pt, bold=False)
             raw_paragraphs = opis.splitlines() or [opis]
             lines: List[str] = []
             for para in raw_paragraphs:
@@ -2745,7 +2583,7 @@ class PlannerGame:
             if total_h <= max_h:
                 return font, lines
 
-        font = pygame.font.SysFont("Arial", min_pt, bold=False)
+        font = ui.game_font(min_pt, bold=False)
         raw_paragraphs = opis.splitlines() or [opis]
         lines = []
         for para in raw_paragraphs:
@@ -2756,217 +2594,7 @@ class PlannerGame:
         return font, lines
 
     def draw_level_select(self):
-        """Rysuje ekran wyboru poziomu z poziomym wierszem kart (wyższych niż szerszych) i scrollbarem."""
-        t = self.current_theme
-        self.screen.fill(t["bg_level_select"])
-
-        margin_outer = max(24, int(round(32 * self.ui_scale)))
-        panel_rect = pygame.Rect(
-            margin_outer,
-            margin_outer,
-            self.width - 2 * margin_outer,
-            self.height - 2 * margin_outer,
-        )
-        pygame.draw.rect(self.screen, t["panel_bg"], panel_rect, border_radius=14)
-
-        cx = self.width // 2
-        header_font = pygame.font.SysFont("Arial", max(26, int(round(32 * self.ui_scale))), bold=True)
-        sub_font = pygame.font.SysFont("Arial", max(13, int(round(15 * self.ui_scale))), bold=False)
-
-        h_surf = header_font.render("Wybór poziomu", True, t["level_card_title"])
-        h_rect = h_surf.get_rect(centerx=cx, top=panel_rect.top + max(18, int(round(24 * self.ui_scale))))
-        self.screen.blit(h_surf, h_rect)
-
-        sub_txt = "kółko myszy lub pasek na dole przewija w poziomie"
-        s_surf = sub_font.render(sub_txt, True, t["text_muted"])
-        s_rect = s_surf.get_rect(centerx=cx, top=h_rect.bottom + max(4, int(round(6 * self.ui_scale))))
-        self.screen.blit(s_surf, s_rect)
-
-        # Komunikat błędu (np. gdy brakowało wymaganych plików)
-        msg_bottom = s_rect.bottom
-        if self.level_status_message:
-            err_font = pygame.font.SysFont("Arial", max(13, int(round(15 * self.ui_scale))), bold=True)
-            err_fitted = przytnij_tekst_do_szerokosci(self.level_status_message, err_font, panel_rect.width - 60)
-            err_surf = err_font.render(err_fitted, True, t["btn_reset_bg"])
-            err_rect = err_surf.get_rect(centerx=cx, top=s_rect.bottom + max(6, int(round(8 * self.ui_scale))))
-            self.screen.blit(err_surf, err_rect)
-            msg_bottom = err_rect.bottom
-
-        # Przycisk powrotu do menu głównego na dole
-        back_w = max(210, int(round(240 * self.ui_scale)))
-        back_h = max(40, int(round(46 * self.ui_scale)))
-        back_rect = pygame.Rect(
-            cx - back_w // 2,
-            panel_rect.bottom - back_h - max(18, int(round(22 * self.ui_scale))),
-            back_w,
-            back_h,
-        )
-        self.level_back_btn_rect = back_rect
-
-        mouse_pos = pygame.mouse.get_pos()
-        back_bg = t["level_back_btn_hover"] if back_rect.collidepoint(mouse_pos) else t["level_back_btn_bg"]
-        pygame.draw.rect(self.screen, back_bg, back_rect, border_radius=8)
-        pygame.draw.rect(self.screen, t["level_back_btn_border"], back_rect, 1, border_radius=8)
-        back_font = pygame.font.SysFont("Arial", max(14, int(round(16 * self.ui_scale))), bold=True)
-        b_surf = back_font.render("← Wróć do menu", True, t["text_on_accent"])
-        self.screen.blit(b_surf, b_surf.get_rect(center=back_rect.center))
-
-        # Obszar poziomego wiersza kart poziomów
-        sb_h = max(12, int(round(14 * self.ui_scale)))
-        sb_gap = max(10, int(round(14 * self.ui_scale)))
-        cards_top = msg_bottom + max(14, int(round(18 * self.ui_scale)))
-        cards_bottom = back_rect.top - sb_h - sb_gap - max(8, int(round(12 * self.ui_scale)))
-        card_h = max(240, cards_bottom - cards_top)
-        # Prostokąt wyższy niż szerszy (proporcja szerokości do wysokości ok. 0.54)
-        card_w = max(195, min(int(round(card_h * 0.56)), int(round(290 * self.ui_scale))))
-        card_gap = max(18, int(round(24 * self.ui_scale)))
-
-        viewport_pad = max(24, int(round(32 * self.ui_scale)))
-        viewport_rect = pygame.Rect(
-            panel_rect.left + viewport_pad,
-            cards_top,
-            panel_rect.width - 2 * viewport_pad,
-            card_h,
-        )
-
-        self.level_card_buttons = []
-
-        if not self.levels_list:
-            self.max_level_scroll_x = 0
-            self.level_scroll_x = 0
-            empty_font = pygame.font.SysFont("Arial", max(16, int(round(19 * self.ui_scale))), bold=True)
-            e_surf = empty_font.render(
-                "Brak poprawnych poziomów w folderze ./poziomy/ - wymagany folder a-z i plik nazwapoziomu.txt",
-                True,
-                t["text_muted"],
-            )
-            self.screen.blit(e_surf, e_surf.get_rect(center=viewport_rect.center))
-            pygame.draw.rect(self.screen, t["panel_border"], panel_rect, 2, border_radius=14)
-            return
-
-        total_row_w = len(self.levels_list) * card_w + max(0, len(self.levels_list) - 1) * card_gap
-        self.max_level_scroll_x = max(0, total_row_w - viewport_rect.width)
-        self.level_scroll_x = max(0, min(self.level_scroll_x, self.max_level_scroll_x))
-
-        if total_row_w <= viewport_rect.width:
-            start_x = viewport_rect.centerx - total_row_w // 2
-        else:
-            start_x = viewport_rect.left - self.level_scroll_x
-
-        self.screen.set_clip(viewport_rect)
-
-        btn_base = t["menu_btn_bg"]
-        btn_hover = t["menu_btn_hover"]
-        btn_border = t["menu_btn_border"]
-
-        card_title_font = pygame.font.SysFont("Arial", max(14, int(round(17 * self.ui_scale))), bold=True)
-        select_btn_font = pygame.font.SysFont("Arial", max(13, int(round(15 * self.ui_scale))), bold=True)
-
-        for idx, lvl in enumerate(self.levels_list):
-            cx_card = start_x + idx * (card_w + card_gap)
-            card_rect = pygame.Rect(cx_card, cards_top, card_w, card_h)
-
-            if card_rect.right < viewport_rect.left or card_rect.left > viewport_rect.right:
-                continue
-
-            # Najpierw wypełnienie tła karty; ramka rysowana jest na wierzchu po treści karty
-            pygame.draw.rect(self.screen, t["level_card_bg"], card_rect, border_radius=12)
-
-            inner_pad_x = max(14, int(round(16 * self.ui_scale)))
-            avail_inner_w = max(40, card_w - 2 * inner_pad_x)
-            card_inner_clip = card_rect.inflate(-6, -6).clip(viewport_rect)
-            self.screen.set_clip(card_inner_clip)
-
-            # Nagłówek (nazwa poziomu — zawijana max do 2 linii, aby zawsze mieściła się w karcie)
-            title_lines = zawin_tekst(lvl["title"], card_title_font, avail_inner_w)
-            if len(title_lines) > 2:
-                title_lines = [
-                    title_lines[0],
-                    przytnij_tekst_do_szerokosci(" ".join(title_lines[1:]), card_title_font, avail_inner_w),
-                ]
-            t_line_h = card_title_font.get_height() + 2
-            t_curr_y = card_rect.top + max(12, int(round(14 * self.ui_scale)))
-            for t_ln in title_lines:
-                t_surf = card_title_font.render(t_ln, True, t["level_card_title"])
-                self.screen.blit(t_surf, t_surf.get_rect(centerx=card_rect.centerx, top=t_curr_y))
-                t_curr_y += t_line_h
-
-            sep_y = t_curr_y + max(6, int(round(8 * self.ui_scale)))
-            pygame.draw.line(
-                self.screen,
-                t["level_card_sep"],
-                (card_rect.left + inner_pad_x, sep_y),
-                (card_rect.right - inner_pad_x, sep_y),
-                1,
-            )
-
-            # Przycisk "Wybierz poziom" na dole karty
-            sel_btn_h = max(36, int(round(42 * self.ui_scale)))
-            sel_btn_w = max(60, card_w - 2 * inner_pad_x)
-            sel_btn_rect = pygame.Rect(
-                card_rect.centerx - sel_btn_w // 2,
-                card_rect.bottom - sel_btn_h - max(12, int(round(14 * self.ui_scale))),
-                sel_btn_w,
-                sel_btn_h,
-            )
-
-            # Opis poziomu dopasowany rozmiarem czcionki tak, aby cały zmieścił się w karcie
-            desc_top = sep_y + max(8, int(round(10 * self.ui_scale)))
-            desc_bottom = sel_btn_rect.top - max(10, int(round(12 * self.ui_scale)))
-            avail_desc_h = max(24, desc_bottom - desc_top)
-
-            desc_font, desc_lines = self._dopasuj_opis_do_karty(
-                lvl["opis"],
-                max_w=avail_inner_w,
-                max_h=avail_desc_h,
-                start_pt=max(12, int(round(14 * self.ui_scale))),
-                min_pt=8,
-            )
-            d_line_h = desc_font.get_height() + max(2, int(round(desc_font.get_height() * 0.22)))
-            desc_clip = pygame.Rect(card_rect.left + inner_pad_x, desc_top, avail_inner_w, avail_desc_h).clip(card_inner_clip)
-            self.screen.set_clip(desc_clip)
-            d_curr_y = desc_top
-            for d_ln in desc_lines:
-                if d_curr_y + desc_font.get_height() > desc_clip.bottom + 2:
-                    break
-                if d_ln:
-                    d_surf = desc_font.render(d_ln, True, t["level_card_desc"])
-                    self.screen.blit(d_surf, d_surf.get_rect(centerx=card_rect.centerx, top=d_curr_y))
-                d_curr_y += d_line_h
-            self.screen.set_clip(card_inner_clip)
-
-            # Rysowanie przycisku "Wybierz poziom"
-            is_btn_hover = sel_btn_rect.collidepoint(mouse_pos) and viewport_rect.collidepoint(mouse_pos)
-            pygame.draw.rect(self.screen, btn_hover if is_btn_hover else btn_base, sel_btn_rect, border_radius=8)
-            pygame.draw.rect(self.screen, btn_border, sel_btn_rect, 1, border_radius=8)
-            sb_lbl = przytnij_tekst_do_szerokosci("Wybierz poziom", select_btn_font, sel_btn_w - 10)
-            sb_surf = select_btn_font.render(sb_lbl, True, t["text_on_accent"])
-            self.screen.blit(sb_surf, sb_surf.get_rect(center=sel_btn_rect.center))
-
-            # Ramka karty rysowana po treści, aby wyraźnie zamykała kartę i przykrywała brzeg pod treścią
-            self.screen.set_clip(viewport_rect)
-            pygame.draw.rect(self.screen, t["level_card_border"], card_rect, 3, border_radius=12)
-
-            # Przycięcie klikalnego obszaru przycisku do widocznego viewportu
-            clipped_btn = sel_btn_rect.clip(viewport_rect)
-            if clipped_btn.width > 0 and clipped_btn.height > 0:
-                self.level_card_buttons.append((clipped_btn, lvl))
-
-        self.screen.set_clip(None)
-
-        # Poziomy scrollbar pod wierszem kart (przesuwany LPM oraz kółkiem myszy)
-        if self.max_level_scroll_x > 0:
-            sb_x = viewport_rect.left
-            sb_y = viewport_rect.bottom + max(8, int(round(10 * self.ui_scale)))
-            sb_w = viewport_rect.width
-            pygame.draw.rect(self.screen, t["scrollbar_bg"], (sb_x, sb_y, sb_w, sb_h), border_radius=sb_h // 2)
-            handle = self._get_level_scrollbar_rect(sb_x, sb_y, sb_w, sb_h)
-            if handle:
-                col = t["scrollbar_active"] if self.dragging_level_scrollbar else t["scrollbar_thumb"]
-                pygame.draw.rect(self.screen, col, handle, border_radius=sb_h // 2)
-
-        # Ramka panelu rysowana na wierzchu całej zawartości
-        pygame.draw.rect(self.screen, t["panel_border"], panel_rect, 2, border_radius=14)
+        ui.levels(self)
 
     def handle_menu_and_level_events(self, event: pygame.event.Event) -> bool:
         """Obsługuje zdarzenia dla ekranu menu głównego i wyboru poziomu. Zwraca True, jeśli zdarzenie obsłużono."""
@@ -3014,15 +2642,13 @@ class PlannerGame:
             return True
 
         if self.screen_state == "level_select":
-            margin_outer = max(24, int(round(32 * self.ui_scale)))
-            viewport_pad = max(24, int(round(32 * self.ui_scale)))
-            sb_x = margin_outer + viewport_pad
-            sb_w = self.width - 2 * sb_x
-            back_h = max(40, int(round(46 * self.ui_scale)))
-            back_top = self.height - margin_outer - back_h - max(18, int(round(22 * self.ui_scale)))
-            sb_h = max(12, int(round(14 * self.ui_scale)))
-            sb_y = back_top - sb_h - max(10, int(round(14 * self.ui_scale))) + max(8, int(round(10 * self.ui_scale))) - max(8, int(round(12 * self.ui_scale)))
-
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_F5:
+                self.przejdz_do_wyboru_poziomu("Odświeżono listę poziomów.")
+                return True
+            sb_x, sb_y, sb_w, sb_h = getattr(self, "level_scrollbar_track", pygame.Rect(0,0,1,1))
+            if event.type == pygame.KEYDOWN and event.key in (pygame.K_LEFT, pygame.K_RIGHT):
+                self.level_scroll_x = max(0, min(self.max_level_scroll_x, self.level_scroll_x + (1 if event.key == pygame.K_RIGHT else -1)*max(160,self.width//3)))
+                return True
             if event.type == pygame.MOUSEWHEEL:
                 if self.max_level_scroll_x > 0:
                     delta = event.y if event.y != 0 else -event.x
@@ -3082,6 +2708,8 @@ class PlannerGame:
 
     def handle_events(self):
         for event in pygame.event.get():
+            if self.soundtrack.handle(event):
+                continue
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
@@ -3126,7 +2754,7 @@ class PlannerGame:
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
-                    mouse_pos = pygame.mouse.get_pos()
+                    mouse_pos = event.pos
 
                     if self.active_overlay == "potwierdz_powrot_menu":
                         if self.menu_confirm_yes_btn_rect and self.menu_confirm_yes_btn_rect.collidepoint(mouse_pos):
@@ -3220,7 +2848,7 @@ class PlannerGame:
                     if self.reset_btn_rect.collidepoint(mouse_pos):
                         self.reset_plan()
                         continue
-                    if self.btn_ucieknij_rect.collidepoint(mouse_pos):
+                    if self.btn_powrot_rect.collidepoint(mouse_pos):
                         self.otworz_potwierdzenie_powrotu_do_menu()
                         continue
                     if self.btn_sale_rect.collidepoint(mouse_pos):
@@ -3259,7 +2887,7 @@ class PlannerGame:
                             test_rect = item.rect.copy()
                             test_rect.y -= self.sidebar_scroll_y
 
-                            if test_rect.collidepoint(mouse_pos):
+                            if test_rect.collidepoint(mouse_pos) and mouse_pos[1] >= max(58, int(round(60*self.ui_scale))) + max(34, int(round(38*self.ui_scale))) + 12:
                                 self.selected_item = None
                                 self.dragged_item = item
                                 item.dragging = False
@@ -3308,7 +2936,7 @@ class PlannerGame:
                     if self.active_overlay is not None:
                         continue
                     self._zamknij_dropdown()
-                    mouse_pos = pygame.mouse.get_pos()
+                    mouse_pos = event.pos
 
                     if mouse_pos[0] < self.sidebar_width:
                         active_group_name = self._pobierz_aktywna_grupe_widoku()
@@ -3318,7 +2946,7 @@ class PlannerGame:
                                 continue
                             test_rect = item.rect.copy()
                             test_rect.y -= self.sidebar_scroll_y
-                            if test_rect.collidepoint(mouse_pos):
+                            if test_rect.collidepoint(mouse_pos) and mouse_pos[1] >= max(58, int(round(60*self.ui_scale))) + max(34, int(round(38*self.ui_scale))) + 12:
                                 if self.selected_item == item:
                                     self.selected_item = None
                                 else:
@@ -3334,8 +2962,7 @@ class PlannerGame:
                     ):
                         active_group_name = self._pobierz_aktywna_grupe_widoku()
                         if active_group_name is not None and self.selected_item and not self.selected_item.is_placed:
-                            target_row = int((mouse_pos[0] - self.grid_start_x) // self.day_col_width)
-                            target_col = int((mouse_pos[1] - self.grid_start_y + self.scroll_y) // self.slot_height)
+                            target_col, target_row = self._pozycja_na_siatce(mouse_pos)
 
                             if self.can_place(target_col, target_row, self.selected_item.zajecie.duration_slots, moving_item=self.selected_item):
                                 self._umiesc_kafelek_z_obsluga_kolizji(self.selected_item, target_col, target_row)
@@ -3370,7 +2997,9 @@ class PlannerGame:
 
                     if self.dragged_item:
                         if self.dragged_item.dragging:
-                            mouse_pos = pygame.mouse.get_pos()
+                            mouse_pos = event.pos
+                            self.dragged_item.rect.x = mouse_pos[0] + self.dragged_item.offset_x
+                            self.dragged_item.rect.y = mouse_pos[1] + self.dragged_item.offset_y
                             self.dragged_item.dragging = False
 
                             if mouse_pos[0] < self.sidebar_width:
@@ -3383,8 +3012,7 @@ class PlannerGame:
                                 and self.grid_start_y <= mouse_pos[1] < self.grid_start_y + self.grid_visible_height
                             ):
                                 active_teacher_view = self._pobierz_aktywnego_nauczyciela_widoku()
-                                target_row = int((mouse_pos[0] - self.grid_start_x) // self.day_col_width)
-                                target_col = round((self.dragged_item.rect.y - self.grid_start_y + self.scroll_y) / self.slot_height)
+                                target_col, target_row = self._pozycja_na_siatce(mouse_pos, self.dragged_item.rect.y)
 
                                 if self.can_place(
                                     target_col,
@@ -3417,20 +3045,23 @@ class PlannerGame:
                         self.dragged_item = None
 
             elif event.type == pygame.MOUSEMOTION:
-                mouse_pos = pygame.mouse.get_pos()
+                mouse_pos = event.pos
 
                 if self.dragging_overlay_scrollbar:
                     box_height = 540
                     box_y = (self.height - box_height) // 2
                     sb_y = box_y + 68
                     sb_h = box_height - 110
+                    if self.active_overlay == "wynik_oceny":
+                        track = result_ui.layout(self)[4]
+                        sb_y, sb_h = track.y, track.height
                     handle = self.get_overlay_scrollbar_rect()
                     if handle and self.max_overlay_scroll_y > 0:
                         new_y = mouse_pos[1] - self.scroll_drag_offset - sb_y
                         max_handle_y = sb_h - handle.height
                         if max_handle_y > 0:
                             ratio = max(0, min(1, new_y / max_handle_y))
-                            self.overlay_scroll_y = ratio * self.max_overlay_scroll_y
+                            self.overlay_scroll_y = round(ratio * self.max_overlay_scroll_y)
 
                 elif self.dragging_grid_scrollbar:
                     bar_height = self.grid_visible_height
@@ -3440,17 +3071,17 @@ class PlannerGame:
                         max_handle_y = bar_height - handle.height
                         if max_handle_y > 0:
                             ratio = max(0, min(1, new_y / max_handle_y))
-                            self.scroll_y = ratio * self.max_scroll_y
+                            self.scroll_y = round(ratio * self.max_scroll_y)
 
                 elif self.dragging_sidebar_scrollbar:
-                    bar_height = self.height - 100
+                    bar_height = self.height - (max(58, int(round(60 * self.ui_scale))) + max(34, int(round(38 * self.ui_scale))) + 12) - 14
                     handle = self.get_sidebar_scrollbar_rect()
                     if handle:
-                        new_y = mouse_pos[1] - self.scroll_drag_offset - 80
+                        new_y = mouse_pos[1] - self.scroll_drag_offset - (max(58, int(round(60 * self.ui_scale))) + max(34, int(round(38 * self.ui_scale))) + 12)
                         max_handle_y = bar_height - handle.height
                         if max_handle_y > 0:
                             ratio = max(0, min(1, new_y / max_handle_y))
-                            self.sidebar_scroll_y = ratio * self.max_sidebar_scroll_y
+                            self.sidebar_scroll_y = round(ratio * self.max_sidebar_scroll_y)
 
                 elif self.dragged_item and self.open_dropdown_item is None:
                     if not self.dragged_item.dragging:
@@ -3479,7 +3110,6 @@ class PlannerGame:
 
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
-                    self.konami_index = 0
                     if self.view_dropdown_open:
                         self.view_dropdown_open = False
                     elif self.open_dropdown_item is not None:
@@ -3497,22 +3127,12 @@ class PlannerGame:
                             self.selected_item.rect = self.selected_item.home_rect.copy()
                         self.selected_item = None
                         self.dragged_item = None
-                elif self.active_overlay is None and self.open_dropdown_item is None:
-                    expected_key = self.konami_sequence[self.konami_index]
-                    if event.key == expected_key:
-                        self.konami_index += 1
-                        if self.konami_index >= len(self.konami_sequence):
-                            self.konami_index = 0
-                            self.easter_egg_until_ms = pygame.time.get_ticks() + 2000
-                    else:
-                        self.konami_index = 1 if event.key == self.konami_sequence[0] else 0
-
     def draw_sidebar_scrollbar(self):
         t = self.current_theme
         if self.max_sidebar_scroll_y > 0:
             bar_x = self.sidebar_width - 15
-            bar_height = self.height - 100
-            bar_y = 80
+            bar_height = self.height - (max(58, int(round(60 * self.ui_scale))) + max(34, int(round(38 * self.ui_scale))) + 12) - 14
+            bar_y = max(58, int(round(60 * self.ui_scale))) + max(34, int(round(38 * self.ui_scale))) + 12
 
             pygame.draw.rect(self.screen, t["scrollbar_bg"], (bar_x, bar_y, 10, bar_height), border_radius=5)
 
@@ -3537,58 +3157,27 @@ class PlannerGame:
 
     def draw_grid(self):
         t = self.current_theme
-        grid_rect = pygame.Rect(
-            self.grid_start_x,
-            self.grid_start_y,
-            self.grid_total_width,
-            self.grid_visible_height,
-        )
-        pygame.draw.rect(self.screen, t["grid_bg"], grid_rect)
-
-        grid_bottom = self.grid_start_y + self.grid_visible_height
-
-        # Poziome linie slotów i godzin (08:00 .. 20:00)
-        for i in range(TOTAL_SLOTS + 1):
-            y = self.grid_start_y + i * self.slot_height - self.scroll_y
-            if self.grid_start_y - 1 <= y <= grid_bottom + 1:
-                if i % SLOTS_PER_HOUR == 0:
-                    pygame.draw.line(
-                        self.screen,
-                        t["grid_line_hour"],
-                        (self.grid_start_x, y),
-                        (self.grid_start_x + self.grid_total_width, y),
-                        2,
-                    )
-                else:
-                    pygame.draw.line(
-                        self.screen,
-                        t["grid_line_sub"],
-                        (self.grid_start_x, y),
-                        (self.grid_start_x + self.grid_total_width, y),
-                        1,
-                    )
-
-        # Pionowe linie rozdzielające kolumny dni tygodnia
-        for col_idx in range(len(DAYS) + 1):
-            x = self.grid_start_x + col_idx * self.day_col_width
-            pygame.draw.line(
-                self.screen,
-                t["grid_line_hour"],
-                (x, self.grid_start_y),
-                (x, grid_bottom),
-                2,
-            )
+        x,y = self.grid_start_x,self.grid_start_y
+        w,h = self.grid_total_width,self.grid_visible_height
+        bg = ui.mix(t['grid_bg'],t['bg_main'],.62)
+        accent=t['menu_subtitle']
+        pygame.draw.rect(self.screen,bg,(x,y,w,h))
+        mouse=pygame.mouse.get_pos()
+        for day in range(len(DAYS)):
+            r=pygame.Rect(x+day*self.day_col_width,y,self.day_col_width,h)
+            tint=.035*(day%2)+(.035 if r.collidepoint(mouse) and not self.active_overlay else 0)
+            pygame.draw.rect(self.screen,ui.mix(bg,accent,tint),r)
+        for i in range(TOTAL_SLOTS+1):
+            yy=y+i*self.slot_height-self.scroll_y
+            c=ui.mix(bg,t['text_muted'],.28 if i%SLOTS_PER_HOUR==0 else .09)
+            pygame.draw.line(self.screen,c,(x,yy),(x+w-1,yy),1)
+        for day in range(len(DAYS)+1):
+            xx=min(x+w-1,x+day*self.day_col_width)
+            pygame.draw.line(self.screen,ui.mix(bg,t['text_muted'],.34),(xx,y),(xx,y+h-1))
 
     def _draw_top_button(self, rect: pygame.Rect, label: str, bg_color: tuple, hover_color: tuple, mouse_pos: tuple):
         t = self.current_theme
-        color = hover_color if rect.collidepoint(mouse_pos) else bg_color
-        pygame.draw.rect(self.screen, color, rect, border_radius=5)
-        pygame.draw.rect(self.screen, t["border_primary"], rect, 1, border_radius=5)
-        avail_w = max(20, rect.width - 8)
-        font_use = self.font_medium if self.font_medium.size(label)[0] <= avail_w else self.font_small
-        fitted = przytnij_tekst_do_szerokosci(label, font_use, avail_w)
-        txt = font_use.render(fitted, True, t["text_on_accent"])
-        self.screen.blit(txt, txt.get_rect(center=rect.center))
+        ui.button(self, rect, label, ui.mix(t["panel_bg"],bg_color,.22), ui.mix(t["panel_bg"],hover_color,.48), ui.mix(t["panel_bg"],t["text_muted"],.35), pt=max(11,13*self.ui_scale))
 
     def draw_submit_button(self):
         """Rysuje przycisk 'Prześlij do oceny' pod obszarem planu, po prawej stronie (tylko dla planu grupy)."""
@@ -3597,29 +3186,25 @@ class PlannerGame:
         t = self.current_theme
         mouse_pos = pygame.mouse.get_pos()
         rect = self.btn_przeslij_do_oceny_rect
-        bg = t["btn_submit_hover"] if rect.collidepoint(mouse_pos) else t["btn_submit_bg"]
-        pygame.draw.rect(self.screen, bg, rect, border_radius=6)
-        pygame.draw.rect(self.screen, t["border_primary"], rect, 1, border_radius=6)
-        label = przytnij_tekst_do_szerokosci("Prześlij do oceny", self.font_medium, max(24, rect.width - 12))
-        txt = self.font_medium.render(label, True, t["text_on_accent"])
-        self.screen.blit(txt, txt.get_rect(center=rect.center))
+        ui.button(self, rect, "Prześlij do oceny", t["btn_submit_bg"], t["btn_submit_hover"], t["menu_subtitle"], True)
 
     def draw_top_bar(self):
         t = self.current_theme
         mouse_pos = pygame.mouse.get_pos()
 
+        # Toolbar shares the same right edge as the calendar.
         self._draw_top_button(self.btn_sale_rect, "Sale", t["btn_info_bg"], t["btn_info_hover"], mouse_pos)
         self._draw_top_button(self.btn_nauczyciele_rect, "Nauczyciele", t["btn_info_bg"], t["btn_info_hover"], mouse_pos)
         self._draw_top_button(self.btn_przedmioty_rect, "Przedmioty", t["btn_info_bg"], t["btn_info_hover"], mouse_pos)
         self._draw_top_button(self.btn_sylabusy_rect, "Sylabusy", t["btn_info_bg"], t["btn_info_hover"], mouse_pos)
         self._draw_top_button(self.btn_instrukcja_rect, "Instrukcja", t["btn_guide_bg"], t["btn_guide_hover"], mouse_pos)
         self._draw_top_button(self.reset_btn_rect, "Resetuj plan", t["btn_reset_bg"], t["btn_reset_hover"], mouse_pos)
-        self._draw_top_button(self.btn_ucieknij_rect, self.ucieknij_btn_text, t["btn_reset_bg"], t["btn_reset_hover"], mouse_pos)
+        self._draw_top_button(self.btn_powrot_rect, self.menu_powrot_btn_text, t["level_back_btn_bg"], t["level_back_btn_hover"], mouse_pos)
 
         v_hover = self.view_selector_rect.collidepoint(mouse_pos)
         v_bg = t["view_selector_hover"] if v_hover else t["view_selector_bg"]
-        pygame.draw.rect(self.screen, v_bg, self.view_selector_rect, border_radius=6)
-        pygame.draw.rect(self.screen, t["view_selector_border"], self.view_selector_rect, 1, border_radius=6)
+        pygame.draw.rect(self.screen, v_bg, self.view_selector_rect, border_radius=9)
+        pygame.draw.rect(self.screen, t["view_selector_border"], self.view_selector_rect, 1, border_radius=9)
         v_label = przytnij_tekst_do_szerokosci(f"{self.view_mode} ▼", self.font_small, max(24, self.view_selector_rect.width - 14))
         v_txt = self.font_small.render(v_label, True, t["text_primary"])
         self.screen.blit(v_txt, v_txt.get_rect(center=self.view_selector_rect.center))
@@ -3733,8 +3318,8 @@ class PlannerGame:
 
         med_sz = max(18, int(round(17.5 * self.ui_scale)))
         small_sz = max(14, int(round(14.5 * self.ui_scale)))
-        header_font = pygame.font.SysFont("Arial", max(11, med_sz - 2), bold=False)
-        body_font = pygame.font.SysFont("Arial", max(10, small_sz - 2), bold=False)
+        header_font = ui.game_font(max(11, med_sz - 2), bold=False)
+        body_font = ui.game_font(max(10, small_sz - 2), bold=False)
 
         if self.active_overlay == "wynik_oceny":
             wyniki = self.ostatnie_wyniki_wszystkich_grup
@@ -3744,6 +3329,7 @@ class PlannerGame:
             srednia_pkt = sum(w.punkty_koncowe for w in wyniki) / len(wyniki)
             min_pkt = min(w.punkty_koncowe for w in wyniki)
             raw_lines: List[Tuple[str, bool]] = [
+                *([("NOWY REKORD POZIOMU!", True)] if getattr(self,"new_record",False) else []),
                 (f"Oceniono jednocześnie wszystkie grupy ({len(wyniki)}):", True),
                 (f"Średni wynik wszystkich grup: {srednia_pkt:.1f} / 100 pkt  |  Najniższy wynik: {min_pkt} / 100 pkt", True),
                 ("", False),
@@ -3965,11 +3551,11 @@ class PlannerGame:
 
         # Dobór czcionki tak, by tekst pytania mieścił się w max 4 liniach i w wysokości okna
         font_pt = max(14, int(round(18 * self.ui_scale)))
-        q_font = pygame.font.SysFont("Arial", font_pt, bold=True)
+        q_font = ui.game_font(font_pt, bold=True)
         lines = zawin_tekst(question_text, q_font, avail_text_w)
         while len(lines) > 4 and font_pt > 12:
             font_pt -= 1
-            q_font = pygame.font.SysFont("Arial", font_pt, bold=True)
+            q_font = ui.game_font(font_pt, bold=True)
             lines = zawin_tekst(question_text, q_font, avail_text_w)
 
         line_h = q_font.get_height() + max(4, int(round(5 * self.ui_scale)))
@@ -4020,7 +3606,7 @@ class PlannerGame:
 
         mouse_pos = pygame.mouse.get_pos()
         btn_font_pt = max(13, int(round(16 * self.ui_scale)))
-        btn_font = pygame.font.SysFont("Arial", btn_font_pt, bold=True)
+        btn_font = ui.game_font(btn_font_pt, bold=True)
 
         # Przycisk "Jasne"
         yes_bg = t["btn_submit_hover"] if yes_rect.collidepoint(mouse_pos) else t["btn_submit_bg"]
@@ -4039,6 +3625,9 @@ class PlannerGame:
         self.screen.blit(no_surf, no_surf.get_rect(center=no_rect.center))
 
     def draw_overlay(self):
+        if self.active_overlay == "wynik_oceny":
+            result_ui.draw(self)
+            return
         if self.active_overlay == "potwierdz_ocene":
             self.draw_confirm_submit_modal()
             return
@@ -4069,13 +3658,20 @@ class PlannerGame:
         med_sz = max(18, int(round(17.5 * self.ui_scale)))
         small_sz = max(14, int(round(14.5 * self.ui_scale)))
 
-        overlay_title_font = pygame.font.SysFont("Arial", max(12, large_sz - 2), bold=True)
-        overlay_header_font = pygame.font.SysFont("Arial", max(11, med_sz - 2), bold=False)
-        overlay_body_font = pygame.font.SysFont("Arial", max(10, small_sz - 2), bold=False)
+        overlay_title_font = ui.game_font(max(12, large_sz - 2), bold=True)
+        overlay_header_font = ui.game_font(max(11, med_sz - 2), bold=False)
+        overlay_body_font = ui.game_font(max(10, small_sz - 2), bold=False)
 
         title_surf = overlay_title_font.render(przytnij_tekst_do_szerokosci(title, overlay_title_font, box_width - 50), True, t["text_primary"])
         self.screen.blit(title_surf, (box_x + 24, box_y + 18))
         pygame.draw.line(self.screen, t["grid_line_sub"], (box_x + 15, box_y + 58), (box_x + box_width - 15, box_y + 58), 2)
+        if self.active_overlay == "wynik_oceny" and self.ostatnie_wyniki_wszystkich_grup:
+            avg = sum(w.punkty_koncowe for w in self.ostatnie_wyniki_wszystkich_grup)/len(self.ostatnie_wyniki_wszystkich_grup)
+            elapsed = max(0, pygame.time.get_ticks() - getattr(self,"_overlay_open_tick",0))
+            fill = min(1,elapsed/650)
+            bar = pygame.Rect(box_x+24, box_y+53, box_width-48, 6)
+            pygame.draw.rect(self.screen,t["scrollbar_bg"],bar,border_radius=3)
+            if avg>0: pygame.draw.rect(self.screen,t["menu_subtitle"],(bar.x,bar.y,max(1,int(bar.width*avg/100*fill)),bar.height),border_radius=3)
 
         line_height = max(22, int(round(22 * self.ui_scale)))
         content_height = len(lines) * line_height
@@ -4123,7 +3719,7 @@ class PlannerGame:
 
         hint = "Kółko myszy: przewijaj  |  Kliknij poza oknem, 'Zamknij' lub ESC aby zamknąć"
         small_sz_hint = max(14, int(round(14.5 * self.ui_scale)))
-        overlay_hint_font = pygame.font.SysFont("Arial", max(10, small_sz_hint - 2), bold=False)
+        overlay_hint_font = ui.game_font(max(10, small_sz_hint - 2), bold=False)
         close_surf = overlay_hint_font.render(hint, True, t["text_muted"])
         self.screen.blit(close_surf, (box_x + 24, box_y + box_height - 28))
 
@@ -4136,27 +3732,39 @@ class PlannerGame:
             return
 
         t = self.current_theme
-        self.screen.fill(t["bg_main"])
+        self.screen.blit(ui.backdrop(self.width,self.height,t["bg_main"],t["menu_subtitle"],t["selection_outline"]),(0,0))
 
-        pygame.draw.rect(self.screen, t["sidebar_bg"], (0, 0, self.sidebar_width, self.height))
-        pygame.draw.line(self.screen, t["grid_line_hour"], (self.sidebar_width, 0), (self.sidebar_width, self.height), 2)
+        # Karta boczna z listą zajęć
+        side_rect = pygame.Rect(10, 10, self.sidebar_width - 20, self.height - 20)
+        ui.panel(self.screen, side_rect, ui.mix(t["sidebar_bg"], t["bg_main"], .55), t["panel_border"], 16)
 
         title = self.font_large.render("M.I.R. Planner", True, t["text_primary"])
-        self.screen.blit(title, (20, 20))
+        self.screen.blit(title, (24, 18))
         active_grp_title = self._pobierz_aktywna_grupe_widoku()
-        panel_lbl = f"Dostępne zajęcia ({active_grp_title}):" if active_grp_title else "Dostępne zajęcia:"
-        panel_title = self.font_medium.render(przytnij_tekst_do_szerokosci(panel_lbl, self.font_medium, self.sidebar_width - 30), True, t["text_primary"])
-        panel_y = max(70, int(round(70 * self.ui_scale)))
-        self.screen.blit(panel_title, (20, panel_y))
+        remaining = sum(not it.is_placed and self._czy_kafelek_widoczny_w_panelu(it, active_grp_title) for it in self.draggable_items) if active_grp_title else 0
 
-        clip_top = max(80, panel_y + self.font_medium.get_height() + 6)
-        sidebar_clip_rect = pygame.Rect(0, clip_top, self.sidebar_width, self.height - clip_top)
+        pill_y = max(58, int(round(60 * self.ui_scale)))
+        pill_w = self.sidebar_width - 40
+        pill_h = max(34, int(round(38 * self.ui_scale)))
+        pill_rect = pygame.Rect(20, pill_y, pill_w, pill_h)
+        pygame.draw.rect(self.screen, ui.mix(t["panel_bg"], t["menu_subtitle"], .05), pill_rect, border_radius=10)
+        pygame.draw.rect(self.screen, t["panel_border"], pill_rect, 1, border_radius=10)
+        panel_lbl = f"Do zaplanowania: {remaining}" if active_grp_title else "Plan prowadzącego"
+        panel_title = self.font_medium.render(przytnij_tekst_do_szerokosci(panel_lbl, self.font_medium, pill_rect.width - 16), True, t["text_primary"])
+        self.screen.blit(panel_title, panel_title.get_rect(midleft=(pill_rect.x + 12, pill_rect.centery)))
+
+        clip_top = pill_rect.bottom + 12
+        sidebar_clip_rect = pygame.Rect(14, clip_top, self.sidebar_width - 24, self.height - clip_top - 14)
         self.screen.set_clip(sidebar_clip_rect)
 
         active_group_name = self._pobierz_aktywna_grupe_widoku()
         if active_group_name is None:
             info_txt = self.font_small.render("Wybierz 'Plan grupy: ...', aby układać zajęcia.", True, t["text_muted"])
-            self.screen.blit(info_txt, (20, clip_top + 12))
+            self.screen.blit(info_txt, (22, clip_top + 12))
+
+        if active_group_name is not None and remaining == 0:
+            ui.text(self.screen, "Wszystkie zajęcia grupy są już na planie!", max(12, 14 * self.ui_scale), t["menu_subtitle"], (22, clip_top + 12), True, max_w=self.sidebar_width - 40)
+            ui.text(self.screen, "Sprawdź sale i prowadzących, a potem wyślij plan do oceny.", max(10, 12 * self.ui_scale), t["text_muted"], (22, clip_top + 38), max_w=self.sidebar_width - 42)
 
         for item in self.draggable_items:
             if not item.is_placed and self._czy_kafelek_widoczny_w_panelu(item, active_group_name):
@@ -4173,65 +3781,31 @@ class PlannerGame:
         self.screen.set_clip(None)
         self.draw_sidebar_scrollbar()
 
-        # Tło kolumny godzin po lewej stronie siatki
-        time_col_x = self.sidebar_width
+        # Jedna wspólna rama: nagłówek, oś godzin i siatka.
+        time_col_x = self.sidebar_width + 8
         grid_bottom_y = self.grid_start_y + self.grid_visible_height
-        pygame.draw.rect(
-            self.screen,
-            t["days_col_bg"],
-            (time_col_x, self.grid_start_y, self.days_column_width, self.grid_visible_height),
-        )
-        pygame.draw.line(
-            self.screen,
-            t["grid_line_hour"],
-            (self.grid_start_x, self.grid_start_y - self.grid_header_height),
-            (self.grid_start_x, grid_bottom_y),
-            2,
-        )
-
-        # Nagłówki dni tygodnia (Poniedziałek .. Piątek) nad kolumnami siatki
         header_y = self.grid_start_y - self.grid_header_height
-        for col_idx, day in enumerate(DAYS):
-            day_rect = pygame.Rect(
-                self.grid_start_x + col_idx * self.day_col_width,
-                header_y,
-                self.day_col_width,
-                self.grid_header_height,
-            )
-            pygame.draw.rect(self.screen, t["day_cell_bg"], day_rect)
-            pygame.draw.rect(self.screen, t["grid_line_hour"], day_rect, 1)
-
-            day_label = przytnij_tekst_do_szerokosci(day, self.font_medium, max(24, self.day_col_width - 10))
-            text = self.font_medium.render(day_label, True, t["text_primary"])
-            self.screen.blit(text, text.get_rect(center=day_rect.center))
-
-        # Etykiety godzin (08:00 .. 20:00) w osi czasu po lewej stronie siatki
-        hours_clip = pygame.Rect(
-            time_col_x,
-            self.grid_start_y - 10,
-            self.days_column_width,
-            self.grid_visible_height + 20,
-        )
-        self.screen.set_clip(hours_clip)
-        for i in range(0, TOTAL_SLOTS + 1, SLOTS_PER_HOUR):
-            y = self.grid_start_y + i * self.slot_height - self.scroll_y
-            if self.grid_start_y - 12 <= y <= grid_bottom_y + 12:
-                hour = START_HOUR + (i // SLOTS_PER_HOUR)
-                h_text = self.font_small.render(f"{hour:02d}:00", True, t["text_primary"])
-                h_rect = h_text.get_rect(midright=(self.grid_start_x - max(6, int(round(8 * self.ui_scale))), y))
-                self.screen.blit(h_text, h_rect)
-        self.screen.set_clip(None)
+        right = self.grid_start_x + self.grid_total_width
+        shell = pygame.Rect(time_col_x,header_y,right-time_col_x,grid_bottom_y-header_y+max(12,int(10*self.ui_scale)))
+        base=ui.mix(t['panel_bg'],t['bg_main'],.45)
+        edge=ui.mix(base,t['text_muted'],.36)
+        ui.panel(self.screen,shell,base,edge,10)
+        ui.text(self.screen,'CZAS',max(10,11*self.ui_scale),t['text_muted'],(time_col_x+ (self.grid_start_x-time_col_x)//2,header_y+self.grid_header_height//2),True,'center')
+        for col_idx,day in enumerate(DAYS):
+            day_rect=pygame.Rect(self.grid_start_x+col_idx*self.day_col_width,header_y,self.day_col_width,self.grid_header_height)
+            pygame.draw.rect(self.screen,ui.mix(base,t['menu_subtitle'],.07),day_rect)
+            pygame.draw.line(self.screen,edge,day_rect.topleft,day_rect.bottomleft)
+            ui.text(self.screen,day,max(12,15*self.ui_scale),t['text_primary'],day_rect.center,True,'center',day_rect.width-10)
+        pygame.draw.line(self.screen,edge,(self.grid_start_x,header_y),(right-1,header_y))
+        pygame.draw.line(self.screen,edge,(right-1,header_y),(right-1,grid_bottom_y))
+        for i in range(0,TOTAL_SLOTS+1,SLOTS_PER_HOUR):
+            yy=self.grid_start_y+i*self.slot_height-self.scroll_y
+            ui.text(self.screen,f'{START_HOUR+i//SLOTS_PER_HOUR:02d}:00',max(10,12*self.ui_scale),t['text_secondary'],(self.grid_start_x-9,yy),False,'midright')
 
         self.draw_top_bar()
 
-        grid_clip_rect = pygame.Rect(
-            self.grid_start_x,
-            self.grid_start_y,
-            self.grid_total_width,
-            self.grid_visible_height,
-        )
+        grid_clip_rect = pygame.Rect(self.grid_start_x, self.grid_start_y, self.grid_total_width, self.grid_visible_height)
         self.screen.set_clip(grid_clip_rect)
-
         self.draw_grid()
 
         active_group_view = self._pobierz_aktywna_grupe_widoku()
@@ -4239,68 +3813,40 @@ class PlannerGame:
             for item in self.draggable_items:
                 if self._czy_kafelek_widoczny_na_siatce(item):
                     item.draw_on_grid(
-                        self.screen,
-                        self.font_small,
-                        self.scroll_y,
-                        self.grid_start_x,
-                        self.grid_start_y,
-                        self.day_col_width,
-                        self.slot_height,
-                        small_font=self.font_small,
-                        screen_height=grid_bottom_y,
-                        scale=self.ui_scale,
-                        theme=t,
+                        self.screen, self.font_small, self.scroll_y, self.grid_start_x, self.grid_start_y,
+                        self.day_col_width, self.slot_height, small_font=self.font_small,
+                        screen_height=grid_bottom_y, scale=self.ui_scale, theme=t,
                     )
         else:
             self.draw_teacher_plan_activities_on_grid()
             for item in self.draggable_items:
                 if self._czy_kafelek_widoczny_na_siatce(item):
                     item.draw_on_grid(
-                        self.screen,
-                        self.font_small,
-                        self.scroll_y,
-                        self.grid_start_x,
-                        self.grid_start_y,
-                        self.day_col_width,
-                        self.slot_height,
-                        small_font=self.font_small,
-                        screen_height=grid_bottom_y,
-                        scale=self.ui_scale,
-                        theme=t,
+                        self.screen, self.font_small, self.scroll_y, self.grid_start_x, self.grid_start_y,
+                        self.day_col_width, self.slot_height, small_font=self.font_small,
+                        screen_height=grid_bottom_y, scale=self.ui_scale, theme=t,
                     )
 
-        # Podgląd upuszczenia (zarówno dla trybu PPM z zaznaczeniem, jak i podczas przeciągania LPM)
         preview_item = None
         target_row = -1
         target_col = -1
         if active_group_view is not None and self.selected_item and not self.selected_item.dragging and not self.selected_item.is_placed:
             mouse_pos = pygame.mouse.get_pos()
-            if (
-                self.grid_start_x <= mouse_pos[0] < self.grid_start_x + self.grid_total_width
-                and self.grid_start_y <= mouse_pos[1] < grid_bottom_y
-            ):
+            if (self.grid_start_x <= mouse_pos[0] < self.grid_start_x + self.grid_total_width and self.grid_start_y <= mouse_pos[1] < grid_bottom_y):
                 preview_item = self.selected_item
-                target_row = int((mouse_pos[0] - self.grid_start_x) // self.day_col_width)
-                target_col = int((mouse_pos[1] - self.grid_start_y + self.scroll_y) // self.slot_height)
+                target_col, target_row = self._pozycja_na_siatce(mouse_pos)
         elif self.dragged_item and self.dragged_item.dragging:
             mouse_pos = pygame.mouse.get_pos()
-            if (
-                self.grid_start_x <= mouse_pos[0] < self.grid_start_x + self.grid_total_width
-                and self.grid_start_y <= mouse_pos[1] < grid_bottom_y
-            ):
+            if (self.grid_start_x <= mouse_pos[0] < self.grid_start_x + self.grid_total_width and self.grid_start_y <= mouse_pos[1] < grid_bottom_y):
                 preview_item = self.dragged_item
-                target_row = int((mouse_pos[0] - self.grid_start_x) // self.day_col_width)
-                target_col = round((self.dragged_item.rect.y - self.grid_start_y + self.scroll_y) / self.slot_height)
+                target_col, target_row = self._pozycja_na_siatce(mouse_pos, self.dragged_item.rect.y)
 
         if preview_item is not None:
             active_teacher_view = self._pobierz_aktywnego_nauczyciela_widoku()
             is_valid = self.can_place(
-                target_col,
-                target_row,
-                preview_item.zajecie.duration_slots,
+                target_col, target_row, preview_item.zajecie.duration_slots,
                 ignore_item=preview_item if preview_item.is_placed else None,
-                teacher_plan_name=active_teacher_view,
-                moving_item=preview_item,
+                teacher_plan_name=active_teacher_view, moving_item=preview_item,
             )
 
             x = self.grid_start_x + target_row * self.day_col_width
@@ -4310,67 +3856,46 @@ class PlannerGame:
             preview_rect = pygame.Rect(x, y, w, h)
 
             if preview_rect.bottom > self.grid_start_y and preview_rect.top < grid_bottom_y:
-                if is_valid:
-                    pygame.draw.rect(self.screen, t["preview_valid_bg"], preview_rect, border_radius=5)
-                    pygame.draw.rect(self.screen, t["preview_valid_border"], preview_rect, 2, border_radius=5)
-                else:
-                    pygame.draw.rect(self.screen, t["preview_invalid_bg"], preview_rect, border_radius=5)
-                    pygame.draw.rect(self.screen, t["preview_invalid_border"], preview_rect, 2, border_radius=5)
+                edge = t["preview_valid_border"] if is_valid else t["preview_invalid_border"]
+                bg = ui.mix(t["grid_bg"], edge, .25)
+                pygame.draw.rect(self.screen, bg, preview_rect, border_radius=6)
+                pygame.draw.rect(self.screen, edge, preview_rect, 2, border_radius=6)
+                ui.text(self.screen, "MOŻNA UMIEŚCIĆ" if is_valid else "NIEDOZWOLONE POLE", max(10, 12 * self.ui_scale), ui.ink(bg), preview_rect.center, True, "center", preview_rect.width - 10)
 
+        ui.effects(self)
         self.screen.set_clip(None)
+        pygame.draw.line(self.screen,ui.mix(base,t["text_muted"],.36),(self.grid_start_x,grid_bottom_y),(right-1,grid_bottom_y))
+
+        # Stopka rozgrywki / pasek postępu
+        footer_h = self.btn_przeslij_do_oceny_rect.height + 8
+        footer_y = self.btn_przeslij_do_oceny_rect.y - 4
+        footer_rect = pygame.Rect(self.grid_start_x, footer_y, self.btn_przeslij_do_oceny_rect.x - self.grid_start_x - 16, footer_h)
+        if footer_rect.width > 80:
+            ui.panel(self.screen, footer_rect, ui.mix(t["panel_bg"], t["bg_main"], .12), t["panel_border"], 12)
+
+        ui.progress(self)
         self.draw_submit_button()
 
         if self.dragged_item and self.dragged_item.dragging:
             self.dragged_item.draw_item(
-                self.screen,
-                self.font_small,
-                self.dragged_item.rect,
-                is_dragging=True,
-                scale=self.ui_scale,
-                theme=t,
+                self.screen, self.font_small, self.dragged_item.rect,
+                is_dragging=True, scale=self.ui_scale, theme=t,
             )
 
         self.draw_grid_scrollbar()
-
         self.draw_dropdown_menu()
         self.draw_view_dropdown_menu()
 
         if self.active_overlay is not None:
             self.draw_overlay()
 
-        self.draw_easter_egg()
-
-    def draw_easter_egg(self):
-        if self.easter_egg_until_ms <= 0 or self.easter_egg_image is None:
-            return
-        now_ms = pygame.time.get_ticks()
-        if now_ms >= self.easter_egg_until_ms:
-            self.easter_egg_until_ms = 0
-            return
-
-        dim = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
-        dim.fill((0, 0, 0, 175))
-        self.screen.blit(dim, (0, 0))
-
-        img_w, img_h = self.easter_egg_image.get_size()
-        max_w = int(self.width * 0.72)
-        max_h = int(self.height * 0.72)
-        scale = min(max_w / max(1, img_w), max_h / max(1, img_h))
-        target_w = max(1, int(round(img_w * scale)))
-        target_h = max(1, int(round(img_h * scale)))
-        scaled = pygame.transform.smoothscale(self.easter_egg_image, (target_w, target_h))
-
-        x = (self.width - target_w) // 2
-        y = (self.height - target_h) // 2
-        frame = pygame.Rect(x - 6, y - 6, target_w + 12, target_h + 12)
-        pygame.draw.rect(self.screen, WHITE, frame, border_radius=8)
-        pygame.draw.rect(self.screen, BLACK, frame, 2, border_radius=8)
-        self.screen.blit(scaled, (x, y))
-
     def run(self):
+        self.soundtrack.start()
         while True:
             self.handle_events()
             self.draw_ui()
+            ui.transition(self)
+            self.soundtrack.draw(self)
             pygame.display.flip()
             self.clock.tick(FPS)
 

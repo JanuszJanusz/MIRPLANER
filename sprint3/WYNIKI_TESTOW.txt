@@ -1,0 +1,25 @@
+test_calendar_edges_and_footer_clearance (test_sprint3.CalendarLayoutTests.test_calendar_edges_and_footer_clearance) ... ok
+test_feasible_schedules (test_sprint3.DataTests.test_feasible_schedules) ... ok
+test_mod_save_roundtrip_and_no_overwrite (test_sprint3.DataTests.test_mod_save_roundtrip_and_no_overwrite) ... ok
+test_new_levels_discovered_and_loaded (test_sprint3.DataTests.test_new_levels_discovered_and_loaded) ... ok
+test_old_levels_still_load (test_sprint3.DataTests.test_old_levels_still_load) ... ok
+test_theme_roundtrip (test_sprint3.DataTests.test_theme_roundtrip) ... ok
+test_full_week_fits (test_sprint3.FullWeekTests.test_full_week_fits) ... ok
+test_bounds_and_conflicts (test_sprint3.OrientationTests.test_bounds_and_conflicts) ... ok
+test_day_time_roundtrip_with_scroll (test_sprint3.OrientationTests.test_day_time_roundtrip_with_scroll) ... ok
+test_first_slot_drag (test_sprint3.OrientationTests.test_first_slot_drag) ... ok
+test_short_tile_buttons_inside (test_sprint3.OrientationTests.test_short_tile_buttons_inside) ... ok
+test_teacher_activity_day_slot (test_sprint3.OrientationTests.test_teacher_activity_day_slot) ... ok
+test_view_and_reset (test_sprint3.OrientationTests.test_view_and_reset) ... ok
+test_menu_and_level_render (test_sprint3.RenderTests.test_menu_and_level_render) ... skipped 'Pygame niedostępny – wymagany do testu faktycznego renderowania'
+test_levels_pagination_and_metadata (test_sprint3.VisualLogicTests.test_levels_pagination_and_metadata) ... ok
+test_palette_and_removed_beer_theme (test_sprint3.VisualLogicTests.test_palette_and_removed_beer_theme) ... ok
+test_record_only_for_complete_plan (test_sprint3.VisualLogicTests.test_record_only_for_complete_plan) ... ok
+test_asset (test_soundtrack.SoundtrackTests.test_asset) ... ok
+test_loop_and_controls (test_soundtrack.SoundtrackTests.test_loop_and_controls) ... ok
+test_no_audio_device (test_soundtrack.SoundtrackTests.test_no_audio_device) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.064s
+
+OK (skipped=1)
