@@ -1,0 +1,3363 @@
+{
+  "tydzienplanisty": [
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - wykład",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "A1",
+      "day": 0,
+      "slot": 4,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)"
+      ],
+      "subject": "Podstawy programowania - wykład",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "A1",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)"
+      ],
+      "subject": "Algebra liniowa - wykład",
+      "teacher": "dr Anna Zielińska",
+      "room": "A1",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)"
+      ],
+      "subject": "Architektura komputerów - wykład",
+      "teacher": "dr Piotr Nowak",
+      "room": "A1",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - wykład",
+      "teacher": "dr Ewa Kowalska",
+      "room": "A1",
+      "day": 2,
+      "slot": 4,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 1,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 2,
+      "slot": 0,
+      "duration": 3
+    }
+  ],
+  "pierwszysemestr": [
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Analiza matematyczna - wykład",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "A1",
+      "day": 0,
+      "slot": 4,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Podstawy programowania - wykład",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "A1",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "mgr Marta Król",
+      "room": "202",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "mgr Jakub Zając",
+      "room": "102",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - wykład",
+      "teacher": "dr Anna Zielińska",
+      "room": "A1",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Architektura komputerów - wykład",
+      "teacher": "dr Piotr Nowak",
+      "room": "A1",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - wykład",
+      "teacher": "dr Ewa Kowalska",
+      "room": "A1",
+      "day": 2,
+      "slot": 4,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Bazy danych - wykład",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "A1",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "102",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - wykład",
+      "teacher": "dr Karolina Wójcik",
+      "room": "A1",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "202",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 32,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 39,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - projekt",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "201",
+      "day": 0,
+      "slot": 0,
+      "duration": 3
+    }
+  ],
+  "testowy": [
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Analiza matematyczna - wykład",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "A1",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Podstawy programowania - wykład",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "A1",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "mgr Marta Król",
+      "room": "202",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "mgr Jakub Zając",
+      "room": "102",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "mgr Jakub Zając",
+      "room": "102",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "mgr Marta Król",
+      "room": "202",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Algebra liniowa - wykład",
+      "teacher": "dr Anna Zielińska",
+      "room": "A1",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Architektura komputerów - wykład",
+      "teacher": "dr Piotr Nowak",
+      "room": "A1",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - wykład",
+      "teacher": "dr Ewa Kowalska",
+      "room": "A1",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Bazy danych - wykład",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "A1",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "102",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "102",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - wykład",
+      "teacher": "dr Karolina Wójcik",
+      "room": "A1",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Systemy operacyjne - wykład",
+      "teacher": "dr Adam Mazur",
+      "room": "A1",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "202",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "mgr Michał Kubiak",
+      "room": "102",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "mgr Michał Kubiak",
+      "room": "102",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "202",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 1,
+      "slot": 39,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 2,
+      "slot": 41,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - projekt",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "201",
+      "day": 1,
+      "slot": 32,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Algebra liniowa - projekt",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 1,
+      "slot": 39,
+      "duration": 6
+    }
+  ],
+  "wysokiestawki": [
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Analiza matematyczna - wykład",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "A1",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Podstawy programowania - wykład",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "A1",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "mgr Marta Król",
+      "room": "202",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "mgr Jakub Zając",
+      "room": "102",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - wykład",
+      "teacher": "dr Anna Zielińska",
+      "room": "A1",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Architektura komputerów - wykład",
+      "teacher": "dr Piotr Nowak",
+      "room": "A1",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - wykład",
+      "teacher": "dr Ewa Kowalska",
+      "room": "A1",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Bazy danych - wykład",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "A1",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "102",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - wykład",
+      "teacher": "dr Karolina Wójcik",
+      "room": "A1",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Systemy operacyjne - wykład",
+      "teacher": "dr Adam Mazur",
+      "room": "A1",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "202",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "mgr Michał Kubiak",
+      "room": "102",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)"
+      ],
+      "subject": "Podstawy elektroniki - wykład",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "A1",
+      "day": 4,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Podstawy elektroniki - ćwiczenia",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "201",
+      "day": 4,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Podstawy elektroniki - ćwiczenia",
+      "teacher": "mgr Agata Baran",
+      "room": "202",
+      "day": 4,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Podstawy elektroniki - ćwiczenia",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "201",
+      "day": 4,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)"
+      ],
+      "subject": "Metody numeryczne - wykład",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "A1",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)"
+      ],
+      "subject": "Programowanie obiektowe - wykład",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "A1",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Metody numeryczne - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Programowanie obiektowe - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Metody numeryczne - ćwiczenia",
+      "teacher": "mgr Marta Król",
+      "room": "202",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Programowanie obiektowe - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Metody numeryczne - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Programowanie obiektowe - laboratorium",
+      "teacher": "mgr Jakub Zając",
+      "room": "102",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)"
+      ],
+      "subject": "Badania operacyjne - wykład",
+      "teacher": "dr Anna Zielińska",
+      "room": "A1",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - wykład",
+      "teacher": "dr Piotr Nowak",
+      "room": "A1",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Badania operacyjne - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Badania operacyjne - ćwiczenia",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Badania operacyjne - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - laboratorium",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)"
+      ],
+      "subject": "Teoria obliczeń - wykład",
+      "teacher": "dr Ewa Kowalska",
+      "room": "A1",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - wykład",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "A1",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Teoria obliczeń - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Teoria obliczeń - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Teoria obliczeń - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - laboratorium",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "102",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)"
+      ],
+      "subject": "Statystyka stosowana - wykład",
+      "teacher": "dr Karolina Wójcik",
+      "room": "A1",
+      "day": 4,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - wykład",
+      "teacher": "dr Adam Mazur",
+      "room": "A1",
+      "day": 4,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Statystyka stosowana - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 4,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 4,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Statystyka stosowana - ćwiczenia",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "202",
+      "day": 4,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 4,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Statystyka stosowana - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 4,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - laboratorium",
+      "teacher": "mgr Michał Kubiak",
+      "room": "102",
+      "day": 4,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)"
+      ],
+      "subject": "Podstawy sztucznej inteligencji - wykład",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "A1",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Podstawy sztucznej inteligencji - ćwiczenia",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "201",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Podstawy sztucznej inteligencji - ćwiczenia",
+      "teacher": "mgr Agata Baran",
+      "room": "202",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Podstawy sztucznej inteligencji - ćwiczenia",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "201",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 2,
+      "slot": 41,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Podstawy programowania - projekt",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 32,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 3,
+      "slot": 32,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Architektura komputerów - projekt",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 3,
+      "slot": 39,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - projekt",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "201",
+      "day": 0,
+      "slot": 39,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Architektura komputerów - projekt",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 3,
+      "slot": 39,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - projekt",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 3,
+      "slot": 32,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Teoria obliczeń - projekt",
+      "teacher": "dr Ewa Kowalska",
+      "room": "202",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - projekt",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 1,
+      "slot": 32,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Teoria obliczeń - projekt",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 0,
+      "slot": 32,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - projekt",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "101",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Statystyka stosowana - projekt",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "A1",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    }
+  ],
+  "koszmarplanisty": [
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Analiza matematyczna - wykład",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "A1",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Podstawy programowania - wykład",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "A1",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "mgr Marta Król",
+      "room": "202",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "mgr Jakub Zając",
+      "room": "102",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Podstawy programowania - laboratorium",
+      "teacher": "mgr Jakub Zając",
+      "room": "102",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Analiza matematyczna - ćwiczenia",
+      "teacher": "mgr Marta Król",
+      "room": "202",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Algebra liniowa - wykład",
+      "teacher": "dr Anna Zielińska",
+      "room": "A1",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Architektura komputerów - wykład",
+      "teacher": "dr Piotr Nowak",
+      "room": "A1",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Architektura komputerów - laboratorium",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Algebra liniowa - ćwiczenia",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - wykład",
+      "teacher": "dr Ewa Kowalska",
+      "room": "A1",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Bazy danych - wykład",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "A1",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "102",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Bazy danych - laboratorium",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "102",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Matematyka dyskretna - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - wykład",
+      "teacher": "dr Karolina Wójcik",
+      "room": "A1",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Systemy operacyjne - wykład",
+      "teacher": "dr Adam Mazur",
+      "room": "A1",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "202",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "mgr Michał Kubiak",
+      "room": "102",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Systemy operacyjne - laboratorium",
+      "teacher": "mgr Michał Kubiak",
+      "room": "102",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Metody probabilistyczne - ćwiczenia",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "202",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Podstawy elektroniki - wykład",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "A1",
+      "day": 4,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)",
+        "1B (ISI)",
+        "1C (ISI)",
+        "1D (ISI)"
+      ],
+      "subject": "Sieci komputerowe - wykład",
+      "teacher": "dr Krzysztof Dąbrowski",
+      "room": "A1",
+      "day": 4,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Podstawy elektroniki - ćwiczenia",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "201",
+      "day": 4,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Sieci komputerowe - laboratorium",
+      "teacher": "dr Krzysztof Dąbrowski",
+      "room": "101",
+      "day": 4,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Podstawy elektroniki - ćwiczenia",
+      "teacher": "mgr Agata Baran",
+      "room": "202",
+      "day": 4,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Sieci komputerowe - laboratorium",
+      "teacher": "mgr Łukasz Górski",
+      "room": "102",
+      "day": 4,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Sieci komputerowe - laboratorium",
+      "teacher": "dr Krzysztof Dąbrowski",
+      "room": "101",
+      "day": 4,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Podstawy elektroniki - ćwiczenia",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "201",
+      "day": 4,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Sieci komputerowe - laboratorium",
+      "teacher": "mgr Łukasz Górski",
+      "room": "102",
+      "day": 4,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Podstawy elektroniki - ćwiczenia",
+      "teacher": "mgr Agata Baran",
+      "room": "202",
+      "day": 4,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Metody numeryczne - wykład",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "A1",
+      "day": 1,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Programowanie obiektowe - wykład",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "A1",
+      "day": 1,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Metody numeryczne - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Programowanie obiektowe - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Metody numeryczne - ćwiczenia",
+      "teacher": "mgr Marta Król",
+      "room": "202",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Programowanie obiektowe - laboratorium",
+      "teacher": "mgr Jakub Zając",
+      "room": "102",
+      "day": 1,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Programowanie obiektowe - laboratorium",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Metody numeryczne - ćwiczenia",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Programowanie obiektowe - laboratorium",
+      "teacher": "mgr Jakub Zając",
+      "room": "102",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Metody numeryczne - ćwiczenia",
+      "teacher": "mgr Marta Król",
+      "room": "202",
+      "day": 1,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Badania operacyjne - wykład",
+      "teacher": "dr Anna Zielińska",
+      "room": "A1",
+      "day": 2,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - wykład",
+      "teacher": "dr Piotr Nowak",
+      "room": "A1",
+      "day": 2,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Badania operacyjne - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Badania operacyjne - ćwiczenia",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - laboratorium",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 2,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - laboratorium",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Badania operacyjne - ćwiczenia",
+      "teacher": "dr Anna Zielińska",
+      "room": "201",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Inżynieria oprogramowania - laboratorium",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Badania operacyjne - ćwiczenia",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 2,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Teoria obliczeń - wykład",
+      "teacher": "dr Ewa Kowalska",
+      "room": "A1",
+      "day": 3,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - wykład",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "A1",
+      "day": 3,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Teoria obliczeń - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Teoria obliczeń - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - laboratorium",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "102",
+      "day": 3,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - laboratorium",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "101",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Teoria obliczeń - ćwiczenia",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - laboratorium",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "102",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Teoria obliczeń - ćwiczenia",
+      "teacher": "mgr Monika Lis",
+      "room": "202",
+      "day": 3,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Statystyka stosowana - wykład",
+      "teacher": "dr Karolina Wójcik",
+      "room": "A1",
+      "day": 4,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - wykład",
+      "teacher": "dr Adam Mazur",
+      "room": "A1",
+      "day": 4,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Statystyka stosowana - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 4,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 4,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Statystyka stosowana - ćwiczenia",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "202",
+      "day": 4,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - laboratorium",
+      "teacher": "mgr Michał Kubiak",
+      "room": "102",
+      "day": 4,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - laboratorium",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 4,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Statystyka stosowana - ćwiczenia",
+      "teacher": "dr Karolina Wójcik",
+      "room": "201",
+      "day": 4,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - laboratorium",
+      "teacher": "mgr Michał Kubiak",
+      "room": "102",
+      "day": 4,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Statystyka stosowana - ćwiczenia",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "202",
+      "day": 4,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Podstawy sztucznej inteligencji - wykład",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "A1",
+      "day": 0,
+      "slot": 18,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)",
+        "2B (ISI)",
+        "2C (ISI)",
+        "2D (ISI)"
+      ],
+      "subject": "Systemy rozproszone - wykład",
+      "teacher": "dr Krzysztof Dąbrowski",
+      "room": "A1",
+      "day": 0,
+      "slot": 25,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Podstawy sztucznej inteligencji - ćwiczenia",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "201",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Systemy rozproszone - laboratorium",
+      "teacher": "dr Krzysztof Dąbrowski",
+      "room": "101",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Podstawy sztucznej inteligencji - ćwiczenia",
+      "teacher": "mgr Agata Baran",
+      "room": "202",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Systemy rozproszone - laboratorium",
+      "teacher": "mgr Łukasz Górski",
+      "room": "102",
+      "day": 0,
+      "slot": 4,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Systemy rozproszone - laboratorium",
+      "teacher": "dr Krzysztof Dąbrowski",
+      "room": "101",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Podstawy sztucznej inteligencji - ćwiczenia",
+      "teacher": "dr Joanna Kaczmarek",
+      "room": "201",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Systemy rozproszone - laboratorium",
+      "teacher": "mgr Łukasz Górski",
+      "room": "102",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Podstawy sztucznej inteligencji - ćwiczenia",
+      "teacher": "mgr Agata Baran",
+      "room": "202",
+      "day": 0,
+      "slot": 11,
+      "duration": 6
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 1,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1A (ISI)"
+      ],
+      "subject": "Podstawy programowania - projekt",
+      "teacher": "dr Tomasz Kamiński",
+      "room": "101",
+      "day": 0,
+      "slot": 32,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Analiza matematyczna - projekt",
+      "teacher": "dr Marek Wiśniewski",
+      "room": "201",
+      "day": 2,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1B (ISI)"
+      ],
+      "subject": "Architektura komputerów - projekt",
+      "teacher": "dr Piotr Nowak",
+      "room": "101",
+      "day": 0,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Algebra liniowa - projekt",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "202",
+      "day": 2,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1C (ISI)"
+      ],
+      "subject": "Architektura komputerów - projekt",
+      "teacher": "mgr Rafał Woźniak",
+      "room": "102",
+      "day": 0,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Algebra liniowa - projekt",
+      "teacher": "mgr Alicja Szymańska",
+      "room": "201",
+      "day": 0,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "1D (ISI)"
+      ],
+      "subject": "Bazy danych - projekt",
+      "teacher": "mgr Mateusz Pawlak",
+      "room": "101",
+      "day": 3,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Teoria obliczeń - projekt",
+      "teacher": "dr Ewa Kowalska",
+      "room": "A1",
+      "day": 2,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "2A (ISI)"
+      ],
+      "subject": "Aplikacje internetowe - projekt",
+      "teacher": "dr Paweł Lewandowski",
+      "room": "102",
+      "day": 3,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Teoria obliczeń - projekt",
+      "teacher": "dr Ewa Kowalska",
+      "room": "201",
+      "day": 3,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "2B (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - projekt",
+      "teacher": "dr Adam Mazur",
+      "room": "101",
+      "day": 4,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Statystyka stosowana - projekt",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "201",
+      "day": 3,
+      "slot": 32,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "2C (ISI)"
+      ],
+      "subject": "Cyberbezpieczeństwo - projekt",
+      "teacher": "mgr Michał Kubiak",
+      "room": "102",
+      "day": 4,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Statystyka stosowana - projekt",
+      "teacher": "mgr Natalia Wróbel",
+      "room": "201",
+      "day": 4,
+      "slot": 0,
+      "duration": 3
+    },
+    {
+      "groups": [
+        "2D (ISI)"
+      ],
+      "subject": "Systemy rozproszone - projekt",
+      "teacher": "mgr Łukasz Górski",
+      "room": "101",
+      "day": 1,
+      "slot": 0,
+      "duration": 3
+    }
+  ]
+}

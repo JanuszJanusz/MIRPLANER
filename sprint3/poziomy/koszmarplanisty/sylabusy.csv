@@ -1,11 +1,51 @@
 ﻿przedmiot;opis;wymagane_wyposazenie
-Podstawy turystyki i krajoznawstwa - wykład;Historia podróży, typologia ruchu turystycznego oraz planowanie tras krajoznawczych w Polsce i Europie.;rzutnik|nagłośnienie
-Geografia turystyczna świata - wykład;Walory przyrodnicze i kulturowe głównych regionów turystycznych świata oraz uwarunkowania klimatyczne wyjazdów.;rzutnik|nagłośnienie
-Systemy GIS w turystyce - laboratorium;Tworzenie cyfrowych map szlaków, analiza warstw przestrzennych i modelowanie dostępności atrakcji.;komputery|oprogramowanie GIS
-Wirtualne spacery VR i e-turystyka - laboratorium;Projektowanie interaktywnych panoram 360 oraz prezentacji obiektów turystycznych w środowisku VR.;komputery|gogle VR
-Techniki kajakowe i ratownictwo wodne - ćwiczenia;Technika wiosłowania, asekuracja na wodach płynących oraz akcje ratownicze z użyciem sprzętu pływającego.;kajaki i wiosła|apteczka polowa
-Wspinaczka i parki linowe - ćwiczenia;Węzły asekuracyjne, obsługa uprzęży, autoasekuracja i zasady bezpieczeństwa na wysokości.;uprzęże i liny|apteczka polowa
-Survival i pierwsza pomoc w terenie - ćwiczenia;Orientacja w trudnym terenie, budowa schronienia oraz udzielanie pierwszej pomocy z dala od cywilizacji.;kompasy i mapy|apteczka polowa
-Kartografia i nawigacja terenowa - ćwiczenia;Praca z mapą topograficzną, wyznaczanie azymutów w terenie oraz planowanie marszów na orientację.;kompasy i mapy
-Obsługa ruchu turystycznego i hotelarstwo - ćwiczenia;Kategoryzacja obiektów noclegowych, rezerwacje grupowe i symulacja pracy recepcji hotelowej.;rzutnik
-Animacja czasu wolnego - ćwiczenia;Organizacja gier terenowych, wieczorów integracyjnych i zajęć rekreacyjnych dla grup w różnym wieku.;tablica
+Analiza matematyczna - wykład;Granice, pochodne i całki.;projektor|nagłośnienie
+Analiza matematyczna - ćwiczenia;Zadania praktyczne: Granice, pochodne i całki.;tablica
+Podstawy programowania - wykład;Algorytmy i implementacja w języku C.;projektor|nagłośnienie
+Podstawy programowania - laboratorium;Zadania praktyczne: Algorytmy i implementacja w języku C.;komputery|Linux
+Algebra liniowa - wykład;Macierze i przestrzenie wektorowe.;projektor|nagłośnienie
+Algebra liniowa - ćwiczenia;Zadania praktyczne: Macierze i przestrzenie wektorowe.;tablica
+Architektura komputerów - wykład;Procesory, pamięć i reprezentacja danych.;projektor|nagłośnienie
+Architektura komputerów - laboratorium;Zadania praktyczne: Procesory, pamięć i reprezentacja danych.;komputery|SQL
+Matematyka dyskretna - wykład;Logika, grafy i kombinatoryka.;projektor|nagłośnienie
+Matematyka dyskretna - ćwiczenia;Zadania praktyczne: Logika, grafy i kombinatoryka.;tablica
+Bazy danych - wykład;Model relacyjny i zapytania SQL.;projektor|nagłośnienie
+Bazy danych - laboratorium;Zadania praktyczne: Model relacyjny i zapytania SQL.;komputery|sieci
+Metody probabilistyczne - wykład;Rozkłady, estymacja i statystyka.;projektor|nagłośnienie
+Metody probabilistyczne - ćwiczenia;Zadania praktyczne: Rozkłady, estymacja i statystyka.;tablica
+Systemy operacyjne - wykład;Procesy, pamięć i powłoka systemowa.;projektor|nagłośnienie
+Systemy operacyjne - laboratorium;Zadania praktyczne: Procesy, pamięć i powłoka systemowa.;komputery|Linux
+Podstawy elektroniki - wykład;Obwody i technika cyfrowa.;projektor|nagłośnienie
+Podstawy elektroniki - ćwiczenia;Zadania praktyczne: Obwody i technika cyfrowa.;tablica
+Sieci komputerowe - wykład;Adresacja, protokoły i konfiguracja sieci.;projektor|nagłośnienie
+Sieci komputerowe - laboratorium;Zadania praktyczne: Adresacja, protokoły i konfiguracja sieci.;komputery|SQL
+Metody numeryczne - wykład;Interpolacja i rozwiązywanie układów równań.;projektor|nagłośnienie
+Metody numeryczne - ćwiczenia;Zadania praktyczne: Interpolacja i rozwiązywanie układów równań.;tablica
+Programowanie obiektowe - wykład;Klasy, interfejsy i wzorce projektowe.;projektor|nagłośnienie
+Programowanie obiektowe - laboratorium;Zadania praktyczne: Klasy, interfejsy i wzorce projektowe.;komputery|Linux
+Badania operacyjne - wykład;Optymalizacja i programowanie liniowe.;projektor|nagłośnienie
+Badania operacyjne - ćwiczenia;Zadania praktyczne: Optymalizacja i programowanie liniowe.;tablica
+Inżynieria oprogramowania - wykład;Wymagania, projektowanie i testowanie.;projektor|nagłośnienie
+Inżynieria oprogramowania - laboratorium;Zadania praktyczne: Wymagania, projektowanie i testowanie.;komputery|SQL
+Teoria obliczeń - wykład;Automaty i języki formalne.;projektor|nagłośnienie
+Teoria obliczeń - ćwiczenia;Zadania praktyczne: Automaty i języki formalne.;tablica
+Aplikacje internetowe - wykład;Architektura i implementacja usług WWW.;projektor|nagłośnienie
+Aplikacje internetowe - laboratorium;Zadania praktyczne: Architektura i implementacja usług WWW.;komputery|sieci
+Statystyka stosowana - wykład;Wnioskowanie i analiza danych.;projektor|nagłośnienie
+Statystyka stosowana - ćwiczenia;Zadania praktyczne: Wnioskowanie i analiza danych.;tablica
+Cyberbezpieczeństwo - wykład;Zabezpieczenia systemów i sieci.;projektor|nagłośnienie
+Cyberbezpieczeństwo - laboratorium;Zadania praktyczne: Zabezpieczenia systemów i sieci.;komputery|Linux
+Podstawy sztucznej inteligencji - wykład;Wyszukiwanie i modele decyzyjne.;projektor|nagłośnienie
+Podstawy sztucznej inteligencji - ćwiczenia;Zadania praktyczne: Wyszukiwanie i modele decyzyjne.;tablica
+Systemy rozproszone - wykład;Komunikacja, synchronizacja i niezawodność.;projektor|nagłośnienie
+Systemy rozproszone - laboratorium;Zadania praktyczne: Komunikacja, synchronizacja i niezawodność.;komputery|SQL
+Analiza matematyczna - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;tablica
+Podstawy programowania - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;komputery|Linux
+Architektura komputerów - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;komputery|SQL
+Algebra liniowa - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;tablica
+Bazy danych - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;komputery|sieci
+Teoria obliczeń - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;tablica
+Aplikacje internetowe - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;komputery|sieci
+Cyberbezpieczeństwo - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;komputery|Linux
+Statystyka stosowana - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;tablica
+Systemy rozproszone - projekt;Praktyczny projekt zespołowy i prezentacja rozwiązania.;komputery|SQL

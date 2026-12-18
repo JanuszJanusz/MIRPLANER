@@ -1,22 +1,85 @@
 ﻿grupa;przedmiot;nauczyciel;sala;czas_trwania_min;wymagania
-1A (ISI)|1B (ISI);Analiza matematyczna - wykład;prof. dr hab. Marek Wiśniewski;A1;90;projektor|nagłośnienie
-1A (ISI)|1B (ISI);Algebra liniowa - wykład;prof. dr hab. Marek Wiśniewski;A1;90;projektor|nagłośnienie
-1A (ISI)|1B (ISI);Podstawy programowania - wykład;mgr inż. Tomasz Kamiński;A1;90;projektor
-1A (ISI)|1B (ISI);Wstęp do informatyki - wykład;mgr inż. Tomasz Kamiński;A1;45;projektor|nagłośnienie
-1A (ISI);Analiza matematyczna - ćwiczenia;prof. dr hab. Marek Wiśniewski;201;90;tablica
-1B (ISI);Analiza matematyczna - ćwiczenia;prof. dr hab. Marek Wiśniewski;201;90;tablica
-1A (ISI);Algebra liniowa - ćwiczenia;prof. dr hab. Marek Wiśniewski;201;45;tablica
-1B (ISI);Algebra liniowa - ćwiczenia;prof. dr hab. Marek Wiśniewski;201;45;tablica
-1A (ISI);Podstawy programowania - ćwiczenia;mgr inż. Tomasz Kamiński;101;135;komputery
-1B (ISI);Podstawy programowania - ćwiczenia;mgr inż. Tomasz Kamiński;101;90;komputery
-2A (ISI)|2B (ISI);Algorytmy i struktury danych - wykład;dr inż. Jan Kowalski;A1;90;projektor|nagłośnienie
-2A (ISI)|2B (ISI);Bazy danych - wykład;mgr Anna Nowak;A1;90;projektor
-2A (ISI)|2B (ISI);Programowanie obiektowe - wykład;mgr Anna Nowak;A1;90;projektor
-2A (ISI);Algorytmy i struktury danych - ćwiczenia;dr inż. Jan Kowalski;102;135;komputery
-2B (ISI);Algorytmy i struktury danych - ćwiczenia;dr inż. Jan Kowalski;102;90;komputery
-2A (ISI);Bazy danych - ćwiczenia;mgr Anna Nowak;103;90;komputery|serwery baz danych
-2B (ISI);Bazy danych - ćwiczenia;mgr Anna Nowak;103;90;komputery|serwery baz danych
-2A (ISI);Programowanie obiektowe - ćwiczenia;mgr Anna Nowak;102;90;komputery|środowiska IDE
-2B (ISI);Programowanie obiektowe - ćwiczenia;mgr Anna Nowak;102;90;komputery|środowiska IDE
-2A (ISI);Sieci komputerowe - ćwiczenia;dr Piotr Zieliński;207;90;routery|switche
-2B (ISI);Sieci komputerowe - ćwiczenia;dr Piotr Zieliński;207;90;routery|switche
+1A (ISI)|1B (ISI)|1C (ISI);Analiza matematyczna - wykład;dr Marek Wiśniewski;A1;90;projektor|nagłośnienie
+1A (ISI)|1B (ISI)|1C (ISI);Podstawy programowania - wykład;dr Tomasz Kamiński;A1;90;projektor|nagłośnienie
+1A (ISI);Analiza matematyczna - ćwiczenia;dr Marek Wiśniewski;201;90;tablica
+1B (ISI);Podstawy programowania - laboratorium;dr Tomasz Kamiński;101;90;komputery|Linux
+1C (ISI);Analiza matematyczna - ćwiczenia;mgr Marta Król;202;90;tablica
+1A (ISI);Podstawy programowania - laboratorium;dr Tomasz Kamiński;101;90;komputery|Linux
+1B (ISI);Analiza matematyczna - ćwiczenia;dr Marek Wiśniewski;201;90;tablica
+1C (ISI);Podstawy programowania - laboratorium;mgr Jakub Zając;102;90;komputery|Linux
+1A (ISI)|1B (ISI)|1C (ISI);Algebra liniowa - wykład;dr Anna Zielińska;A1;90;projektor|nagłośnienie
+1A (ISI)|1B (ISI)|1C (ISI);Architektura komputerów - wykład;dr Piotr Nowak;A1;90;projektor|nagłośnienie
+1A (ISI);Algebra liniowa - ćwiczenia;dr Anna Zielińska;201;90;tablica
+1B (ISI);Architektura komputerów - laboratorium;dr Piotr Nowak;101;90;komputery|SQL
+1C (ISI);Algebra liniowa - ćwiczenia;mgr Alicja Szymańska;202;90;tablica
+1A (ISI);Architektura komputerów - laboratorium;dr Piotr Nowak;101;90;komputery|SQL
+1B (ISI);Algebra liniowa - ćwiczenia;dr Anna Zielińska;201;90;tablica
+1C (ISI);Architektura komputerów - laboratorium;mgr Rafał Woźniak;102;90;komputery|SQL
+1A (ISI)|1B (ISI)|1C (ISI);Matematyka dyskretna - wykład;dr Ewa Kowalska;A1;90;projektor|nagłośnienie
+1A (ISI)|1B (ISI)|1C (ISI);Bazy danych - wykład;dr Paweł Lewandowski;A1;90;projektor|nagłośnienie
+1A (ISI);Matematyka dyskretna - ćwiczenia;dr Ewa Kowalska;201;90;tablica
+1B (ISI);Bazy danych - laboratorium;dr Paweł Lewandowski;101;90;komputery|sieci
+1C (ISI);Matematyka dyskretna - ćwiczenia;mgr Monika Lis;202;90;tablica
+1A (ISI);Bazy danych - laboratorium;dr Paweł Lewandowski;101;90;komputery|sieci
+1B (ISI);Matematyka dyskretna - ćwiczenia;dr Ewa Kowalska;201;90;tablica
+1C (ISI);Bazy danych - laboratorium;mgr Mateusz Pawlak;102;90;komputery|sieci
+1A (ISI)|1B (ISI)|1C (ISI);Metody probabilistyczne - wykład;dr Karolina Wójcik;A1;90;projektor|nagłośnienie
+1A (ISI)|1B (ISI)|1C (ISI);Systemy operacyjne - wykład;dr Adam Mazur;A1;90;projektor|nagłośnienie
+1A (ISI);Metody probabilistyczne - ćwiczenia;dr Karolina Wójcik;201;90;tablica
+1B (ISI);Systemy operacyjne - laboratorium;dr Adam Mazur;101;90;komputery|Linux
+1C (ISI);Metody probabilistyczne - ćwiczenia;mgr Natalia Wróbel;202;90;tablica
+1A (ISI);Systemy operacyjne - laboratorium;dr Adam Mazur;101;90;komputery|Linux
+1B (ISI);Metody probabilistyczne - ćwiczenia;dr Karolina Wójcik;201;90;tablica
+1C (ISI);Systemy operacyjne - laboratorium;mgr Michał Kubiak;102;90;komputery|Linux
+1A (ISI)|1B (ISI)|1C (ISI);Podstawy elektroniki - wykład;dr Joanna Kaczmarek;A1;90;projektor|nagłośnienie
+1A (ISI);Podstawy elektroniki - ćwiczenia;dr Joanna Kaczmarek;201;90;tablica
+1B (ISI);Podstawy elektroniki - ćwiczenia;mgr Agata Baran;202;90;tablica
+1C (ISI);Podstawy elektroniki - ćwiczenia;dr Joanna Kaczmarek;201;90;tablica
+2A (ISI)|2B (ISI)|2C (ISI);Metody numeryczne - wykład;dr Marek Wiśniewski;A1;90;projektor|nagłośnienie
+2A (ISI)|2B (ISI)|2C (ISI);Programowanie obiektowe - wykład;dr Tomasz Kamiński;A1;90;projektor|nagłośnienie
+2A (ISI);Metody numeryczne - ćwiczenia;dr Marek Wiśniewski;201;90;tablica
+2B (ISI);Programowanie obiektowe - laboratorium;dr Tomasz Kamiński;101;90;komputery|Linux
+2C (ISI);Metody numeryczne - ćwiczenia;mgr Marta Król;202;90;tablica
+2A (ISI);Programowanie obiektowe - laboratorium;dr Tomasz Kamiński;101;90;komputery|Linux
+2B (ISI);Metody numeryczne - ćwiczenia;dr Marek Wiśniewski;201;90;tablica
+2C (ISI);Programowanie obiektowe - laboratorium;mgr Jakub Zając;102;90;komputery|Linux
+2A (ISI)|2B (ISI)|2C (ISI);Badania operacyjne - wykład;dr Anna Zielińska;A1;90;projektor|nagłośnienie
+2A (ISI)|2B (ISI)|2C (ISI);Inżynieria oprogramowania - wykład;dr Piotr Nowak;A1;90;projektor|nagłośnienie
+2A (ISI);Badania operacyjne - ćwiczenia;dr Anna Zielińska;201;90;tablica
+2B (ISI);Inżynieria oprogramowania - laboratorium;dr Piotr Nowak;101;90;komputery|SQL
+2C (ISI);Badania operacyjne - ćwiczenia;mgr Alicja Szymańska;202;90;tablica
+2A (ISI);Inżynieria oprogramowania - laboratorium;dr Piotr Nowak;101;90;komputery|SQL
+2B (ISI);Badania operacyjne - ćwiczenia;dr Anna Zielińska;201;90;tablica
+2C (ISI);Inżynieria oprogramowania - laboratorium;mgr Rafał Woźniak;102;90;komputery|SQL
+2A (ISI)|2B (ISI)|2C (ISI);Teoria obliczeń - wykład;dr Ewa Kowalska;A1;90;projektor|nagłośnienie
+2A (ISI)|2B (ISI)|2C (ISI);Aplikacje internetowe - wykład;dr Paweł Lewandowski;A1;90;projektor|nagłośnienie
+2A (ISI);Teoria obliczeń - ćwiczenia;dr Ewa Kowalska;201;90;tablica
+2B (ISI);Aplikacje internetowe - laboratorium;dr Paweł Lewandowski;101;90;komputery|sieci
+2C (ISI);Teoria obliczeń - ćwiczenia;mgr Monika Lis;202;90;tablica
+2A (ISI);Aplikacje internetowe - laboratorium;dr Paweł Lewandowski;101;90;komputery|sieci
+2B (ISI);Teoria obliczeń - ćwiczenia;dr Ewa Kowalska;201;90;tablica
+2C (ISI);Aplikacje internetowe - laboratorium;mgr Mateusz Pawlak;102;90;komputery|sieci
+2A (ISI)|2B (ISI)|2C (ISI);Statystyka stosowana - wykład;dr Karolina Wójcik;A1;90;projektor|nagłośnienie
+2A (ISI)|2B (ISI)|2C (ISI);Cyberbezpieczeństwo - wykład;dr Adam Mazur;A1;90;projektor|nagłośnienie
+2A (ISI);Statystyka stosowana - ćwiczenia;dr Karolina Wójcik;201;90;tablica
+2B (ISI);Cyberbezpieczeństwo - laboratorium;dr Adam Mazur;101;90;komputery|Linux
+2C (ISI);Statystyka stosowana - ćwiczenia;mgr Natalia Wróbel;202;90;tablica
+2A (ISI);Cyberbezpieczeństwo - laboratorium;dr Adam Mazur;101;90;komputery|Linux
+2B (ISI);Statystyka stosowana - ćwiczenia;dr Karolina Wójcik;201;90;tablica
+2C (ISI);Cyberbezpieczeństwo - laboratorium;mgr Michał Kubiak;102;90;komputery|Linux
+2A (ISI)|2B (ISI)|2C (ISI);Podstawy sztucznej inteligencji - wykład;dr Joanna Kaczmarek;A1;90;projektor|nagłośnienie
+2A (ISI);Podstawy sztucznej inteligencji - ćwiczenia;dr Joanna Kaczmarek;201;90;tablica
+2B (ISI);Podstawy sztucznej inteligencji - ćwiczenia;mgr Agata Baran;202;90;tablica
+2C (ISI);Podstawy sztucznej inteligencji - ćwiczenia;dr Joanna Kaczmarek;201;90;tablica
+1A (ISI);Analiza matematyczna - projekt;dr Marek Wiśniewski;201;90;tablica
+1A (ISI);Podstawy programowania - projekt;dr Tomasz Kamiński;101;90;komputery|Linux
+1B (ISI);Analiza matematyczna - projekt;dr Marek Wiśniewski;201;90;tablica
+1B (ISI);Architektura komputerów - projekt;dr Piotr Nowak;101;90;komputery|SQL
+1C (ISI);Algebra liniowa - projekt;mgr Alicja Szymańska;201;90;tablica
+1C (ISI);Architektura komputerów - projekt;mgr Rafał Woźniak;102;90;komputery|SQL
+2A (ISI);Inżynieria oprogramowania - projekt;dr Piotr Nowak;101;90;komputery|SQL
+2A (ISI);Teoria obliczeń - projekt;dr Ewa Kowalska;202;90;tablica
+2B (ISI);Aplikacje internetowe - projekt;dr Paweł Lewandowski;101;90;komputery|sieci
+2B (ISI);Teoria obliczeń - projekt;dr Ewa Kowalska;201;90;tablica
+2C (ISI);Aplikacje internetowe - projekt;mgr Mateusz Pawlak;101;90;komputery|sieci
+2C (ISI);Statystyka stosowana - projekt;mgr Natalia Wróbel;A1;90;tablica

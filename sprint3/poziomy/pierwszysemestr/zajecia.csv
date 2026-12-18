@@ -1,19 +1,32 @@
 ﻿grupa;przedmiot;nauczyciel;sala;czas_trwania_min;wymagania
-1A (ISI)|1B (ISI);Analiza matematyczna 1 - wykład;prof. dr hab. Stanisław Zając;Aula B;90;nagłośnienie|projektor|tablica
-1A (ISI)|1B (ISI);Algebra liniowa z geometrią analityczną - wykład;dr hab. Marek Kowalczyk, prof. UWM;Aula C1;90;nagłośnienie|projektor|tablica
-1A (ISI)|1B (ISI);Matematyka dyskretna - wykład;dr hab. Tomasz Michalski, prof. UWM;Aula C2;90;nagłośnienie|projektor|tablica
-1A (ISI)|1B (ISI);Wstęp do informatyki - wykład;dr inż. Krzysztof Mazur;Aula C1;90;nagłośnienie|projektor
-1A (ISI)|1B (ISI);Wstęp do programowania - wykład;dr inż. Agnieszka Krawczyk;Aula B;90;nagłośnienie|projektor
-1A (ISI)|1B (ISI);Narzędzia informatyczne - wykład;dr hab. inż. Wojciech Dąbrowski, prof. UWM;Aula C2;90;nagłośnienie|projektor
-1A (ISI);Analiza matematyczna 1 - ćwiczenia;prof. dr hab. Stanisław Zając;E 0 / 14;90;tablica
-1B (ISI);Analiza matematyczna 1 - ćwiczenia;dr Piotr Wróbel;A 2 / 17;90;tablica
-1A (ISI);Algebra liniowa z geometrią analityczną - ćwiczenia;dr hab. Marek Kowalczyk, prof. UWM;D 3 / 21;90;tablica
-1B (ISI);Algebra liniowa z geometrią analityczną - ćwiczenia;dr Joanna Jabłońska;E 1 / 25;90;tablica
-1A (ISI);Matematyka dyskretna - ćwiczenia;dr hab. Tomasz Michalski, prof. UWM;A 0 / 10;90;tablica
-1B (ISI);Matematyka dyskretna - ćwiczenia;dr Magdalena Kozłowska;D 2 / 18;90;tablica
-1A (ISI);Wstęp do informatyki - ćwiczenia;dr inż. Krzysztof Mazur;A 1 / 12;90;komputery|tablica
-1B (ISI);Wstęp do informatyki - ćwiczenia;mgr Katarzyna Szymańska;D 0 / 15;90;komputery|tablica
-1A (ISI);Wstęp do programowania - ćwiczenia;dr inż. Agnieszka Krawczyk;E 2 / 19;90;komputery|projektor
-1B (ISI);Wstęp do programowania - ćwiczenia;mgr inż. Natalia Pawlak;A 3 / 24;90;komputery|projektor
-1A (ISI);Narzędzia informatyczne - ćwiczenia;dr hab. inż. Wojciech Dąbrowski, prof. UWM;D 1 / 11;90;komputery|projektor
-1B (ISI);Narzędzia informatyczne - ćwiczenia;dr inż. Michał Jankowski;A 1 / 12;90;komputery|projektor
+1A (ISI)|1B (ISI)|1C (ISI);Analiza matematyczna - wykład;dr Marek Wiśniewski;A1;45;projektor|nagłośnienie
+1A (ISI)|1B (ISI)|1C (ISI);Podstawy programowania - wykład;dr Tomasz Kamiński;A1;90;projektor|nagłośnienie
+1A (ISI);Analiza matematyczna - ćwiczenia;dr Marek Wiśniewski;201;90;tablica
+1B (ISI);Podstawy programowania - laboratorium;dr Tomasz Kamiński;101;90;komputery|Linux
+1C (ISI);Analiza matematyczna - ćwiczenia;mgr Marta Król;202;90;tablica
+1A (ISI);Podstawy programowania - laboratorium;dr Tomasz Kamiński;101;90;komputery|Linux
+1B (ISI);Analiza matematyczna - ćwiczenia;dr Marek Wiśniewski;201;90;tablica
+1C (ISI);Podstawy programowania - laboratorium;mgr Jakub Zając;102;90;komputery|Linux
+1A (ISI)|1B (ISI)|1C (ISI);Algebra liniowa - wykład;dr Anna Zielińska;A1;90;projektor|nagłośnienie
+1A (ISI)|1B (ISI)|1C (ISI);Architektura komputerów - wykład;dr Piotr Nowak;A1;90;projektor|nagłośnienie
+1A (ISI);Algebra liniowa - ćwiczenia;dr Anna Zielińska;201;90;tablica
+1B (ISI);Architektura komputerów - laboratorium;dr Piotr Nowak;101;90;komputery|SQL
+1C (ISI);Algebra liniowa - ćwiczenia;mgr Alicja Szymańska;202;90;tablica
+1A (ISI);Architektura komputerów - laboratorium;dr Piotr Nowak;101;90;komputery|SQL
+1B (ISI);Algebra liniowa - ćwiczenia;dr Anna Zielińska;201;90;tablica
+1C (ISI);Architektura komputerów - laboratorium;mgr Rafał Woźniak;102;90;komputery|SQL
+1A (ISI)|1B (ISI)|1C (ISI);Matematyka dyskretna - wykład;dr Ewa Kowalska;A1;45;projektor|nagłośnienie
+1A (ISI)|1B (ISI)|1C (ISI);Bazy danych - wykład;dr Paweł Lewandowski;A1;90;projektor|nagłośnienie
+1A (ISI);Matematyka dyskretna - ćwiczenia;dr Ewa Kowalska;201;90;tablica
+1B (ISI);Bazy danych - laboratorium;dr Paweł Lewandowski;101;90;komputery|sieci
+1C (ISI);Matematyka dyskretna - ćwiczenia;mgr Monika Lis;202;90;tablica
+1A (ISI);Bazy danych - laboratorium;dr Paweł Lewandowski;101;90;komputery|sieci
+1B (ISI);Matematyka dyskretna - ćwiczenia;dr Ewa Kowalska;201;90;tablica
+1C (ISI);Bazy danych - laboratorium;mgr Mateusz Pawlak;102;90;komputery|sieci
+1A (ISI)|1B (ISI)|1C (ISI);Metody probabilistyczne - wykład;dr Karolina Wójcik;A1;90;projektor|nagłośnienie
+1A (ISI);Metody probabilistyczne - ćwiczenia;dr Karolina Wójcik;201;90;tablica
+1B (ISI);Metody probabilistyczne - ćwiczenia;mgr Natalia Wróbel;202;90;tablica
+1C (ISI);Metody probabilistyczne - ćwiczenia;dr Karolina Wójcik;201;90;tablica
+1A (ISI);Analiza matematyczna - projekt;dr Marek Wiśniewski;201;45;tablica
+1B (ISI);Analiza matematyczna - projekt;dr Marek Wiśniewski;201;45;tablica
+1C (ISI);Algebra liniowa - projekt;mgr Alicja Szymańska;201;45;tablica

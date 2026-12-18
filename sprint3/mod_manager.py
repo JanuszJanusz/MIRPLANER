@@ -108,7 +108,13 @@ def validate_level(slug, title, description, sources):
             if minute(a)>=minute(b): raise ValueError(f'{t}: koniec aktywności musi być po początku.')
     for r in tables['blokady.csv']:
         if r['dzien'] not in DAYS or not r['nazwa'] or minute(r['godzina_rozpoczecia'])>=minute(r['godzina_zakonczenia']) or not split_list(r['grupy']) or any(g not in groups for g in split_list(r['grupy'])): raise ValueError('blokady.csv: niepoprawna blokada.')
-    if tables['blokady.csv']: warnings.append('Obecna wersja gry nie wczytuje blokady.csv; dane są zachowane jako opcjonalny plik.')
+    seen_blocks={}
+    for r in tables['blokady.csv']:
+        a,b=minute(r['godzina_rozpoczecia']),minute(r['godzina_zakonczenia'])
+        for g in set(split_list(r['grupy'])):
+            occupied=seen_blocks.setdefault((g,r['dzien']),[])
+            if any(max(a,x)<min(b,y) for x,y in occupied): raise ValueError(f'Nakładające się blokady: {g}, {r["dzien"]}.')
+            occupied.append((a,b))
     return warnings
 
 def load_level(folder):

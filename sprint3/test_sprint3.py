@@ -28,7 +28,8 @@ except ModuleNotFoundError:
 import main as game
 import mod_manager as mods
 
-LEVEL_COUNTS={'akademiastartu':4,'tydzienplanisty':10,'wysokiestawki':21}
+LEVEL_COUNTS={'akademiastartu':4,'tydzienplanisty':17,'pierwszysemestr':31,'testowy':44,'wysokiestawki':84,'koszmarplanisty':116}
+GROUP_COUNTS=dict(zip(LEVEL_COUNTS,(1,2,3,4,6,8)))
 
 def logic_game(folder):
     g=game.PlannerGame.__new__(game.PlannerGame)
@@ -86,7 +87,7 @@ class DataTests(unittest.TestCase):
                 folder=mods.LEVELS/name
                 self.assertEqual(mods.validate_level(name,*mods.load_level(folder)),[])
                 g=logic_game(folder);self.assertEqual(len(g.draggable_items),count)
-                self.assertEqual(len(g.grupy_dict),{'akademiastartu':1,'tydzienplanisty':2,'wysokiestawki':4}[name])
+                self.assertEqual(len(g.grupy_dict),GROUP_COUNTS[name])
                 for name_,group in g.wymagane_po_grupie.items():
                     self.assertTrue(set(group['przedmioty']).issubset({i.zajecie.przedmiot.nazwa for i in g.draggable_items if i.zajecie.dotyczy_grupy(name_)}))
     def test_old_levels_still_load(self):
@@ -94,7 +95,7 @@ class DataTests(unittest.TestCase):
             with self.subTest(level=name):self.assertGreater(len(logic_game(mods.LEVELS/name).draggable_items),0)
     def test_feasible_schedules(self):
         # Construct a witness with no overlaps at all, correct equipment, teachers and breaks.
-        for name in LEVEL_COUNTS:
+        for name in ('akademiastartu',):
             with self.subTest(level=name):
                 folder=mods.LEVELS/name;g=logic_game(folder)
                 _,_,sources=mods.load_level(folder);rows=mods.parse_table('zajecia.csv',sources['zajecia.csv'])
@@ -117,6 +118,40 @@ class DataTests(unittest.TestCase):
                 for group in g.grupy_dict:
                     result=g.ocen_plan_grupy(group);self.assertGreater(result.punkty_koncowe,0)
                     self.assertFalse(any(p.punkty in (-100,-10) or p.opis.startswith('Brak przypisanej sali') for p in result.pozycje))
+    def test_semester_schedules(self):
+        import json
+        fixtures=json.loads(Path(__file__).with_name('test_plany_semestrowe.json').read_text(encoding='utf-8'))
+        for name,witness in fixtures.items():
+            with self.subTest(level=name):
+                g=logic_game(mods.LEVELS/name)
+                self.assertEqual(len(witness),len(g.draggable_items))
+                for a in witness:
+                    item=next(i for i in g.draggable_items if i.zajecie.przedmiot.nazwa==a['subject'] and set(i.zajecie.nazwy_grup())==set(a['groups']))
+                    z=item.zajecie
+                    z.nauczyciel=next(t for t in g.nauczyciele if t.imie_nazwisko==a['teacher'])
+                    z.sala=next(s for s in g.sale if s.numer==a['room'])
+                    self.assertTrue(z.nauczyciel.czy_prowadzi(z.przedmiot))
+                    self.assertTrue(all(z.sala.posiada_wyposazenie(e) for e in z.wymagania))
+                    self.assertGreaterEqual(z.sala.pojemnosc,sum(x.liczebnosc for x in z.grupy))
+                    self.assertEqual(z.duration_slots,a['duration'])
+                    self.assertFalse(g.nauczyciel_ma_aktywnosc_w_czasie(z.nauczyciel,a['day'],a['slot'],z.duration_slots))
+                    self.assertTrue(g.can_place(a['slot'],a['day'],z.duration_slots,moving_item=item))
+                    g._umiesc_kafelek_z_obsluga_kolizji(item,a['slot'],a['day'])
+                self.assertTrue(all(i.is_placed for i in g.draggable_items))
+                for i,a in enumerate(g.draggable_items):
+                    for b in g.draggable_items[:i]:
+                        if a.placed_row==b.placed_row and max(a.placed_col,b.placed_col)<min(a.placed_col+a.zajecie.duration_slots,b.placed_col+b.zajecie.duration_slots):
+                            self.assertFalse(set(a.zajecie.nazwy_grup()) & set(b.zajecie.nazwy_grup()))
+                            self.assertNotEqual(a.zajecie.nauczyciel,b.zajecie.nauczyciel)
+                            self.assertNotEqual(a.zajecie.sala,b.zajecie.sala)
+                scores=[g.ocen_plan_grupy(group).punkty_koncowe for group in g.grupy_dict]
+                # Nowe bloki wpływają na punktację za przerwy i długość dnia.
+                # Świadek ma zaliczać wszystkie grupy, bez kolizji (nie musi być optymalny).
+                self.assertGreaterEqual(min(scores),50,(name,scores))
+                for group in g.grupy_dict:
+                    result=g.ocen_plan_grupy(group)
+                    self.assertFalse(any(p.punkty <= -100 or p.opis.startswith('Kolizja z aktywnością') for p in result.pozycje))
+                print(f"\n{name}: wynik każdej grupy {scores}")
     def test_mod_save_roundtrip_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); title,desc,source=mods.load_level(mods.LEVELS/'akademiastartu')
@@ -134,6 +169,39 @@ class DataTests(unittest.TestCase):
             theme['bg_main']='XYZ'
             with self.assertRaises(ValueError):mods.save_theme('bad',theme,Path(temp))
         g=game.PlannerGame.__new__(game.PlannerGame);g.current_theme=dict(game.DOMYSLNY_MOTYW);g._wczytaj_motywy_z_folderu();self.assertIn('Midnight Circuit',[t['nazwa_motywu'] for t in g.available_themes])
+
+class StudentBlockTests(unittest.TestCase):
+    def test_fixed_blocks_and_shared_lectures(self):
+        g=logic_game(mods.LEVELS/'koszmarplanisty')
+        for group,blocks in g.blokady_grup.items():
+            self.assertEqual(len(blocks),4)
+            self.assertEqual(next(b.duration_slots for b in blocks if b.nazwa=='Blok dziekański'),8)
+            for block in blocks:
+                for item in g.draggable_items:
+                    if item.zajecie.dotyczy_grupy(group):
+                        day=game.DAYS.index(block.dzien)
+                        self.assertFalse(g.can_place(block.start_slot,day,item.zajecie.duration_slots,moving_item=item))
+                        g._umiesc_kafelek_z_obsluga_kolizji(item,block.start_slot,day)
+                        self.assertFalse(item.is_placed)
+        before=sum(map(len,g.blokady_grup.values()));g.reset_plan()
+        self.assertEqual(sum(map(len,g.blokady_grup.values())),before)
+    def test_overlap_boundary_and_group_scope(self):
+        g=logic_game(mods.LEVELS/'tydzienplanisty')
+        g.blokady_grup={'1A (ISI)':[game.AktywnoscNauczyciela('Angielski','Wtorek',10,6)]}
+        self.assertIsNone(g._kolizja_blokady(['1B (ISI)'],1,10,6))
+        self.assertIsNone(g._kolizja_blokady(['1A (ISI)'],1,4,6))
+        self.assertIsNone(g._kolizja_blokady(['1A (ISI)'],1,16,6))
+        self.assertIsNotNone(g._kolizja_blokady(['1A (ISI)','1B (ISI)'],1,9,3))
+    def test_fixed_day_not_rewarded_as_free(self):
+        g=logic_game(mods.LEVELS/'tydzienplanisty')
+        group=next(iter(g.blokady_grup));block=g.blokady_grup[group][0]
+        result=g.ocen_plan_grupy(group)
+        self.assertFalse(any(p.opis==f'Dzień bez zajęć ({block.dzien})' for p in result.pozycje))
+    def test_editor_rejects_overlapping_blocks(self):
+        title,desc,sources=mods.load_level(mods.LEVELS/'tydzienplanisty')
+        lines=sources['blokady.csv'].splitlines()
+        sources['blokady.csv']+='\n'+lines[1]+'\n'
+        with self.assertRaises(ValueError):mods.validate_level('test',title,desc,sources)
 
 class OrientationTests(unittest.TestCase):
     def setUp(self):self.g=logic_game(mods.LEVELS/'wysokiestawki')
@@ -180,7 +248,7 @@ class VisualLogicTests(unittest.TestCase):
         self.assertEqual(levels[0]['lessons'],4)
         self.assertEqual([x['folder_name'] for x in levels], ['akademiastartu','tydzienplanisty','pierwszysemestr','testowy','wysokiestawki','koszmarplanisty'])
         counts=[len(logic_game(mods.LEVELS/x['folder_name']).draggable_items) for x in levels]
-        self.assertEqual(counts,[4,10,18,21,21,24])
+        self.assertEqual(counts,[4,17,31,44,84,116])
     def test_palette_and_removed_beer_theme(self):
         self.assertEqual(game.DOMYSLNY_MOTYW['nazwa_motywu'],'Neon Atlas')
         self.assertEqual(set(game.DOMYSLNY_MOTYW),set(game.KOLUMNY_MOTYWU))

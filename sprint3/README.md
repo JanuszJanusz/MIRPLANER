@@ -25,19 +25,22 @@ Możesz również uruchomić `main.py` lub `mod_manager.py` bezpośrednio w PyCh
 - Sześć scenariuszy uporządkowanych według trudności; karty pokazują liczbę grup i wpisów CSV. Dodatkowe mody są dostępne po przewinięciu w poziomie (kółko, strzałki lub pasek). Kliknięcie karty uruchamia poziom.
 - Czytelniejsza plansza, stały kolor każdego przedmiotu, animacja poprawnego umieszczenia kafelka oraz komunikat podglądu pola do upuszczenia.
 - Pasek postępu rozróżnia zajęcia umieszczone na planie od kompletnych (mają też prowadzącego i salę). Kompletność nie jest równoznaczna z poprawnością ocenianą przez grę.
-- Po ocenie wszystkich grup zapisywany jest najlepszy średni wynik kompletnego planu w `rekordy.json`. Usunięcie tego pliku przy wyłączonej grze resetuje rekordy. Nie zmieniono zasad przyznawania punktów.
+- Po ocenie wszystkich grup zapisywany jest najlepszy średni wynik kompletnego planu w `rekordy.json`. Usunięcie tego pliku przy wyłączonej grze resetuje rekordy. Stałe bloki są uwzględniane w ocenie długości dnia i przerw.
 - Usunięto z aktywnego Sprintu 3 motyw piwny, żartobliwe przyciski, logo GIF, easter egg i nieużywane grafiki związane ze starym menu. Zachowano wcześniejsze sprinty i historyczną kopię kodu przed zmianą orientacji, które nie są uruchamiane przez Sprint 3. Kopię źródłową z grafikami można odzyskać z poprzedniego ZIP-a.
 - Mod Studio otrzymało ciemny interfejs. Format plików poziomów i motywów pozostaje zgodny z wcześniejszą wersją.
 
-## Nowe poziomy
+## Poziomy semestralne – edycja Overdrive: Utrudnienia
 
-| ID folderu | Nazwa | Grupy | Kafelki | Sale | Nauczyciele |
-|---|---|---:|---:|---:|---:|
-| `akademiastartu` | Łatwy – Akademia startu | 1 | 4 | 9 | 2 |
-| `tydzienplanisty` | Średni – Tydzień planisty | 2 | 10 | 9 | 2 |
-| `wysokiestawki` | Trudny – Wysokie stawki | 4 | 21 | 6 | 5 |
+| Poziom | Grupy | Przedmioty na grupę | Bloki na grupę | Kafelki łącznie | Sale | Nauczyciele |
+|---|---:|---:|---:|---:|---:|---:|
+| Akademia startu | 1 | 2 | 4 | 4 | 9 | 2 |
+| Tydzień planisty | 2 | 5 | 11 | 17 | 8 | 6 |
+| Pierwszy semestr | 3 | 7 | 15 | 31 | 8 | 14 |
+| Plan pod presją | 4 | 8 | 17 | 44 | 7 | 16 |
+| Wysokie stawki | 6 | 9 | 20 | 84 | 5 | 18 |
+| Koszmar planisty | 8 | 10 | 22 | 116 | 5 | 20 |
 
-Poziomy zbudowano na podstawie formatu `poziomy/testowy`. Trudność rośnie wraz z liczbą grup, zajęć i obowiązków kadry, zróżnicowaniem czasu trwania zajęć oraz ograniczeniem liczby sal. W trudnym poziomie część aktywności kadry przypada na środek dnia. Dane CSV trzech poprzednich poziomów zachowano; uporządkowano ich nazwy i opisy. Nowe poziomy są automatycznie wykrywane w menu gry.
+Dane to fikcyjne, realistycznie stylizowane scenariusze informatyczne, nie oficjalne plany UWM. Każdy przedmiot ma wykład i osobne ćwiczenia lub laboratorium dla grupy. Wykłady są wspólne w ramach rocznika. Dwa ostatnie poziomy obejmują dwa roczniki, korzystające z tych samych sal i kadry. Dodano projekty, obowiązki kadry (do 11 na nauczyciela) oraz stałe bloki studentów: angielski 90 min, humanizujący 90 min, dziekański 120 min, a na dwóch ostatnich poziomach także WF 90 min. Liczby kafelków w tabeli nie obejmują stałych bloków. Trudność jest oszacowaniem projektowym, nie pomiarem czasu gry. Zachowano format CSV i identyfikatory folderów. Poziom treningowy pozostał niezmieniony; pięć pozostałych ma nowe dane. Testowy plik `test_plany_semestrowe.json` zawiera przykładowe rozwiązania, których gra nie wczytuje. Jeśli przenosisz własne rekordy ze starej wersji, usuń stary `rekordy.json`, ponieważ wyniki dawnych scenariuszy nie są porównywalne.
 
 ## Mod Studio – tworzenie poziomu
 
@@ -48,7 +51,7 @@ Poziomy zbudowano na podstawie formatu `poziomy/testowy`. Trudność rośnie wra
 5. Wybierz „Zapisz nowy poziom”. Edytor nie nadpisuje istniejących folderów. Poziom można skopiować pod innym identyfikatorem, zachowując oryginał.
 6. W grze wróć do wyboru poziomu lub naciśnij F5 na ekranie wyboru.
 
-Format planu nauczycieli: `nazwa|dzień|HH:MM-HH:MM|kategoria`; kolejne aktywności w jednym polu oddziela średnik (pole CSV z tym separatorem musi być ujęte w cudzysłów – formularz robi to automatycznie). Dozwolone godziny: 08:00–20:00 w kroku 15 minut. Czas zajęć: 45, 90, 135 lub 180 minut. Plik `blokady.csv` jest opcjonalny i zachowywany dla zgodności z poziomami źródłowymi; obecna gra go nie interpretuje.
+Format planu nauczycieli: `nazwa|dzień|HH:MM-HH:MM|kategoria`; kolejne aktywności w jednym polu oddziela średnik (pole CSV z tym separatorem musi być ujęte w cudzysłów – formularz robi to automatycznie). Dozwolone godziny: 08:00–20:00 w kroku 15 minut. Czas zajęć: 45, 90, 135 lub 180 minut. Plik `blokady.csv` jest opcjonalny. Wiersz: `nazwa;dzien;godzina_rozpoczecia;godzina_zakonczenia;grupy` (grupy rozdzielone znakiem `|`). Bloki są nieruchome, również wspólne wykłady nie mogą na nie nachodzić. Reset planu zachowuje blokady. Mod Studio waliduje zakres godzin, grupy i nakładanie blokad. Zajęty nauczyciel jest oznaczony w liście; dotychczasowa kara za jego aktywność wynosi 10 pkt.
 
 ## Mod Studio – tworzenie motywu
 
@@ -73,18 +76,15 @@ Zachowano pionowy układ: dni tygodnia w kolumnach, godziny w wierszach. Logiczn
 ## Testy
 
 ```powershell
-python -m unittest -v test_sprint3
+python -m unittest -v test_sprint3 test_soundtrack
 ```
 
 Testy sprawdzają wczytywanie nowych i starych poziomów, możliwość ułożenia nowych poziomów bez kolizji z poprawnymi salami i nauczycielami, zapis/odczyt modów, wykrywanie błędów, pozycje kafelków przy przewijaniu, granice siatki, kolizje, zmianę widoku i reset.
 
-W środowisku przygotowania projektu: 14 testów zaliczonych, 1 pominięty (brak Pygame i brak możliwości pobrania biblioteki). Testy logiki wykonano z minimalnym zastępnikiem `pygame.Rect`, bez emulowania renderowania; test pełnego renderowania uruchamia się po zainstalowaniu prawdziwego Pygame. Edytor Tkinter uruchomiono w wirtualnym środowisku graficznym Xvfb i sprawdzono jego inicjalizację oraz wczytanie poziomu. Wynik zapisano w `WYNIKI_TESTOW.txt`.
+W środowisku przygotowania tej edycji: 24 testy zaliczone, 1 pominięty (brak Pygame). Testy logiki wykonano z minimalnym zastępnikiem `pygame.Rect`, bez emulowania renderowania. Dla pięciu nowych scenariuszy sprawdzono kompletne rozwiązania, brak kolizji grup, nauczycieli i sal, wyposażenie, pojemność, kwalifikacje oraz aktywności kadry. Wszystkie grupy w przykładowych rozwiązaniach uzyskały co najmniej 58/100 (zaliczenie). Wyniki nie są optimum; nowe stałe bloki wpływają na punktację za przerwy i długość dnia. Wyniki zapisano w `WYNIKI_TESTOW.txt`.
 
 Przed oddaniem projektu sprawdź na komputerze z Pygame: przeciąganie LPM, umieszczanie PPM, przewijanie, wybór sal i nauczycieli na kafelkach 45-minutowych, ocenę planu i menu z dodanymi modami. Pełnej interaktywnej rozgrywki w Pygame nie zweryfikowano w środowisku przygotowania.
 
-
-### Korekta progresji
-Kolejność: Akademia startu (4), Tydzień planisty (10), Pierwszy semestr (18), Plan pod presją (21), Wysokie stawki (21), Koszmar planisty (24). Zachowano oryginalny interfejs Neon Atlas oraz pliki CSV. Kolejność trudności jest szacunkiem projektowym, nie wynikiem testów graczy.
 
 ## Soundtrack — Neon Overdrive
 

@@ -3,6 +3,7 @@ test_feasible_schedules (test_sprint3.DataTests.test_feasible_schedules) ... ok
 test_mod_save_roundtrip_and_no_overwrite (test_sprint3.DataTests.test_mod_save_roundtrip_and_no_overwrite) ... ok
 test_new_levels_discovered_and_loaded (test_sprint3.DataTests.test_new_levels_discovered_and_loaded) ... ok
 test_old_levels_still_load (test_sprint3.DataTests.test_old_levels_still_load) ... ok
+test_semester_schedules (test_sprint3.DataTests.test_semester_schedules) ... ok
 test_theme_roundtrip (test_sprint3.DataTests.test_theme_roundtrip) ... ok
 test_full_week_fits (test_sprint3.FullWeekTests.test_full_week_fits) ... ok
 test_bounds_and_conflicts (test_sprint3.OrientationTests.test_bounds_and_conflicts) ... ok
@@ -12,6 +13,10 @@ test_short_tile_buttons_inside (test_sprint3.OrientationTests.test_short_tile_bu
 test_teacher_activity_day_slot (test_sprint3.OrientationTests.test_teacher_activity_day_slot) ... ok
 test_view_and_reset (test_sprint3.OrientationTests.test_view_and_reset) ... ok
 test_menu_and_level_render (test_sprint3.RenderTests.test_menu_and_level_render) ... skipped 'Pygame niedostępny – wymagany do testu faktycznego renderowania'
+test_editor_rejects_overlapping_blocks (test_sprint3.StudentBlockTests.test_editor_rejects_overlapping_blocks) ... ok
+test_fixed_blocks_and_shared_lectures (test_sprint3.StudentBlockTests.test_fixed_blocks_and_shared_lectures) ... ok
+test_fixed_day_not_rewarded_as_free (test_sprint3.StudentBlockTests.test_fixed_day_not_rewarded_as_free) ... ok
+test_overlap_boundary_and_group_scope (test_sprint3.StudentBlockTests.test_overlap_boundary_and_group_scope) ... ok
 test_levels_pagination_and_metadata (test_sprint3.VisualLogicTests.test_levels_pagination_and_metadata) ... ok
 test_palette_and_removed_beer_theme (test_sprint3.VisualLogicTests.test_palette_and_removed_beer_theme) ... ok
 test_record_only_for_complete_plan (test_sprint3.VisualLogicTests.test_record_only_for_complete_plan) ... ok
@@ -20,6 +25,16 @@ test_loop_and_controls (test_soundtrack.SoundtrackTests.test_loop_and_controls) 
 test_no_audio_device (test_soundtrack.SoundtrackTests.test_no_audio_device) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.064s
+Ran 25 tests in 0.181s
 
 OK (skipped=1)
+
+tydzienplanisty: wynik każdej grupy [97, 100]
+
+pierwszysemestr: wynik każdej grupy [92, 86, 93]
+
+testowy: wynik każdej grupy [78, 78, 69, 78]
+
+wysokiestawki: wynik każdej grupy [64, 64, 58, 64, 64, 64]
+
+koszmarplanisty: wynik każdej grupy [64, 62, 62, 62, 64, 64, 64, 64]

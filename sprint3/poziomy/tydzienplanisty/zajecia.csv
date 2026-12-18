@@ -1,11 +1,18 @@
 ﻿grupa;przedmiot;nauczyciel;sala;czas_trwania_min;wymagania
-1A (ISI)|1B (ISI);Analiza matematyczna - wykład;prof. dr hab. Marek Wiśniewski;A1;90;projektor|nagłośnienie
-1A (ISI)|1B (ISI);Algebra liniowa - wykład;prof. dr hab. Marek Wiśniewski;A2;90;projektor|nagłośnienie
-1A (ISI)|1B (ISI);Podstawy programowania - wykład;mgr inż. Tomasz Kamiński;A3;45;projektor
-1A (ISI)|1B (ISI);Wstęp do informatyki - wykład;mgr inż. Tomasz Kamiński;A3;90;projektor|nagłośnienie
-1A (ISI);Analiza matematyczna - ćwiczenia;prof. dr hab. Marek Wiśniewski;201;90;tablica
-1B (ISI);Analiza matematyczna - ćwiczenia;prof. dr hab. Marek Wiśniewski;201;90;tablica
-1A (ISI);Algebra liniowa - ćwiczenia;prof. dr hab. Marek Wiśniewski;202;45;tablica
-1B (ISI);Algebra liniowa - ćwiczenia;prof. dr hab. Marek Wiśniewski;202;90;tablica
-1A (ISI);Podstawy programowania - ćwiczenia;mgr inż. Tomasz Kamiński;101;135;komputery
-1B (ISI);Podstawy programowania - ćwiczenia;mgr inż. Tomasz Kamiński;106;90;komputery
+1A (ISI)|1B (ISI);Analiza matematyczna - wykład;dr Marek Wiśniewski;A1;45;projektor|nagłośnienie
+1A (ISI)|1B (ISI);Podstawy programowania - wykład;dr Tomasz Kamiński;A1;90;projektor|nagłośnienie
+1A (ISI);Analiza matematyczna - ćwiczenia;dr Marek Wiśniewski;201;90;tablica
+1B (ISI);Podstawy programowania - laboratorium;dr Tomasz Kamiński;101;90;komputery|Linux
+1A (ISI);Podstawy programowania - laboratorium;dr Tomasz Kamiński;101;90;komputery|Linux
+1B (ISI);Analiza matematyczna - ćwiczenia;dr Marek Wiśniewski;201;90;tablica
+1A (ISI)|1B (ISI);Algebra liniowa - wykład;dr Anna Zielińska;A1;90;projektor|nagłośnienie
+1A (ISI)|1B (ISI);Architektura komputerów - wykład;dr Piotr Nowak;A1;90;projektor|nagłośnienie
+1A (ISI);Algebra liniowa - ćwiczenia;dr Anna Zielińska;201;90;tablica
+1B (ISI);Architektura komputerów - laboratorium;dr Piotr Nowak;101;90;komputery|SQL
+1A (ISI);Architektura komputerów - laboratorium;dr Piotr Nowak;101;90;komputery|SQL
+1B (ISI);Algebra liniowa - ćwiczenia;dr Anna Zielińska;201;90;tablica
+1A (ISI)|1B (ISI);Matematyka dyskretna - wykład;dr Ewa Kowalska;A1;45;projektor|nagłośnienie
+1A (ISI);Matematyka dyskretna - ćwiczenia;dr Ewa Kowalska;201;90;tablica
+1B (ISI);Matematyka dyskretna - ćwiczenia;mgr Monika Lis;202;90;tablica
+1A (ISI);Analiza matematyczna - projekt;dr Marek Wiśniewski;201;45;tablica
+1B (ISI);Analiza matematyczna - projekt;dr Marek Wiśniewski;201;45;tablica

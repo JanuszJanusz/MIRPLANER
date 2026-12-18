@@ -91,6 +91,8 @@ ZASADY_OCENIANIA_TEKST = [
     "   - Dzień bez zajęć: +5 pkt",
     "",
     "4. Wskazówki do gry:",
+    "   - Stałe bloki grupy są nieruchome. Nie można nakładać na nie zajęć.",
+    "   - Bloki liczą się do długości dnia i przerw. Zajęty nauczyciel jest oznaczony na liście.",
     "   - Przeciągnij kafelek lewym przyciskiem myszy (LPM) z panelu na siatkę lub między polami na planie.",
     "   - Możesz też kliknąć prawym przyciskiem myszy (PPM) kafelek w panelu, a następnie PPM wolne pole na siatce.",
     "   - Po umieszczeniu kafelka na planie użyj pól 'Wybierz prowadzącego ▼'",
@@ -1374,8 +1376,44 @@ class PlannerGame:
             )
         )
 
+        self.blokady_grup = self._wczytaj_blokady_grup()
         self._inicjalizuj_plany_nauczycieli()
         self._przelicz_pozycje_kafelkow_w_panelu()
+
+    def _wczytaj_blokady_grup(self):
+        """Stałe przedziały przypisane grupom, niezależne od ruchomych kafelków."""
+        wynik = {g: [] for g in self.grupy_dict}
+        path = os.path.join(self.current_level_dir, "blokady.csv") if self.current_level_dir else self._sciezka_pliku("blokady.csv")
+        if not os.path.isfile(path):
+            return wynik
+        def strict_slot(raw):
+            h, m = map(int, raw.strip().split(":"))
+            if m not in (0, 15, 30, 45) or not 480 <= h*60+m <= 1200:
+                raise ValueError(f"Nieprawidłowa godzina blokady: {raw}")
+            return (h*60+m-480)//15
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f, delimiter=";"):
+                label = row["nazwa"].strip()
+                day = self._normalizuj_dzien(row["dzien"])
+                start = strict_slot(row["godzina_rozpoczecia"])
+                end = strict_slot(row["godzina_zakonczenia"])
+                groups = self._split_list_field(row["grupy"])
+                if not label or day not in DAYS or start >= end or not groups or any(g not in wynik for g in groups):
+                    raise ValueError(f"Nieprawidłowa blokada: {row}")
+                for g in set(groups):
+                    if any(b.dzien == day and max(start,b.start_slot) < min(end,b.start_slot+b.duration_slots) for b in wynik[g]):
+                        raise ValueError(f"Nakładające się blokady grupy {g}")
+                    wynik[g].append(AktywnoscNauczyciela(label, day, start, end-start, "Blokada"))
+        return wynik
+
+    def _kolizja_blokady(self, groups, day, start, duration):
+        if not 0 <= day < len(DAYS):
+            return None
+        for group in groups:
+            for block in getattr(self, "blokady_grup", {}).get(group, []):
+                if block.dzien == DAYS[day] and max(start, block.start_slot) < min(start+duration, block.start_slot+block.duration_slots):
+                    return block
+        return None
 
     def _pobierz_uprawnionych_nauczycieli(self, przedmiot: Przedmiot) -> List[Nauczyciel]:
         return [n for n in self.nauczyciele if n.czy_prowadzi(przedmiot)]
@@ -1667,7 +1705,10 @@ class PlannerGame:
 
         for r in range(len(DAYS)):
             dzien = DAYS[r]
-            day_items = sorted(items_by_day[r], key=lambda x: (x.placed_col, x.placed_col + x.zajecie.duration_slots))
+            # Stałe bloki zajmują czas grupy również w ocenie przerw i długości dnia.
+            day_items = [(it.placed_col, it.placed_col+it.zajecie.duration_slots, it.zajecie.przedmiot.nazwa) for it in items_by_day[r]]
+            day_items += [(b.start_slot, b.start_slot+b.duration_slots, b.nazwa) for b in getattr(self, "blokady_grup", {}).get(nazwa_grupy, []) if b.dzien == dzien]
+            day_items.sort()
 
             if not day_items:
                 # Dzień bez zajęć: +5 pkt
@@ -1676,8 +1717,8 @@ class PlannerGame:
                 continue
 
             # Sprawdzenie czy jakiekolwiek zajęcia tego dnia kończą się po 18:00
-            max_end = max(it.placed_col + it.zajecie.duration_slots for it in day_items)
-            min_start = min(it.placed_col for it in day_items)
+            max_end = max(it[1] for it in day_items)
+            min_start = min(it[0] for it in day_items)
             if max_end > slot_18_00:
                 day_ended_after_18[r] = True
 
@@ -1687,18 +1728,18 @@ class PlannerGame:
                 pozycje.append(
                     PozycjaOceny(
                         -5,
-                        f"Tylko jedne zajęcia w dn. {dzien} i kończą się po 18:00 ({day_items[0].zajecie.przedmiot.nazwa})",
+                        f"Tylko jedne zajęcia w dn. {dzien} i kończą się po 18:00 ({day_items[0][2]})",
                     )
                 )
 
             # Dwa lub więcej zajęć w tym samym momencie (dla grupy): -100 pkt
             overlap_pairs = 0
             for i in range(len(day_items)):
-                s1 = day_items[i].placed_col
-                e1 = s1 + day_items[i].zajecie.duration_slots
+                s1 = day_items[i][0]
+                e1 = day_items[i][1]
                 for j in range(i + 1, len(day_items)):
-                    s2 = day_items[j].placed_col
-                    e2 = s2 + day_items[j].zajecie.duration_slots
+                    s2 = day_items[j][0]
+                    e2 = day_items[j][1]
                     if max(s1, s2) < min(e1, e2):
                         overlap_pairs += 1
             if overlap_pairs > 0:
@@ -1714,8 +1755,8 @@ class PlannerGame:
             # Przerwy między kolejnymi zajęciami w danym dniu
             max_gap_slots = 0
             for i in range(len(day_items) - 1):
-                curr_end = day_items[i].placed_col + day_items[i].zajecie.duration_slots
-                next_start = day_items[i + 1].placed_col
+                curr_end = day_items[i][1]
+                next_start = day_items[i + 1][0]
                 gap_slots = next_start - curr_end
                 if gap_slots > max_gap_slots:
                     max_gap_slots = gap_slots
@@ -1728,7 +1769,7 @@ class PlannerGame:
                     pozycje.append(
                         PozycjaOceny(
                             -3,
-                            f"Przerwa < 15 min w dn. {dzien} między {day_items[i].zajecie.przedmiot.nazwa} a {day_items[i+1].zajecie.przedmiot.nazwa}",
+                            f"Przerwa < 15 min w dn. {dzien} między {day_items[i][2]} a {day_items[i+1][2]}",
                         )
                     )
                 elif gap_slots > 4:
@@ -1984,6 +2025,8 @@ class PlannerGame:
         target_col: int,
         target_row: int,
     ):
+        if self._kolizja_blokady(item.zajecie.nazwy_grup(), target_row, target_col, item.zajecie.duration_slots):
+            return
         if item.zajecie.czy_wspolny_wyklad:
             kolidujace = self._znajdz_kolidujace_zajecia_dla_wykladu(item, target_col, target_row)
             for kol in kolidujace:
@@ -2026,14 +2069,16 @@ class PlannerGame:
         target_end = target_col + duration
         ref_item = moving_item or ignore_item
 
-        if ref_item is not None and ref_item.zajecie.czy_wspolny_wyklad:
-            return True
-
         if ref_item is not None and ref_item.zajecie.grupy:
             target_groups = set(ref_item.zajecie.nazwy_grup())
         else:
             ag = self._pobierz_aktywna_grupe_widoku()
             target_groups = {ag} if ag else set()
+
+        if self._kolizja_blokady(target_groups, target_row, target_col, duration):
+            return False
+        if ref_item is not None and ref_item.zajecie.czy_wspolny_wyklad:
+            return True
 
         target_teacher = ref_item.zajecie.nauczyciel.imie_nazwisko if (ref_item and ref_item.zajecie.nauczyciel) else teacher_plan_name
         target_room = ref_item.zajecie.sala.numer if (ref_item and ref_item.zajecie.sala) else None
@@ -3258,8 +3303,11 @@ class PlannerGame:
 
             if self.open_dropdown_kind == "teacher":
                 is_current = (opt == self.open_dropdown_item.zajecie.nauczyciel)
-                text_val = opt.imie_nazwisko
+                item = self.open_dropdown_item
+                busy = self.nauczyciel_ma_aktywnosc_w_czasie(opt,item.placed_row,item.placed_col,item.zajecie.duration_slots)
+                text_val = ("[ZAJĘTY] " if busy else "") + opt.imie_nazwisko
             else:
+                busy = False
                 is_current = (opt == self.open_dropdown_item.zajecie.sala)
                 text_val = opt.numer
 
@@ -3279,7 +3327,7 @@ class PlannerGame:
             max_lbl = max(24, int(38 * self.ui_scale))
             if len(label) > max_lbl:
                 label = label[: max(1, max_lbl - 3)] + "..."
-            txt = self.font_small.render(label, True, t["text_primary"])
+            txt = self.font_small.render(przytnij_tekst_do_szerokosci(label,self.font_small,content_w-16), True, t["preview_invalid_border"] if busy else t["text_primary"])
             self.screen.blit(txt, txt.get_rect(midleft=(opt_rect.x + 8, opt_rect.centery)))
 
         if has_scrollbar:
@@ -3430,6 +3478,24 @@ class PlannerGame:
             )
 
         return "", []
+
+    def draw_student_blocks(self, group):
+        t = self.current_theme
+        for block in getattr(self, "blokady_grup", {}).get(group, []):
+            x = self.grid_start_x + DAYS.index(block.dzien)*self.day_col_width
+            y = self.grid_start_y + block.start_slot*self.slot_height-self.scroll_y
+            r = pygame.Rect(x,y,self.day_col_width,block.duration_slots*self.slot_height).inflate(-4,-3)
+            if r.width < 8 or r.height < 8:
+                continue
+            accent = (231,173,85) if block.nazwa != "Blok dziekański" else (239,116,132)
+            bg = ui.mix(t["panel_bg"], accent, .18)
+            ui.panel(self.screen,r,bg,accent,7)
+            pygame.draw.rect(self.screen,accent,(r.x+2,r.y+4,3,max(1,r.height-8)),border_radius=2)
+            pt = max(10,min(int(13*self.ui_scale),r.height//3))
+            ui.text(self.screen,"STAŁY BLOK",max(9,pt-2),accent,(r.x+10,r.y+3),True,max_w=r.width-18)
+            ui.text(self.screen,block.nazwa,pt,ui.ink(bg),(r.x+10,r.centery),True,"midleft",r.width-18)
+            if r.height >= 48:
+                ui.text(self.screen,f"{block.godzina_rozpoczecia}–{block.godzina_zakonczenia}",max(9,pt-2),ui.ink(bg),(r.x+10,r.bottom-4),False,"bottomleft",r.width-18)
 
     def draw_teacher_plan_activities_on_grid(self):
         teacher_name = self._pobierz_aktywnego_nauczyciela_widoku()
@@ -3810,6 +3876,7 @@ class PlannerGame:
 
         active_group_view = self._pobierz_aktywna_grupe_widoku()
         if active_group_view is not None:
+            self.draw_student_blocks(active_group_view)
             for item in self.draggable_items:
                 if self._czy_kafelek_widoczny_na_siatce(item):
                     item.draw_on_grid(
@@ -3860,7 +3927,9 @@ class PlannerGame:
                 bg = ui.mix(t["grid_bg"], edge, .25)
                 pygame.draw.rect(self.screen, bg, preview_rect, border_radius=6)
                 pygame.draw.rect(self.screen, edge, preview_rect, 2, border_radius=6)
-                ui.text(self.screen, "MOŻNA UMIEŚCIĆ" if is_valid else "NIEDOZWOLONE POLE", max(10, 12 * self.ui_scale), ui.ink(bg), preview_rect.center, True, "center", preview_rect.width - 10)
+                block = self._kolizja_blokady(preview_item.zajecie.nazwy_grup(), target_row, target_col, preview_item.zajecie.duration_slots)
+                label = "MOŻNA UMIEŚCIĆ" if is_valid else (f"BLOKADA: {block.nazwa}" if block else "NIEDOZWOLONE POLE")
+                ui.text(self.screen, label, max(10, 12 * self.ui_scale), ui.ink(bg), preview_rect.center, True, "center", preview_rect.width - 10)
 
         ui.effects(self)
         self.screen.set_clip(None)
