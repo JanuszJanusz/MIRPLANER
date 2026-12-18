@@ -1,0 +1,22 @@
+﻿przedmiot;opis;wymagane_wyposazenie
+Analiza matematyczna - wykład;Granice ciągów i funkcji, rachunek różniczkowy i całkowy jednej zmiennej.;projektor|nagłośnienie
+Analiza matematyczna - ćwiczenia;Rozwiązywanie zadań z granic, pochodnych oraz całek oznaczonych i nieoznaczonych.;tablica
+Algebra liniowa - wykład;Macierze, wyznaczniki, układy równań liniowych oraz przestrzenie wektorowe.;projektor|nagłośnienie
+Algebra liniowa - ćwiczenia;Rachunek macierzowy, wartości własne i przekształcenia liniowe w praktyce.;tablica
+Podstawy programowania - wykład;Składnia języków proceduralnych, typy danych, wskaźniki i zarządzanie pamięcią.;projektor
+Podstawy programowania - ćwiczenia;Pisanie i debugowanie programów w języku C/Python w środowisku laboratoryjnym.;komputery
+Wstęp do informatyki - wykład;Reprezentacja danych, architektura komputerów, systemy liczbowe i podstawy logiki.;projektor|nagłośnienie
+Algorytmy i struktury danych - wykład;Złożoność obliczeniowa, drzewa, grafy, sortowanie oraz programowanie dynamiczne.;projektor|nagłośnienie
+Algorytmy i struktury danych - ćwiczenia;Implementacja struktur danych i analiza wydajności algorytmów.;komputery
+Bazy danych - wykład;Model relacyjny, normalizacja, transakcje oraz optymalizacja zapytań SQL.;projektor
+Bazy danych - ćwiczenia;Projektowanie schematów baz danych, zapytania SQL oraz administracja serwerem.;komputery|serwery baz danych
+Programowanie obiektowe - wykład;Hermetyzacja, dziedziczenie, polimorfizm, wzorce projektowe i zasady SOLID.;projektor
+Programowanie obiektowe - ćwiczenia;Tworzenie aplikacji obiektowych w języku Java/C# z wykorzystaniem wzorców.;komputery|środowiska IDE
+Sieci komputerowe - ćwiczenia;Konfiguracja routerów, przełączników, adresacja IP oraz analiza ruchu sieciowego.;routery|switche
+Sztuczna inteligencja - wykład;Metody przeszukiwania, uczenie maszynowe, sieci neuronowe i systemy ekspertowe.;projektor|nagłośnienie
+Sztuczna inteligencja - ćwiczenia;Trenowanie modeli uczenia maszynowego i głębokiego w języku Python.;komputery|stacje GPU
+Systemy wbudowane - wykład;Architektura mikrokontrolerów, przerwania, magistrale komunikacyjne i RTOS.;projektor
+Systemy wbudowane - ćwiczenia;Programowanie mikrokontrolerów oraz pomiary sygnałów cyfrowych i analogowych.;mikrokontrolery|oscyloskopy
+Robotyka mobilna - wykład;Kinematyka robotów kołowych, lokalizacja SLAM i planowanie ścieżki.;projektor
+Robotyka mobilna - ćwiczenia;Sterowanie robotami mobilnymi oraz integracja sensorów lidar i IMU.;zestawy robotyczne|czujniki
+Inżynieria oprogramowania - wykład;Cykl życia oprogramowania, modelowanie UML, metodyki zwinne i testowanie.;projektor|nagłośnienie

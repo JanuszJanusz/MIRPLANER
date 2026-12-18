@@ -1,0 +1,22 @@
+﻿grupa;przedmiot;nauczyciel;sala;czas_trwania_min;wymagania
+1A (ISI)|1B (ISI);Analiza matematyczna - wykład;prof. dr hab. Marek Wiśniewski;A1;90;projektor|nagłośnienie
+1A (ISI)|1B (ISI);Algebra liniowa - wykład;prof. dr hab. Marek Wiśniewski;A2;90;projektor|nagłośnienie
+1A (ISI)|1B (ISI);Podstawy programowania - wykład;mgr inż. Tomasz Kamiński;A3;90;projektor
+1A (ISI)|1B (ISI);Wstęp do informatyki - wykład;mgr inż. Tomasz Kamiński;A3;90;projektor|nagłośnienie
+1A (ISI);Analiza matematyczna - ćwiczenia;prof. dr hab. Marek Wiśniewski;201;90;tablica
+1B (ISI);Analiza matematyczna - ćwiczenia;prof. dr hab. Marek Wiśniewski;201;90;tablica
+1A (ISI);Algebra liniowa - ćwiczenia;prof. dr hab. Marek Wiśniewski;202;90;tablica
+1B (ISI);Algebra liniowa - ćwiczenia;prof. dr hab. Marek Wiśniewski;202;90;tablica
+1A (ISI);Podstawy programowania - ćwiczenia;mgr inż. Tomasz Kamiński;101;90;komputery
+1B (ISI);Podstawy programowania - ćwiczenia;mgr inż. Tomasz Kamiński;106;90;komputery
+2A (ISI)|2B (ISI);Algorytmy i struktury danych - wykład;dr inż. Jan Kowalski;A3;90;projektor|nagłośnienie
+2A (ISI)|2B (ISI);Bazy danych - wykład;mgr Anna Nowak;303;90;projektor
+2A (ISI)|2B (ISI);Programowanie obiektowe - wykład;mgr Anna Nowak;A3;90;projektor
+2A (ISI);Algorytmy i struktury danych - ćwiczenia;dr inż. Jan Kowalski;102;90;komputery
+2B (ISI);Algorytmy i struktury danych - ćwiczenia;dr inż. Jan Kowalski;105;90;komputery
+2A (ISI);Bazy danych - ćwiczenia;mgr Anna Nowak;103;90;komputery|serwery baz danych
+2B (ISI);Bazy danych - ćwiczenia;mgr Anna Nowak;103;90;komputery|serwery baz danych
+2A (ISI);Programowanie obiektowe - ćwiczenia;mgr Anna Nowak;102;90;komputery|środowiska IDE
+2B (ISI);Programowanie obiektowe - ćwiczenia;mgr Anna Nowak;102;90;komputery|środowiska IDE
+2A (ISI);Sieci komputerowe - ćwiczenia;dr Piotr Zieliński;207;90;routery|switche
+2B (ISI);Sieci komputerowe - ćwiczenia;dr Piotr Zieliński;207;90;routery|switche
